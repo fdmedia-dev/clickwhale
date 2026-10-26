@@ -27,6 +27,17 @@ class Clickwhale_Tracking_Code_Edit extends Clickwhale_Instance_Edit {
     }
 
     /**
+     * Tracking codes are printed as raw HTML/JS on the front end,
+     * so saving them needs the same capability as unfiltered HTML in posts.
+     *
+     * @return string
+     * @since 2.8.4
+     */
+    public function get_save_capability(): string {
+        return 'unfiltered_html';
+    }
+
+    /**
      * Default values for new item
      * Could be hooked by filter "clickwhale_tracking_code_defaults"
      * @return array
@@ -241,6 +252,10 @@ class Clickwhale_Tracking_Code_Edit extends Clickwhale_Instance_Edit {
             }
         } else {
             unset( $item['position']['conversion_items'] );
+        }
+
+        if ( isset( $item['position']['code'] ) && ! Tracking_Codes_Helper::is_valid_position( $item['position']['code'] ) ) {
+            $item['position']['code'] = 'wp_head';
         }
 
         /** CW Link Pages */

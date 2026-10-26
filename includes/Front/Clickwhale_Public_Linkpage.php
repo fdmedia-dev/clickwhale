@@ -51,7 +51,6 @@ class Clickwhale_Public_Linkpage {
         $this->logo   = trailingslashit( CLICKWHALE_PUBLIC_ASSETS_DIR ) . 'images/whale.svg';
 
         add_action( 'wp_before_admin_bar_render', array( $this, 'admin_bar_render' ), 25 );
-        add_action( 'print_footer_scripts', array( $this, 'admin_scripts' ) );
 
         // Change Robots Tag
         if ( ( get_option( 'blog_public' ) || get_option( 'blog_public' ) === '1' ) ) {
@@ -499,24 +498,5 @@ class Clickwhale_Public_Linkpage {
         foreach ( $meta_tags as $meta_tag ) {
             echo wp_kses( $meta_tag, Helper::get_allowed_tags() ) . "\n";
         }
-    }
-
-    public function admin_scripts() {
-        ?>
-        <script type='text/javascript'>
-            jQuery(document).ready(function () {
-                jQuery('.cw-linkpage-public--links').on('click', '.cw-track', function (e) {
-                    let link = jQuery(this);
-
-                    jQuery.post(clickwhale_public.ajaxurl, {
-                        'security': <?php echo wp_json_encode( wp_create_nonce( 'track_custom_link' ) ); ?>,
-                        'action': 'clickwhale/public/track_custom_link',
-                        'id': link.data('id'),
-                    }, function (response) {
-                    });
-                });
-            });
-        </script>
-        <?php
     }
 }

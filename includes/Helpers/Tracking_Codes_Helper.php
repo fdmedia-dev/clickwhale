@@ -82,4 +82,30 @@ class Tracking_Codes_Helper extends Helper_Abstract {
     public static function get_default_terms_tax() {
         return apply_filters( 'clickwhale_tracking_code_default_archives', array( 'category' ) );
     }
+
+    /**
+     * Hooks a tracking code can be printed on
+     *
+     * @return array hook => label
+     * @since 2.8.4
+     */
+    public static function get_positions(): array {
+        return array(
+            'wp_head'      => esc_html__( 'Before </head>', 'clickwhale' ),
+            'wp_body_open' => esc_html__( 'After <body>', 'clickwhale' ),
+            'wp_footer'    => esc_html__( 'Before </body>', 'clickwhale' )
+        );
+    }
+
+    /**
+     * Whether the hook is one a tracking code may be printed on
+     *
+     * @param mixed $position
+     *
+     * @return bool
+     * @since 2.8.4
+     */
+    public static function is_valid_position( $position ): bool {
+        return is_string( $position ) && array_key_exists( $position, self::get_positions() );
+    }
 }

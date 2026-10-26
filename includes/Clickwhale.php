@@ -14,7 +14,7 @@
 
 namespace Clickwhale;
 
-use Clickwhale\Front\{Clickwhale_Public, Clickwhale_Public_Ajax};
+use Clickwhale\Front\Clickwhale_Public;
 use Clickwhale\Helpers\Helper;
 use Clickwhale\Helpers\Traits\{Singleton_Clone, Singleton_Wakeup};
 
@@ -149,11 +149,6 @@ final class Clickwhale {
 	public Clickwhale_Public $public;
 
 	/**
-	 * @var Clickwhale_Public_Ajax
-	 */
-	public Clickwhale_Public_Ajax $public_ajax;
-
-	/**
 	 * @var Clickwhale_Rest_Controller
 	 */
 	public Clickwhale_Rest_Controller $rest_api;
@@ -187,7 +182,6 @@ final class Clickwhale {
 			self::$instance->smart_display_block     = new Clickwhale_Smart_Display_Block();
 			self::$instance->smart_display_scheduler = new Clickwhale_Smart_Display_Scheduler();
 			self::$instance->public              = Clickwhale_Public::get_instance();
-			self::$instance->public_ajax         = Clickwhale_Public_Ajax::get_instance();
 			self::$instance->rest_api            = new Clickwhale_Rest_Controller();
 
 			self::$instance->define_admin_hooks();
@@ -312,8 +306,6 @@ final class Clickwhale {
 		$this->loader->add_action( 'wp_enqueue_scripts', $this->public, 'enqueue_scripts' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $this->public, 'enqueue_smart_display_styles' );
 		$this->loader->add_action( 'init', $this->public, 'do_redirect_handler' );
-		$this->loader->add_action( 'wp_ajax_clickwhale/public/track_custom_link', $this->public_ajax, 'track_custom_link' );
-		$this->loader->add_action( 'wp_ajax_nopriv_clickwhale/public/track_custom_link', $this->public_ajax, 'track_custom_link' );
 
 		$this->loader->add_shortcode( 'cw_smart_display', $this->public, 'render_smart_display_shortcode' );
 		$this->loader->add_shortcode( 'cw_link_disclosure', $this->public, 'render_disclosure_shortcode' );

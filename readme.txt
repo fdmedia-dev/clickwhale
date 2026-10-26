@@ -1,11 +1,11 @@
 === ClickWhale ===
-Contributors: clickwhale, flowdee, petrokrupenia, webdj, liquiemm, freemius
+Contributors: clickwhale, flowdee, petrokrupenia, webdj, liquiemm
 Donate link: https://github.com/sponsors/flowdee
 Tags: link manager, link shortener, link in bio, affiliate links, link tracker
 Requires at least: 6.0
 Requires PHP: 7.4
 Tested up to: 7.0
-Stable tag: 2.8.3
+Stable tag: 2.8.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,13 @@ This plugin utilizes third-party services to ensure proper licensing, provide op
 8. Tracking Code Edit Screen
 
 == Changelog ==
+
+= Version 2.8.4 (26th October 2026) =
+* Tweak: Editing tracking codes and link page custom CSS/JS requires the unfiltered_html capability
+* Tweak: Only administrators can reset ClickWhale data or change the access level
+* Fix: Security hardening of access and nonce checks when saving and in AJAX requests
+* Fix: rel="sponsored" added to links that aren't marked as sponsored
+* Fix: PHP warning when saving Link Manager settings without a disclosure position
 
 = Version 2.8.3 (8th October 2026) =
 * New: Dashboard widget to quickly add links

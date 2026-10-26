@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit076cba7d44ec44ca85ea7ffab364b4a3
+class ComposerStaticInit52f94b44d9ad148c6e6b81a5bb5b9b94
 {
     public static $files = array (
         '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
@@ -100,7 +100,6 @@ class ComposerStaticInit076cba7d44ec44ca85ea7ffab364b4a3
         'Clickwhale\\Clickwhale_Loader' => __DIR__ . '/../..' . '/includes/Clickwhale_Loader.php',
         'Clickwhale\\ContentTemplates\\Clickwhale_Linkpage_Content_Templates' => __DIR__ . '/../..' . '/includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php',
         'Clickwhale\\Front\\Clickwhale_Public' => __DIR__ . '/../..' . '/includes/Front/Clickwhale_Public.php',
-        'Clickwhale\\Front\\Clickwhale_Public_Ajax' => __DIR__ . '/../..' . '/includes/Front/Clickwhale_Public_Ajax.php',
         'Clickwhale\\Front\\Clickwhale_Public_Linkpage' => __DIR__ . '/../..' . '/includes/Front/Clickwhale_Public_Linkpage.php',
         'Clickwhale\\Front\\Clickwhale_Public_Linkpages' => __DIR__ . '/../..' . '/includes/Front/Clickwhale_Public_Linkpages.php',
         'Clickwhale\\Front\\Clickwhale_Public_Tracking_Codes' => __DIR__ . '/../..' . '/includes/Front/Clickwhale_Public_Tracking_Codes.php',
@@ -240,9 +239,9 @@ class ComposerStaticInit076cba7d44ec44ca85ea7ffab364b4a3
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit076cba7d44ec44ca85ea7ffab364b4a3::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit076cba7d44ec44ca85ea7ffab364b4a3::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit076cba7d44ec44ca85ea7ffab364b4a3::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit52f94b44d9ad148c6e6b81a5bb5b9b94::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit52f94b44d9ad148c6e6b81a5bb5b9b94::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit52f94b44d9ad148c6e6b81a5bb5b9b94::$classMap;
 
         }, null, ClassLoader::class);
     }

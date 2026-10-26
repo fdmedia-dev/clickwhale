@@ -43,7 +43,7 @@ abstract class Clickwhale_Instance_Edit {
 		$this->instance_single = $instance_single;
 		$this->instance_title  = $instance_title;
 		$this->page            = CLICKWHALE_SLUG . '-edit-' . str_replace( '_', '-', $this->instance_single );
-		add_action( "admin_post_save_update_clickwhale_$this->instance_single", array( $this, 'save_update' ) );
+		add_action( "admin_post_save_update_clickwhale_$this->instance_single", array( $this, 'handle_save_update' ) );
 
 		if ( ! empty( $_GET['page'] ) && sanitize_key( $_GET['page'] ) === $this->page ) {
 			add_action( 'admin_print_footer_scripts', array( $this, 'admin_scripts' ) );
@@ -63,10 +63,70 @@ abstract class Clickwhale_Instance_Edit {
 	/**
 	 * Save or update an instance
 	 *
+	 * Only called through handle_save_update(), which checks access and the nonce first.
+	 *
 	 * @return mixed
 	 * @since 1.6.0
 	 */
 	abstract public function save_update();
+
+	/**
+	 * Nonce action of the edit form
+	 *
+	 * @return string
+	 * @since 2.8.4
+	 */
+	public function get_nonce_action(): string {
+		return 'save_update_clickwhale_' . $this->instance_single;
+	}
+
+	/**
+	 * Capability needed on top of ClickWhale access to save this instance
+	 *
+	 * @return string Empty if ClickWhale access is enough
+	 * @since 2.8.4
+	 */
+	public function get_save_capability(): string {
+		return '';
+	}
+
+	/**
+	 * Whether the current user may save this instance
+	 *
+	 * @return bool
+	 * @since 2.8.4
+	 */
+	public function current_user_can_save(): bool {
+		if ( ! clickwhale()->user->is_current_user_role_access_granted() ) {
+			return false;
+		}
+
+		$capability = $this->get_save_capability();
+
+		return '' === $capability || current_user_can( $capability );
+	}
+
+	/**
+	 * admin-post handler: check access and nonce, then save
+	 *
+	 * admin_post_* fires for every logged-in user, so this is the only gate.
+	 *
+	 * @return void
+	 * @since 2.8.4
+	 */
+	public function handle_save_update(): void {
+		if ( ! $this->current_user_can_save() ) {
+			wp_die(
+				esc_html__( 'Sorry, you are not allowed to do that.', 'clickwhale' ),
+				esc_html__( 'Error', 'clickwhale' ),
+				array( 'response' => 403 )
+			);
+		}
+
+		check_admin_referer( $this->get_nonce_action() );
+
+		$this->save_update();
+	}
 
 	/**
 	 * JS for the current page

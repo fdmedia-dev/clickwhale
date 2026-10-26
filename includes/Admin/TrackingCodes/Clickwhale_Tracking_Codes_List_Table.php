@@ -72,7 +72,9 @@ class Clickwhale_Tracking_Codes_List_Table extends WP_List_Table {
 
 	public function column_is_active( $item ): string {
 		$checked  = checked( intval( $item['is_active'] ), 1, false );
-		$disabled = ! $checked && Tracking_Codes_Helper::is_active_limit() ? 'disabled="disabled"' : '';
+		$disabled = ( ! $checked && Tracking_Codes_Helper::is_active_limit() ) || ! clickwhale()->tracking_code->current_user_can_save()
+			? 'disabled="disabled"'
+			: '';
 
 		$output = '<label class="clickwhale-checkbox--toggle">';
 		$output .= sprintf(

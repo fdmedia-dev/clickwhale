@@ -1056,7 +1056,7 @@ public function admin_sidebar_begin() {
                      && isset( $_GET['tab'] ) && sanitize_key( $_GET['tab'] ) === 'linkpages_options'
                 ){
                 ?>
-                if (jQuery('#linkpages_custom_css').length) {
+                if (jQuery('#linkpages_custom_css:not([disabled])').length) {
                     let cssEditorSettings = wp.codeEditor.defaultSettings ? _.clone(wp.codeEditor.defaultSettings) : {};
                     cssEditorSettings.codemirror = _.extend({}, cssEditorSettings.codemirror, {
                         mode: 'text/css',
@@ -1066,7 +1066,7 @@ public function admin_sidebar_begin() {
                     wp.codeEditor.initialize(jQuery('#linkpages_custom_css'), cssEditorSettings);
                 }
 
-                if (jQuery('#linkpages_custom_js').length) {
+                if (jQuery('#linkpages_custom_js:not([disabled])').length) {
                     let jsEditorSettings = wp.codeEditor.defaultSettings ? _.clone(wp.codeEditor.defaultSettings) : {};
                     jsEditorSettings.codemirror = _.extend({}, jsEditorSettings.codemirror, {
                         mode: 'text/html',

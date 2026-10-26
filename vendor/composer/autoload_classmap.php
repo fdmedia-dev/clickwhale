@@ -70,7 +70,6 @@ return array(
     'Clickwhale\\Clickwhale_Loader' => $baseDir . '/includes/Clickwhale_Loader.php',
     'Clickwhale\\ContentTemplates\\Clickwhale_Linkpage_Content_Templates' => $baseDir . '/includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php',
     'Clickwhale\\Front\\Clickwhale_Public' => $baseDir . '/includes/Front/Clickwhale_Public.php',
-    'Clickwhale\\Front\\Clickwhale_Public_Ajax' => $baseDir . '/includes/Front/Clickwhale_Public_Ajax.php',
     'Clickwhale\\Front\\Clickwhale_Public_Linkpage' => $baseDir . '/includes/Front/Clickwhale_Public_Linkpage.php',
     'Clickwhale\\Front\\Clickwhale_Public_Linkpages' => $baseDir . '/includes/Front/Clickwhale_Public_Linkpages.php',
     'Clickwhale\\Front\\Clickwhale_Public_Tracking_Codes' => $baseDir . '/includes/Front/Clickwhale_Public_Tracking_Codes.php',

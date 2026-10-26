@@ -75,7 +75,7 @@ do_action( 'clickwhale_admin_banner' );
     >
         <input type="hidden" name="action"
                value="save_update_clickwhale_<?php echo $smart_display->instance_single; ?>"/>
-        <input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( basename( __FILE__ ) ) ); ?>"/>
+        <?php wp_nonce_field( $smart_display->get_nonce_action() ); ?>
         <input type="hidden" name="id" value="<?php echo $item_id; ?>"/>
         <div id="post-body-content">
             <div id="sd-tab">

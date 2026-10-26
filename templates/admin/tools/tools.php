@@ -73,7 +73,9 @@ do_action( 'clickwhale_admin_banner' );
         <?php }
     }
 
-    if ( $clickwhale_active_tab == 'reset_options' ) {
+    if ( $clickwhale_active_tab == 'reset_options' && ! current_user_can( 'manage_options' ) ) {
+        echo '<p>' . esc_html__( 'Only administrators can reset ClickWhale.', 'clickwhale' ) . '</p>';
+    } elseif ( $clickwhale_active_tab == 'reset_options' ) {
         ?>
         <div id="clickwhale-tools-reset">
             <?php

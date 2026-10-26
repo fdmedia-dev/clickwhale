@@ -987,6 +987,29 @@ class Helper {
 	}
 
 	/**
+	 * End an admin AJAX request unless the current user has ClickWhale access
+	 *
+	 * A nonce only protects against CSRF, so every admin AJAX handler calls this as well.
+	 *
+	 * @param string $capability Capability needed on top of ClickWhale access
+	 *
+	 * @return void
+	 * @since 2.8.4
+	 */
+	public static function ajax_check_access( string $capability = '' ): void {
+		if ( clickwhale()->user->is_current_user_role_access_granted()
+		     && ( '' === $capability || current_user_can( $capability ) )
+		) {
+			return;
+		}
+
+		wp_send_json_error(
+			array( 'message' => esc_html__( 'Sorry, you are not allowed to do that.', 'clickwhale' ) ),
+			403
+		);
+	}
+
+	/**
 	 * @param string $color
 	 *
 	 * @return bool

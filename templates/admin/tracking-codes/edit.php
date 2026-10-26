@@ -34,6 +34,13 @@ do_action( 'clickwhale_admin_banner' );
     );
 
     $clickwhale_tracking_code->show_message( $clickwhale_item_id );
+
+    $clickwhale_can_save = $clickwhale_tracking_code->current_user_can_save();
+    if ( ! $clickwhale_can_save ) {
+        echo '<div class="notice notice-warning"><p>';
+        esc_html_e( 'Your user role is not allowed to add unfiltered HTML, so you cannot save tracking codes.', 'clickwhale' );
+        echo '</p></div>';
+    }
     ?>
 
     <?php do_action( 'clickwhale_admin_sidebar_begin' ); ?>
@@ -44,7 +51,7 @@ do_action( 'clickwhale_admin_banner' );
           action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
     >
         <input type="hidden" name="action" value="save_update_clickwhale_<?php echo esc_attr( $clickwhale_tracking_code->instance_single ); ?>" />
-        <input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( basename( __FILE__ ) ) ); ?>" />
+        <?php wp_nonce_field( $clickwhale_tracking_code->get_nonce_action() ); ?>
         <input type="hidden" name="id" value="<?php echo intval( $clickwhale_item_id ); ?>" />
 
         <div id="post-body-content">
@@ -95,11 +102,7 @@ do_action( 'clickwhale_admin_banner' );
                                 'id'        => 'position_code',
                                 'name'      => 'position[code]',
                                 'value'     => esc_attr( $clickwhale_item['position']['code'] ?? '' ),
-                                'options'   => array(
-                                    'wp_head'      => esc_html__( 'Before </head>', 'clickwhale' ),
-                                    'wp_body_open' => esc_html__( 'After <body>', 'clickwhale' ),
-                                    'wp_footer'    => esc_html__( 'Before </body>', 'clickwhale' )
-                                )
+                                'options'   => Tracking_Codes_Helper::get_positions()
                             ),
                             true,
                             'for_mode for_standard_mode'
@@ -513,6 +516,7 @@ do_action( 'clickwhale_admin_banner' );
                    id="submit"
                    class="button-primary"
                    name="submit"
+                   <?php disabled( ! $clickwhale_can_save ); ?>
             />
         </div>
     </form>

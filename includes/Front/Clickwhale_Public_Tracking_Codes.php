@@ -179,6 +179,10 @@ class Clickwhale_Public_Tracking_Codes {
 	 * @return void
 	 */
 	public function do_tracking_action( string $position, string $code ) {
+		if ( ! Tracking_Codes_Helper::is_valid_position( $position ) ) {
+			return;
+		}
+
 		$credit_before = apply_filters(
 			'clickwhale_tracking_code_credits',
 			''

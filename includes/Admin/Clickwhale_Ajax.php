@@ -45,6 +45,7 @@ class Clickwhale_Ajax {
         $type = ( isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '' );
         $plugin = ( isset( $_POST['plugin'] ) ? sanitize_text_field( wp_unslash( $_POST['plugin'] ) ) : '' );
         check_ajax_referer( 'clickwhale_' . $plugin . '_admin_nonce', 'security' );
+        Helper::ajax_check_access();
         if ( $type === 'migrate' ) {
             $options_migrate = get_option( 'clickwhale_hide_notice_migrate' );
             $options_migrate[$plugin] = true;
@@ -61,6 +62,7 @@ class Clickwhale_Ajax {
         $plugin = ( isset( $_POST['plugin'] ) ? sanitize_text_field( wp_unslash( $_POST['plugin'] ) ) : '' );
         $target = ( isset( $_POST['target'] ) ? sanitize_text_field( wp_unslash( $_POST['target'] ) ) : '' );
         check_ajax_referer( 'clickwhale_' . $plugin . '_admin_nonce', 'security' );
+        Helper::ajax_check_access();
         if ( !current_user_can( 'activate_plugins' ) ) {
             wp_send_json_error();
         }
@@ -70,6 +72,7 @@ class Clickwhale_Ajax {
 
     public function save_migration_option() {
         check_ajax_referer( 'migration_to_clickwhale', 'security' );
+        Helper::ajax_check_access();
         if ( isset( $_POST['name'] ) && isset( $_POST['value'] ) ) {
             $options = get_option( 'clickwhale_tools_migration_options' );
             $option = sanitize_text_field( wp_unslash( $_POST['name'] ) );
@@ -82,6 +85,7 @@ class Clickwhale_Ajax {
 
     public function migration_to_clickwhale() {
         check_ajax_referer( 'migration_to_clickwhale', 'security' );
+        Helper::ajax_check_access();
         $available = clickwhale()->tools->migration->available_migrations();
         $options = get_option( 'clickwhale_tools_migration_options' );
         $migrant = ( isset( $_POST['migrant'] ) ? sanitize_text_field( wp_unslash( $_POST['migrant'] ) ) : '' );
@@ -112,6 +116,7 @@ class Clickwhale_Ajax {
 
     public function migration_reset() {
         check_ajax_referer( 'migration_reset', 'security' );
+        Helper::ajax_check_access();
         $migration_options = array();
         $notice_migrate_options = array();
         $notice_deactive_options = array();
@@ -133,6 +138,7 @@ class Clickwhale_Ajax {
 
     public function clickwhale_reset() {
         check_ajax_referer( 'clickwhale_reset', 'security' );
+        Helper::ajax_check_access( 'manage_options' );
         global $wpdb;
         $result = array();
         $text = '';
@@ -213,6 +219,7 @@ class Clickwhale_Ajax {
 
     public function sanitize_slug() {
         check_ajax_referer( 'sanitize_slug', 'security' );
+        Helper::ajax_check_access();
         $type = ( isset( $_POST['type'] ) ? sanitize_key( $_POST['type'] ) : '' );
         if ( empty( $type ) ) {
             wp_send_json_error();
@@ -238,6 +245,7 @@ class Clickwhale_Ajax {
 
     public function slug_exists() {
         check_ajax_referer( 'slug_exists', 'security' );
+        Helper::ajax_check_access();
         $type = ( isset( $_POST['type'] ) ? sanitize_key( $_POST['type'] ) : '' );
         if ( empty( $type ) ) {
             wp_send_json_error();
@@ -488,6 +496,7 @@ class Clickwhale_Ajax {
 
     public function scan_links() {
         check_ajax_referer( 'clickwhale_link_scanner', 'security' );
+        Helper::ajax_check_access();
         $post_slug = ( isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '' );
         $slug = Links_Helper::sanitize_slug( $post_slug );
         if ( '' === $slug ) {
@@ -551,6 +560,7 @@ class Clickwhale_Ajax {
      */
     public function get_posts_by_post_type() {
         check_ajax_referer( 'get_posts_by_post_type', 'security' );
+        Helper::ajax_check_access();
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         if ( !isset( $_POST['post_type'] ) || !sanitize_key( wp_unslash( $_POST['post_type'] ) ) ) {
             wp_send_json_error( 'Post Type Error!' );
@@ -584,6 +594,7 @@ class Clickwhale_Ajax {
      */
     public function get_cw_links() {
         check_ajax_referer( 'get_cw_links', 'security' );
+        Helper::ajax_check_access();
         $links = Links_Helper::get_all( 'id', 'asc', 'ARRAY_A' );
         if ( !$links ) {
             wp_send_json_error( 'ClickWhale Links Not Found!' );
@@ -600,6 +611,7 @@ class Clickwhale_Ajax {
     public function tracking_code_toggle_active() {
         global $wpdb;
         check_ajax_referer( 'clickwhale_toggle_tracking_code', 'security' );
+        Helper::ajax_check_access( 'unfiltered_html' );
         $result = array();
         $table = Helper::get_db_table_name( 'tracking_codes' );
         $data = array(
@@ -620,6 +632,7 @@ class Clickwhale_Ajax {
      */
     public function add_link_to_linkpage() {
         check_ajax_referer( 'clickwhale_add_link_to_linkpage', 'security' );
+        Helper::ajax_check_access();
         $template = new Clickwhale_Linkpage_Content_Templates();
         $type = ( isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '' );
         $result['template'] = $template->get_template( $type, false, false );
@@ -628,6 +641,7 @@ class Clickwhale_Ajax {
 
     public function upload_csv() {
         check_ajax_referer( 'upload_csv', 'security' );
+        Helper::ajax_check_access();
         if ( !function_exists( 'wp_handle_upload' ) ) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
         }
@@ -716,6 +730,7 @@ class Clickwhale_Ajax {
 
     public function map_csv() {
         check_ajax_referer( 'map_csv', 'security' );
+        Helper::ajax_check_access();
         if ( !isset( $_FILES['file'] ) ) {
             $error = new WP_Error('001', __( 'Please, select .csv file', 'clickwhale' ));
             wp_send_json_error( $error );
@@ -840,6 +855,7 @@ class Clickwhale_Ajax {
 
     public function check_slug_for_import() {
         check_ajax_referer( 'check_slug', 'security' );
+        Helper::ajax_check_access();
         global $wpdb;
         $links_table = $wpdb->prefix . 'clickwhale_links';
         $table = '`' . esc_sql( $links_table ) . '`';
@@ -850,6 +866,7 @@ class Clickwhale_Ajax {
 
     public function import_csv() {
         check_ajax_referer( 'import_csv', 'security' );
+        Helper::ajax_check_access();
         global $wpdb;
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $data = ( isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : null );
@@ -897,6 +914,7 @@ class Clickwhale_Ajax {
 
     public function export_csv() {
         check_ajax_referer( 'export_csv', 'security' );
+        Helper::ajax_check_access();
         if ( empty( $_POST['categories'] ) || empty( $_POST['columns'] ) ) {
             $error = new WP_Error('003', __( 'Bad request', 'clickwhale' ));
             wp_send_json_error( $error );
@@ -1004,6 +1022,7 @@ class Clickwhale_Ajax {
 
     public function select_link() {
         check_ajax_referer( 'clickwhale_select_link', 'security' );
+        Helper::ajax_check_access();
         $id = intval( $_POST['id'] );
         $link = Links_Helper::get_by_id( $id );
         if ( empty( $link['id'] ) ) {
@@ -1018,6 +1037,7 @@ class Clickwhale_Ajax {
      */
     public function amz_connect_validate_api_key() {
         check_ajax_referer( 'clickwhale_amz_connect_validate', 'security' );
+        Helper::ajax_check_access();
         $api_key = ( isset( $_POST['api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['api_key'] ) ) : '' );
         if ( empty( $api_key ) ) {
             wp_send_json_error( array(
@@ -1037,6 +1057,7 @@ class Clickwhale_Ajax {
      */
     public function amz_connect_get_quota() {
         check_ajax_referer( 'clickwhale_amz_connect_quota', 'security' );
+        Helper::ajax_check_access();
         $force = !empty( $_POST['force'] );
         if ( !$force ) {
             $cached = get_transient( 'clickwhale_amz_connect_quota' );
@@ -1068,6 +1089,7 @@ class Clickwhale_Ajax {
      */
     public function amz_connect_get_product() {
         check_ajax_referer( 'clickwhale_amz_connect_validate', 'security' );
+        Helper::ajax_check_access();
         $asin = ( isset( $_POST['asin'] ) ? sanitize_text_field( wp_unslash( $_POST['asin'] ) ) : '' );
         $store = ( isset( $_POST['store'] ) ? sanitize_text_field( wp_unslash( $_POST['store'] ) ) : '' );
         if ( empty( $asin ) || empty( $store ) ) {

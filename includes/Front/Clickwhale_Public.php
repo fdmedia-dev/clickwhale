@@ -342,7 +342,7 @@ final class Clickwhale_Public {
 				);
 			}, $tpl );
 
-			if ( isset( $link['sponsored'] ) ) {
+			if ( ! empty( $link['sponsored'] ) ) {
 				if ( preg_match( '/rel=["\']?([^"\'>]+)["\']?/', $tpl, $matches ) ) {
 					$tpl = str_replace( 'rel="', 'rel="sponsored ', $tpl );
 				} else {

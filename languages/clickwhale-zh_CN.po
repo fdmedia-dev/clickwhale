@@ -52,7 +52,7 @@ msgstr "编辑"
 #: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:77
 #: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:140
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:63
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:201
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:203
 #: includes/minn-admin.php:317
 #: includes/minn-admin.php:395
 #: includes/minn-admin.php:404
@@ -62,7 +62,7 @@ msgstr "删除"
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:159
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:169
 #: includes/Admin/Links/Clickwhale_Links_List_Table.php:353
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:177
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:179
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:164
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:233
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:371
@@ -76,12 +76,12 @@ msgstr "删除"
 #: templates/admin/linkpages/edit.php:131
 #: templates/admin/links/edit.php:97
 #: templates/admin/smart-displays/edit.php:109
-#: templates/admin/tracking-codes/edit.php:58
+#: templates/admin/tracking-codes/edit.php:65
 msgid "Title"
 msgstr "标题"
 
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:160
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:178
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:180
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:439
 #: includes/minn-admin.php:253
 #: includes/minn-admin.php:288
@@ -91,7 +91,7 @@ msgstr "标题"
 #: templates/admin/links/edit.php:244
 #: templates/admin/links/edit.php:249
 #: templates/admin/smart-displays/edit.php:215
-#: templates/admin/tracking-codes/edit.php:471
+#: templates/admin/tracking-codes/edit.php:474
 msgid "Description"
 msgstr "描述"
 
@@ -123,7 +123,7 @@ msgid "Links"
 msgstr "链接"
 
 #: includes/Admin/Clickwhale_Admin.php:108
-#: includes/Clickwhale.php:550
+#: includes/Clickwhale.php:542
 msgid "Add New Link"
 msgstr "添加新链接"
 
@@ -138,12 +138,12 @@ msgid "Categories"
 msgstr "类别"
 
 #: includes/Admin/Clickwhale_Admin.php:110
-#: includes/Clickwhale.php:562
+#: includes/Clickwhale.php:554
 msgid "Add New Category"
 msgstr "添加新类别"
 
 #: includes/Admin/Clickwhale_Admin.php:113
-#: includes/Admin/Clickwhale_Settings.php:868
+#: includes/Admin/Clickwhale_Settings.php:873
 #: pro/includes/Admin/Statistics/Linkpages.php:28
 #: pro/templates/admin/statistics/statistics.php:21
 #: templates/admin/settings/pro.php:30
@@ -158,13 +158,13 @@ msgid "Link Pages"
 msgstr "链接页面"
 
 #: includes/Admin/Clickwhale_Admin.php:114
-#: includes/Clickwhale.php:574
+#: includes/Clickwhale.php:566
 #, fuzzy
 msgid "Add New Link Page"
 msgstr "添加新链接页面"
 
 #: includes/Admin/Clickwhale_Admin.php:115
-#: includes/Admin/Clickwhale_Settings.php:925
+#: includes/Admin/Clickwhale_Settings.php:930
 #: pro/includes/Admin/Clickwhale_Pro_Settings.php:309
 #: templates/admin/settings/pro.php:40
 #: templates/admin/settings/pro.php:71
@@ -173,7 +173,7 @@ msgid "Tracking Codes"
 msgstr "跟踪代码"
 
 #: includes/Admin/Clickwhale_Admin.php:116
-#: includes/Clickwhale.php:586
+#: includes/Clickwhale.php:578
 #, fuzzy
 msgid "Add New Tracking Code"
 msgstr "添加新跟踪代码"
@@ -227,8 +227,8 @@ msgid "Detailed Statistics"
 msgstr "详细统计数据"
 
 #: includes/Admin/Clickwhale_Admin.php:623
-#: includes/Admin/Clickwhale_Settings.php:905
 #: includes/Admin/Clickwhale_Settings.php:910
+#: includes/Admin/Clickwhale_Settings.php:915
 #: includes/Admin/Links/Clickwhale_Link_Edit.php:88
 #: includes/Admin/Links/Clickwhale_Link_Edit.php:119
 #: includes/Admin/Links/Clickwhale_Link_Edit.php:122
@@ -317,103 +317,103 @@ msgstr "文档"
 msgid "Copied!"
 msgstr "复制！"
 
-#: includes/Admin/Clickwhale_Ajax.php:120
+#: includes/Admin/Clickwhale_Ajax.php:124
 #, fuzzy
 msgid "Nothing to migrate"
 msgstr "无须迁移"
 
-#: includes/Admin/Clickwhale_Ajax.php:156
+#: includes/Admin/Clickwhale_Ajax.php:161
 #, fuzzy
 msgid "Successfully deleted! Page will be reloaded..."
 msgstr "成功删除！页面将重新加载..."
 
-#: includes/Admin/Clickwhale_Ajax.php:177
+#: includes/Admin/Clickwhale_Ajax.php:183
 #, fuzzy
 msgid "All statistic has been reset"
 msgstr "所有统计数据已重置"
 
-#: includes/Admin/Clickwhale_Ajax.php:194
+#: includes/Admin/Clickwhale_Ajax.php:200
 #, fuzzy
 msgid "All plugin tables has been reset"
 msgstr "已重置所有插件表"
 
-#: includes/Admin/Clickwhale_Ajax.php:222
+#: includes/Admin/Clickwhale_Ajax.php:228
 #, fuzzy
 msgid "All plugin settings has been restored"
 msgstr "已恢复所有插件设置"
 
-#: includes/Admin/Clickwhale_Ajax.php:779
 #: includes/Admin/Clickwhale_Ajax.php:793
-#: includes/Admin/Clickwhale_Ajax.php:890
-#: includes/Admin/Clickwhale_Ajax.php:900
+#: includes/Admin/Clickwhale_Ajax.php:807
+#: includes/Admin/Clickwhale_Ajax.php:905
+#: includes/Admin/Clickwhale_Ajax.php:915
 #: includes/Admin/Import/Clickwhale_Import.php:83
 #: includes/Admin/Import/Clickwhale_Import.php:121
 #, fuzzy
 msgid "Please, select .csv file"
 msgstr "请选择 .csv 文件"
 
-#: includes/Admin/Clickwhale_Ajax.php:852
+#: includes/Admin/Clickwhale_Ajax.php:866
 msgid "Column name"
 msgstr "列名称"
 
-#: includes/Admin/Clickwhale_Ajax.php:853
+#: includes/Admin/Clickwhale_Ajax.php:867
 msgid "Map to field"
 msgstr "映射到字段"
 
-#: includes/Admin/Clickwhale_Ajax.php:859
+#: includes/Admin/Clickwhale_Ajax.php:873
 msgid "Do not import"
 msgstr "不导入"
 
-#: includes/Admin/Clickwhale_Ajax.php:870
+#: includes/Admin/Clickwhale_Ajax.php:884
 msgid "Example:"
 msgstr "例如："
 
-#: includes/Admin/Clickwhale_Ajax.php:910
+#: includes/Admin/Clickwhale_Ajax.php:925
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:84
 #: pro/includes/Admin/ContentTemplates/Clickwhale_Pro_Link_Content_Templates.php:100
 #: templates/admin/links/edit.php:37
 msgid "Default"
 msgstr "默认"
 
-#: includes/Admin/Clickwhale_Ajax.php:931
+#: includes/Admin/Clickwhale_Ajax.php:946
 #, fuzzy
 msgid "Error opening file!"
 msgstr "打开文件出错！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1064
+#: includes/Admin/Clickwhale_Ajax.php:1081
 msgid "Nothing to import!"
 msgstr "没什么可导入的！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1120
+#: includes/Admin/Clickwhale_Ajax.php:1138
 msgid "Bad request"
 msgstr "错误的请求"
 
-#: includes/Admin/Clickwhale_Ajax.php:1196
-#: includes/Admin/Clickwhale_Ajax.php:1206
+#: includes/Admin/Clickwhale_Ajax.php:1214
+#: includes/Admin/Clickwhale_Ajax.php:1224
 msgid "Nothing to export"
 msgstr "没有可以输出的文件"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:132
-#, fuzzy
+#: includes/Admin/Clickwhale_Instance_Edit.php:192
 msgid "You attempted to edit an item that does not exist. Perhaps it was deleted?"
 msgstr "您试图编辑一个不存在的项目。也许它已被删除？"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:133
+#: includes/Admin/Clickwhale_Instance_Edit.php:121
+#: includes/Admin/Clickwhale_Instance_Edit.php:193
 #: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1141
 msgid "Error"
 msgstr "错误"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:135
+#: includes/Admin/Clickwhale_Instance_Edit.php:195
 msgid "Back"
 msgstr "返回"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:176
+#: includes/Admin/Clickwhale_Instance_Edit.php:236
 #. translators: %s: item title
 #, fuzzy,php-format
 msgid "%s was successfully saved"
 msgstr "%s 已成功保存"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:185
+#: includes/Admin/Clickwhale_Instance_Edit.php:245
 #. translators: %s: item title
 #, fuzzy,php-format
 msgid "%s was successfully updated"
@@ -451,7 +451,7 @@ msgid "Check to disable tracking of views and clicks."
 msgstr "选中以禁用浏览和点击跟踪。"
 
 #: includes/Admin/Clickwhale_Settings.php:216
-#: templates/admin/tracking-codes/edit.php:455
+#: templates/admin/tracking-codes/edit.php:458
 msgid "Exclude User Roles"
 msgstr "排除用户角色"
 
@@ -528,17 +528,17 @@ msgstr "随机鼻涕虫"
 msgid "Check to <u>not</u> suggest a random link slug when creating a new link."
 msgstr "勾选在创建新链接时<u>不</u>建议使用随机链接标题。"
 
-#: includes/Admin/Clickwhale_Settings.php:860
+#: includes/Admin/Clickwhale_Settings.php:865
 #: includes/Admin/Links/Clickwhale_Link_Edit.php:53
 #: templates/admin/linkpages/edit.php:125
 msgid "General"
 msgstr "常规"
 
-#: includes/Admin/Clickwhale_Settings.php:864
+#: includes/Admin/Clickwhale_Settings.php:869
 msgid "Tracking"
 msgstr "跟踪"
 
-#: includes/Admin/Clickwhale_Settings.php:872
+#: includes/Admin/Clickwhale_Settings.php:877
 #: templates/admin/settings/pro.php:30
 #: templates/admin/settings/pro.php:35
 #: templates/admin/settings/pro.php:45
@@ -656,7 +656,7 @@ msgid "Clicks"
 msgstr "点击"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:174
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:180
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:182
 msgid "Author"
 msgstr "作者"
 
@@ -962,51 +962,51 @@ msgstr "你确定吗？此操作将重置插件表并删除所有现有数据。
 msgid "Are you sure? This action will reset all statistic. This process cannot be undone!"
 msgstr "你确定吗？此操作将重置所有统计数据。此过程不可撤销！"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:176
-#: templates/admin/tracking-codes/edit.php:487
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:178
+#: templates/admin/tracking-codes/edit.php:490
 #, fuzzy
 msgid "Active"
 msgstr "激活"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:179
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:181
 msgid "Position"
 msgstr "位置"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:181
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:183
 #: includes/minn-admin.php:220
 #: includes/minn-admin.php:363
 #, fuzzy
 msgid "Created"
 msgstr "创建"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:337
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:339
 #, fuzzy
 msgid "No Tracking Codes Found"
 msgstr "未找到跟踪代码"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:56
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:67
 #, fuzzy
 msgid "Where do you want to add this code?"
 msgstr "您想在哪里添加这段代码？"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:78
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:89
 #, fuzzy
 msgid "Standard code tracking"
 msgstr "标准代码跟踪"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:104
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:115
 #, fuzzy
 msgid "WooCommerce conversion"
 msgstr "WooCommerce 转换"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:131
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:142
 #, fuzzy
 msgid "EDD conversion"
 msgstr "EDD 转换"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:178
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:199
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:216
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:189
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:210
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:227
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1268
 #: pro/includes/Admin/Statistics/Statistics.php:670
 #: pro/includes/Admin/Statistics/Statistics.php:1138
@@ -1014,58 +1014,58 @@ msgstr "EDD 转换"
 msgid "All"
 msgstr "所有"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:350
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:365
 #, fuzzy
 msgid "Select Code position"
 msgstr "选择代码位置"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:356
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:371
 #, fuzzy
 msgid "Select"
 msgstr "选择"
 
-#: includes/Clickwhale.php:365
+#: includes/Clickwhale.php:357
 msgid "General Options"
 msgstr "常规选项"
 
-#: includes/Clickwhale.php:366
+#: includes/Clickwhale.php:358
 #, fuzzy
 msgid "Set up ClickWhale plugin global options."
 msgstr "设置 ClickWhale 插件的全局选项。"
 
-#: includes/Clickwhale.php:373
+#: includes/Clickwhale.php:365
 msgid "Tracking Options"
 msgstr "跟踪选项"
 
-#: includes/Clickwhale.php:374
+#: includes/Clickwhale.php:366
 #, fuzzy
 msgid "Set up ClickWhale plugin global link tracking options."
 msgstr "设置 ClickWhale 插件的全局链接跟踪选项。"
 
-#: includes/Clickwhale.php:390
+#: includes/Clickwhale.php:382
 #, fuzzy
 msgid "Link Manager Options"
 msgstr "链接管理器选项"
 
-#: includes/Clickwhale.php:391
+#: includes/Clickwhale.php:383
 #, fuzzy
 msgid "Global settings for ClickWhale Links."
 msgstr "ClickWhale 链接的全局设置。"
 
-#: includes/Clickwhale.php:545
+#: includes/Clickwhale.php:537
 msgid "New Link"
 msgstr "新链接"
 
-#: includes/Clickwhale.php:557
+#: includes/Clickwhale.php:549
 msgid "New Category"
 msgstr "新分类"
 
-#: includes/Clickwhale.php:569
+#: includes/Clickwhale.php:561
 #, fuzzy
 msgid "New Link Page"
 msgstr "新链接页面"
 
-#: includes/Clickwhale.php:581
+#: includes/Clickwhale.php:573
 #, fuzzy
 msgid "New Tracking Code"
 msgstr "新跟踪代码"
@@ -1161,14 +1161,14 @@ msgstr "删除图像"
 msgid "Reset"
 msgstr "重置"
 
-#: includes/Front/Clickwhale_Public_Linkpage.php:373
+#: includes/Front/Clickwhale_Public_Linkpage.php:372
 #: includes/Front/SmartDisplays/Clickwhale_Smart_Display_Template.php:256
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Preview.php:68
 msgid "Powered by"
 msgstr "技术支持"
 
 #: includes/Admin/Clickwhale_Admin.php:122
-#: includes/Front/Clickwhale_Public_Linkpage.php:390
+#: includes/Front/Clickwhale_Public_Linkpage.php:389
 #, fuzzy
 msgid "Edit Link Page"
 msgstr "编辑链接页面"
@@ -1282,12 +1282,12 @@ msgstr "关键词自动链接器选项"
 msgid "Global settings for the Keyword Auto Linker."
 msgstr "关键字自动链接器的全局设置。"
 
-#: includes/Clickwhale.php:381
+#: includes/Clickwhale.php:373
 #, fuzzy
 msgid "Link Pages Options"
 msgstr "链接页面选项"
 
-#: includes/Clickwhale.php:382
+#: includes/Clickwhale.php:374
 #, fuzzy
 msgid "Global settings for the Link Pages."
 msgstr "链接页面的全局设置。"
@@ -1342,7 +1342,7 @@ msgid ""
 msgstr "如果您是我们<a href=\"%s\" target=\"_blank\">联盟计划</a>的会员，请输入您的个人联盟链接。<br>，它将自动用于您链接页面的页脚。"
 
 #: includes/Admin/Clickwhale_Settings.php:404
-#: includes/Admin/Clickwhale_Settings.php:643
+#: includes/Admin/Clickwhale_Settings.php:648
 msgid "Credits"
 msgstr "积分"
 
@@ -2083,7 +2083,7 @@ msgid "e.g. affiliate-links"
 msgstr "例如联盟链接"
 
 #: templates/admin/categories/edit.php:113
-#: templates/admin/tracking-codes/edit.php:476
+#: templates/admin/tracking-codes/edit.php:479
 msgid "Your comment here"
 msgstr "你在这里的评论"
 
@@ -2231,7 +2231,7 @@ msgstr "页面背景"
 msgid "Link Page Links Customization Options"
 msgstr "链接页面链接自定义选项"
 
-#: includes/Admin/Clickwhale_Settings.php:522
+#: includes/Admin/Clickwhale_Settings.php:527
 #: templates/admin/linkpages/edit.php:434
 msgid "Background Color"
 msgstr "背景颜色"
@@ -2241,7 +2241,7 @@ msgstr "背景颜色"
 msgid "Set link background color (normal state)"
 msgstr "设置链接背景颜色（正常状态）"
 
-#: includes/Admin/Clickwhale_Settings.php:538
+#: includes/Admin/Clickwhale_Settings.php:543
 #: templates/admin/linkpages/edit.php:448
 #, fuzzy
 msgid "Background Color (hover/active)"
@@ -2252,7 +2252,7 @@ msgstr "背景颜色（悬停/激活）"
 msgid "Set link background color (hover/active)"
 msgstr "设置链接背景颜色（悬停/激活）"
 
-#: includes/Admin/Clickwhale_Settings.php:490
+#: includes/Admin/Clickwhale_Settings.php:495
 #: templates/admin/linkpages/edit.php:462
 msgid "Text Color"
 msgstr "文本颜色"
@@ -2262,7 +2262,7 @@ msgstr "文本颜色"
 msgid "Set link text color (normal state)"
 msgstr "设置链接文本颜色（正常状态）"
 
-#: includes/Admin/Clickwhale_Settings.php:506
+#: includes/Admin/Clickwhale_Settings.php:511
 #: templates/admin/linkpages/edit.php:476
 #, fuzzy
 msgid "Text Color (hover/active)"
@@ -2350,7 +2350,7 @@ msgstr "查看实时预览"
 
 #: templates/admin/linkpages/edit.php:701
 #: templates/admin/smart-displays/edit.php:426
-#: templates/admin/tracking-codes/edit.php:512
+#: templates/admin/tracking-codes/edit.php:515
 msgid "Save"
 msgstr "保存"
 
@@ -2397,7 +2397,7 @@ msgstr "复制链接"
 
 #: templates/admin/links/list.php:51
 #: templates/admin/tools/tools.php:28
-#: templates/admin/tools/tools.php:137
+#: templates/admin/tools/tools.php:139
 msgid "Import"
 msgstr "导入"
 
@@ -2546,51 +2546,51 @@ msgstr "无数据迁移！"
 msgid "You do not have active plugins from which we can transfer data."
 msgstr "您没有激活插件，我们无法从中传输数据。"
 
-#: templates/admin/tools/tools.php:87
+#: templates/admin/tools/tools.php:89
 msgid "Restore default settings"
 msgstr "恢复默认设置"
 
-#: templates/admin/tools/tools.php:100
+#: templates/admin/tools/tools.php:102
 #, fuzzy
 msgid "Delete all plugin data now"
 msgstr "立即删除所有插件数据"
 
-#: templates/admin/tools/tools.php:112
+#: templates/admin/tools/tools.php:114
 #, fuzzy
 msgid "Reset all tracking data now"
 msgstr "立即重置所有跟踪数据"
 
-#: templates/admin/tools/tools.php:128
+#: templates/admin/tools/tools.php:130
 msgid "Upload CSV file"
 msgstr "上传 CSV 格式文件"
 
-#: templates/admin/tools/tools.php:131
+#: templates/admin/tools/tools.php:133
 msgid "Column mapping"
 msgstr "列映射"
 
-#: templates/admin/tools/tools.php:134
+#: templates/admin/tools/tools.php:136
 msgid "Edit fields"
 msgstr "编辑字段"
 
-#: templates/admin/tools/tools.php:145
+#: templates/admin/tools/tools.php:147
 #, fuzzy
 msgid "Upload import file"
 msgstr "上传导入文件"
 
-#: templates/admin/tools/tools.php:154
+#: templates/admin/tools/tools.php:156
 msgid "Continue"
 msgstr "继续"
 
-#: templates/admin/tools/tools.php:162
+#: templates/admin/tools/tools.php:164
 msgid "Run Importer"
 msgstr "运行导入"
 
-#: templates/admin/tools/tools.php:172
+#: templates/admin/tools/tools.php:174
 #, fuzzy
 msgid "Go to links"
 msgstr "转到链接"
 
-#: templates/admin/tools/tools.php:185
+#: templates/admin/tools/tools.php:187
 msgid "Generate CSV"
 msgstr "生成CSV"
 
@@ -2598,80 +2598,80 @@ msgstr "生成CSV"
 msgid "Tracking Code"
 msgstr "跟踪代码"
 
-#: templates/admin/tracking-codes/edit.php:52
+#: templates/admin/tracking-codes/edit.php:59
 #, fuzzy
 msgid "Tracking Code Edit Table"
 msgstr "跟踪代码编辑表"
 
-#: templates/admin/tracking-codes/edit.php:64
+#: templates/admin/tracking-codes/edit.php:71
 #, fuzzy
 msgid "e.g. Google Tag Manager Code"
 msgstr "例如：谷歌标签管理器代码"
 
-#: templates/admin/tracking-codes/edit.php:76
+#: templates/admin/tracking-codes/edit.php:83
 msgid "Code"
 msgstr "代码"
 
-#: templates/admin/tracking-codes/edit.php:81
+#: templates/admin/tracking-codes/edit.php:88
 #, fuzzy
 msgid "Paste your code here."
 msgstr "在此粘贴您的代码。"
 
-#: templates/admin/tracking-codes/edit.php:93
+#: templates/admin/tracking-codes/edit.php:100
 msgid "Code Position"
 msgstr "代码位置"
 
-#: templates/admin/tracking-codes/edit.php:113
+#: templates/admin/tracking-codes/edit.php:116
 #, fuzzy
 msgid "In which page do you want to insert this code?"
 msgstr "您想在哪个页面插入这段代码？"
 
-#: templates/admin/tracking-codes/edit.php:125
+#: templates/admin/tracking-codes/edit.php:128
 #, fuzzy
 msgid "Whole website"
 msgstr "整个网站"
 
-#: templates/admin/tracking-codes/edit.php:126
+#: templates/admin/tracking-codes/edit.php:129
 msgid "Specific page"
 msgstr "特定的页面"
 
-#: templates/admin/tracking-codes/edit.php:148
+#: templates/admin/tracking-codes/edit.php:151
 #, fuzzy
 msgid "Include <strong>ClickWhale Link Pages</strong>"
 msgstr "包含<strong>ClickWhale 链接页面</strong>"
 
-#: templates/admin/tracking-codes/edit.php:194
+#: templates/admin/tracking-codes/edit.php:197
 #, fuzzy
 msgid "Exclude <strong>ClickWhale Link Pages</strong>"
 msgstr "排除<strong>ClickWhale 链接页面</strong>"
 
-#: templates/admin/tracking-codes/edit.php:246
-#: templates/admin/tracking-codes/edit.php:352
+#: templates/admin/tracking-codes/edit.php:249
+#: templates/admin/tracking-codes/edit.php:355
 #. translators: %s: post type label
 #. translators: %s: taxonomy label
 #, fuzzy,php-format
 msgid "Include <strong>%s</strong>"
 msgstr "包括 <strong>%s</strong>"
 
-#: templates/admin/tracking-codes/edit.php:296
-#: templates/admin/tracking-codes/edit.php:402
+#: templates/admin/tracking-codes/edit.php:299
+#: templates/admin/tracking-codes/edit.php:405
 #. translators: %s: post type label
 #. translators: %s: taxonomy label
 #, fuzzy,php-format
 msgid "Exclude <strong>%s</strong>"
 msgstr "不包括 <strong>%s</strong>"
 
-#: templates/admin/tracking-codes/edit.php:461
+#: templates/admin/tracking-codes/edit.php:464
 #, fuzzy
 msgid "Check the user roles for which the script should not be executed."
 msgstr "检查不应执行脚本的用户角色。"
 
-#: templates/admin/tracking-codes/edit.php:477
+#: templates/admin/tracking-codes/edit.php:480
 #, fuzzy
 msgid "Optional comment to the tracking code."
 msgstr "跟踪代码的可选注释。"
 
-#: templates/admin/tracking-codes/edit.php:493
+#: templates/admin/tracking-codes/edit.php:496
 msgid "Enable Tracking Code"
 msgstr "启用跟踪代码"
 
@@ -2697,7 +2697,7 @@ msgstr "编辑类别"
 msgid "Edit Tracking Code"
 msgstr "编辑跟踪代码"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:219
+#: includes/Admin/Clickwhale_Instance_Edit.php:279
 #. translators: %1$s: item title, %2$s: instance title (e.g. Link Page, Category)
 #, php-format
 msgid "Edit \"%1$s\" %2$s"
@@ -2905,19 +2905,19 @@ msgstr "您可以重命名（或删除）当前关键字，或在<a href=\"%s\" 
 msgid "The keyword you entered: <b>%s</b> has already been added to this link. Please rename or remove the duplicates."
 msgstr "您输入的关键字：<b>%s</b>已添加到此链接中。请重命名或删除重复项。"
 
-#: includes/Admin/Clickwhale_Ajax.php:1097
+#: includes/Admin/Clickwhale_Ajax.php:1114
 #. translators: %s: link title
 #, php-format
 msgid "Link <strong>&quot;%s&quot;</strong> successfully imported!"
 msgstr "链接 <strong>&quot;%s&quot;</strong> 成功导入！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1103
+#: includes/Admin/Clickwhale_Ajax.php:1120
 #. translators: %s: link title
 #, php-format
 msgid "<strong>Error!</strong> Link <strong>&quot;%s&quot;</strong> not imported!"
 msgstr "<strong>错误！</strong> 链接 <strong>&quot;%s&quot;</strong> 未导入！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1156
+#: includes/Admin/Clickwhale_Ajax.php:1174
 msgid "No valid columns selected"
 msgstr "未选择有效的列"
 
@@ -3064,7 +3064,7 @@ msgstr "此别名已在 %1$s 中使用（%2$s ID: %3$d）"
 msgid "Something went wrong: %s"
 msgstr "出现错误：%s"
 
-#: includes/Admin/Clickwhale_Ajax.php:787
+#: includes/Admin/Clickwhale_Ajax.php:801
 msgid "Invalid upload."
 msgstr "无效的上传。"
 
@@ -3183,15 +3183,15 @@ msgid ""
 "target=\"_blank\">reading settings!</a>"
 msgstr "搜索引擎不允许索引此站点。请查看 <a href=\"%s\" target=\"_blank\">阅读设置</a> 中的“搜索引擎可见性”选项！"
 
-#: templates/admin/tracking-codes/edit.php:99
+#: includes/Helpers/Tracking_Codes_Helper.php:94
 msgid "Before </head>"
 msgstr "在 </head> 之前"
 
-#: templates/admin/tracking-codes/edit.php:100
+#: includes/Helpers/Tracking_Codes_Helper.php:95
 msgid "After <body>"
 msgstr "在 <body> 之后"
 
-#: templates/admin/tracking-codes/edit.php:101
+#: includes/Helpers/Tracking_Codes_Helper.php:96
 msgid "Before </body>"
 msgstr "在 </body> 之前"
 
@@ -3215,12 +3215,12 @@ msgid "Check to replace keywords inside ACF Fields (text, textarea, WYSIWYG, rep
 msgstr "检查以在ACF字段（文本、文本区域、所见即所得、重复器、灵活内容）中替换关键词。"
 
 #: includes/Admin/Clickwhale_Admin.php:111
-#: includes/Admin/Clickwhale_Settings.php:876
+#: includes/Admin/Clickwhale_Settings.php:881
 msgid "Smart Displays"
 msgstr "智能显示器"
 
 #: includes/Admin/Clickwhale_Admin.php:112
-#: includes/Clickwhale.php:598
+#: includes/Clickwhale.php:590
 msgid "Add New Smart Display"
 msgstr "添加新的智能显示器"
 
@@ -3233,80 +3233,80 @@ msgid "Reset color"
 msgstr "重置颜色"
 
 #: includes/Admin/Clickwhale_Settings.php:353
-#: includes/Admin/Clickwhale_Settings.php:450
+#: includes/Admin/Clickwhale_Settings.php:455
 msgid "Disclosure Text"
 msgstr "披露文本"
 
-#: includes/Admin/Clickwhale_Settings.php:459
+#: includes/Admin/Clickwhale_Settings.php:464
 msgid "Set default disclosure text"
 msgstr "设置默认披露文本"
 
-#: includes/Admin/Clickwhale_Settings.php:464
-#: includes/Clickwhale.php:433
+#: includes/Admin/Clickwhale_Settings.php:469
+#: includes/Clickwhale.php:425
 msgid "Primary Button"
 msgstr "主按钮"
 
-#: includes/Admin/Clickwhale_Settings.php:475
+#: includes/Admin/Clickwhale_Settings.php:480
 msgid "Text"
 msgstr "文本"
 
-#: includes/Admin/Clickwhale_Settings.php:485
+#: includes/Admin/Clickwhale_Settings.php:490
 msgid "Set default text for primary button"
 msgstr "设置主按钮的默认文本"
 
-#: includes/Admin/Clickwhale_Settings.php:501
+#: includes/Admin/Clickwhale_Settings.php:506
 msgid "Set default text color (normal state) for primary button"
 msgstr "设置主按钮的默认文本颜色（正常状态）"
 
-#: includes/Admin/Clickwhale_Settings.php:517
+#: includes/Admin/Clickwhale_Settings.php:522
 msgid "Set default text color (hover/active) for primary button"
 msgstr "设置主按钮的默认文本颜色（悬停/活动）"
 
-#: includes/Admin/Clickwhale_Settings.php:533
+#: includes/Admin/Clickwhale_Settings.php:538
 msgid "Set default background color (normal state) for primary button"
 msgstr "设置主按钮的默认背景颜色（正常状态）"
 
-#: includes/Admin/Clickwhale_Settings.php:549
+#: includes/Admin/Clickwhale_Settings.php:554
 msgid "Set default background color (hover/active) for primary button"
 msgstr "设置主按钮的默认背景颜色（悬停/活动）"
 
-#: includes/Admin/Clickwhale_Settings.php:554
+#: includes/Admin/Clickwhale_Settings.php:559
 msgid "Border Width"
 msgstr "边框宽度"
 
-#: includes/Admin/Clickwhale_Settings.php:566
+#: includes/Admin/Clickwhale_Settings.php:571
 msgid "Set default border width for primary button"
 msgstr "设置主按钮的默认边框宽度"
 
-#: includes/Admin/Clickwhale_Settings.php:571
+#: includes/Admin/Clickwhale_Settings.php:576
 msgid "Border Style"
 msgstr "边框样式"
 
-#: includes/Admin/Clickwhale_Settings.php:581
+#: includes/Admin/Clickwhale_Settings.php:586
 msgid "Set default border style for primary button"
 msgstr "设置主按钮的默认边框样式"
 
-#: includes/Admin/Clickwhale_Settings.php:586
+#: includes/Admin/Clickwhale_Settings.php:591
 msgid "Border Radius"
 msgstr "边框半径"
 
-#: includes/Admin/Clickwhale_Settings.php:598
+#: includes/Admin/Clickwhale_Settings.php:603
 msgid "Set default border radius for primary button"
 msgstr "设置主按钮的默认边框半径"
 
-#: includes/Admin/Clickwhale_Settings.php:603
+#: includes/Admin/Clickwhale_Settings.php:608
 msgid "Border Color"
 msgstr "边框颜色"
 
-#: includes/Admin/Clickwhale_Settings.php:614
+#: includes/Admin/Clickwhale_Settings.php:619
 msgid "Set default border color (normal state) for primary button"
 msgstr "设置主按钮的默认边框颜色（正常状态）"
 
-#: includes/Admin/Clickwhale_Settings.php:619
+#: includes/Admin/Clickwhale_Settings.php:624
 msgid "Border Color (hover/active)"
 msgstr "边框颜色（悬停/活动）"
 
-#: includes/Admin/Clickwhale_Settings.php:630
+#: includes/Admin/Clickwhale_Settings.php:635
 msgid "Set default border color (hover/active) for primary button"
 msgstr "设置主按钮的默认边框颜色（悬停/活动）"
 
@@ -3325,15 +3325,15 @@ msgstr "短代码"
 msgid "No Smart Displays Found"
 msgstr "未找到智能显示器"
 
-#: includes/Clickwhale.php:406
+#: includes/Clickwhale.php:398
 msgid "Smart Displays Options"
 msgstr "智能显示器选项"
 
-#: includes/Clickwhale.php:407
+#: includes/Clickwhale.php:399
 msgid "Global settings for the Smart Displays."
 msgstr "智能显示器的全局设置。"
 
-#: includes/Clickwhale.php:593
+#: includes/Clickwhale.php:585
 msgid "New Smart Display"
 msgstr "新的智能显示器"
 
@@ -3428,86 +3428,86 @@ msgstr "无效的API密钥"
 msgid "Validating..."
 msgstr "正在验证..."
 
-#: includes/Admin/Clickwhale_Ajax.php:1310
-#: includes/Admin/Clickwhale_Ajax.php:1343
+#: includes/Admin/Clickwhale_Ajax.php:1331
+#: includes/Admin/Clickwhale_Ajax.php:1365
 #: includes/Helpers/Integrations_Helper.php:172
 msgid "AMZ Connect API key is not configured"
 msgstr "AMZ Connect API密钥未配置"
 
-#: includes/Admin/Clickwhale_Ajax.php:1337
+#: includes/Admin/Clickwhale_Ajax.php:1359
 msgid "ASIN and store are required"
 msgstr "ASIN和商店是必需的"
 
-#: includes/Admin/Clickwhale_Settings.php:672
-#: includes/Clickwhale.php:475
+#: includes/Admin/Clickwhale_Settings.php:677
+#: includes/Clickwhale.php:467
 msgid "About"
 msgstr "关于"
 
-#: includes/Admin/Clickwhale_Settings.php:684
+#: includes/Admin/Clickwhale_Settings.php:689
 msgid "API Key"
 msgstr "API密钥"
 
-#: includes/Admin/Clickwhale_Settings.php:698
+#: includes/Admin/Clickwhale_Settings.php:703
 msgid "Usage Quota"
 msgstr "使用配额"
 
-#: includes/Admin/Clickwhale_Settings.php:711
-#: includes/Clickwhale.php:501
+#: includes/Admin/Clickwhale_Settings.php:716
+#: includes/Clickwhale.php:493
 #: templates/admin/smart-displays/edit.php:310
 msgid "Store"
 msgstr "商店"
 
-#: includes/Admin/Clickwhale_Settings.php:724
+#: includes/Admin/Clickwhale_Settings.php:729
 msgid "Used as the default when creating a new Smart Display. Can be overridden per display."
 msgstr "在创建新的智能显示时用作默认值。可以按显示覆盖。"
 
-#: includes/Admin/Clickwhale_Settings.php:729
-#: includes/Clickwhale.php:486
+#: includes/Admin/Clickwhale_Settings.php:734
+#: includes/Clickwhale.php:478
 msgid "Tracking ID"
 msgstr "跟踪ID"
 
-#: includes/Admin/Clickwhale_Settings.php:741
+#: includes/Admin/Clickwhale_Settings.php:746
 #. translators: 1: Amazon Associates tracking ID example
 msgid "Your Amazon Associates tracking ID (e.g. mysite-21). Without it, your sales won't be attributed to your account."
 msgstr "您的亚马逊联属跟踪ID（例如mysite-21）。没有它，您的销售将无法归属到您的账户。"
 
-#: includes/Admin/Clickwhale_Settings.php:749
+#: includes/Admin/Clickwhale_Settings.php:754
 msgid "Output Settings"
 msgstr "输出设置"
 
-#: includes/Admin/Clickwhale_Settings.php:760
+#: includes/Admin/Clickwhale_Settings.php:765
 msgid "Button Text"
 msgstr "按钮文本"
 
-#: includes/Admin/Clickwhale_Settings.php:772
+#: includes/Admin/Clickwhale_Settings.php:777
 msgid "Default text shown on the buy button. Can be overridden per display."
 msgstr "在购买按钮上显示的默认文本。可以按显示覆盖。"
 
-#: includes/Admin/Clickwhale_Settings.php:780
+#: includes/Admin/Clickwhale_Settings.php:785
 msgid "Description Bullets"
 msgstr "描述要点"
 
-#: includes/Admin/Clickwhale_Settings.php:791
+#: includes/Admin/Clickwhale_Settings.php:796
 msgid "Maximum number of description bullet points to show. Set to 0 for all."
 msgstr "要显示的最大描述要点数。设置为0以显示全部。"
 
-#: includes/Admin/Clickwhale_Settings.php:797
+#: includes/Admin/Clickwhale_Settings.php:802
 msgid "Long Descriptions"
 msgstr "长描述"
 
-#: includes/Admin/Clickwhale_Settings.php:807
+#: includes/Admin/Clickwhale_Settings.php:812
 msgid "Truncate"
 msgstr "截断"
 
-#: includes/Admin/Clickwhale_Settings.php:808
+#: includes/Admin/Clickwhale_Settings.php:813
 msgid "Show \"Show more\" toggle"
 msgstr "显示“显示更多”切换"
 
-#: includes/Admin/Clickwhale_Settings.php:811
+#: includes/Admin/Clickwhale_Settings.php:816
 msgid "Used when a product has more bullet points than your limit."
 msgstr "当产品的要点超过您的限制时使用。"
 
-#: includes/Admin/Clickwhale_Settings.php:880
+#: includes/Admin/Clickwhale_Settings.php:885
 msgid "Integrations"
 msgstr "集成"
 
@@ -3555,45 +3555,45 @@ msgstr "以下智能显示因无法获取其亚马逊产品数据而变为非活
 msgid "Dismiss"
 msgstr "忽略"
 
-#: includes/Clickwhale.php:460
+#: includes/Clickwhale.php:452
 msgid "Integrations Options"
 msgstr "集成选项"
 
-#: includes/Clickwhale.php:461
+#: includes/Clickwhale.php:453
 msgid "Connect ClickWhale with the third-party services."
 msgstr "将ClickWhale与第三方服务连接。"
 
-#: includes/Clickwhale.php:464
+#: includes/Clickwhale.php:456
 msgid "AMZ Connect"
 msgstr "AMZ Connect"
 
-#: includes/Clickwhale.php:465
+#: includes/Clickwhale.php:457
 msgid "Amazon product data for Smart Displays"
 msgstr "智能显示的亚马逊产品数据"
 
-#: includes/Clickwhale.php:470
+#: includes/Clickwhale.php:462
 msgid ""
 "Fetches live Amazon product data (title, image, price, buy link) into your Smart Displays and keeps it up to date "
 "automatically."
 msgstr "获取实时亚马逊产品数据（标题、图片、价格、购买链接）到您的智能显示中，并自动保持更新。"
 
-#: includes/Clickwhale.php:476
+#: includes/Clickwhale.php:468
 msgid "API key"
 msgstr "API密钥"
 
-#: includes/Clickwhale.php:480
+#: includes/Clickwhale.php:472
 msgid "Default store"
 msgstr "默认商店"
 
-#: includes/Clickwhale.php:491
+#: includes/Clickwhale.php:483
 msgid "Default button text"
 msgstr "默认按钮文本"
 
-#: includes/Clickwhale.php:497
+#: includes/Clickwhale.php:489
 msgid "ASIN"
 msgstr "ASIN"
 
-#: includes/Clickwhale.php:508
+#: includes/Clickwhale.php:500
 msgid "Buy on Amazon"
 msgstr "在亚马逊上购买"
 
@@ -3721,19 +3721,19 @@ msgstr "在帖子内容之前"
 msgid "After post content"
 msgstr "在帖子内容之后"
 
-#: includes/Admin/Clickwhale_Settings.php:419
+#: includes/Admin/Clickwhale_Settings.php:424
 msgid "Custom CSS"
 msgstr "自定义 CSS"
 
-#: includes/Admin/Clickwhale_Settings.php:427
+#: includes/Admin/Clickwhale_Settings.php:432
 msgid "Added before the closing head tag on all Link Pages."
 msgstr "在所有链接页面的闭合头标签之前添加。"
 
-#: includes/Admin/Clickwhale_Settings.php:432
+#: includes/Admin/Clickwhale_Settings.php:437
 msgid "Custom JS"
 msgstr "自定义 JS"
 
-#: includes/Admin/Clickwhale_Settings.php:440
+#: includes/Admin/Clickwhale_Settings.php:445
 msgid "Added before the closing body tag on all Link Pages."
 msgstr "在所有链接页面的闭合 body 标签之前添加。"
 
@@ -3812,47 +3812,47 @@ msgstr "无法创建此链接。"
 msgid "Could not reach the server. Please try again."
 msgstr "无法连接到服务器。请再试一次。"
 
-#: includes/Admin/Clickwhale_Settings.php:911
+#: includes/Admin/Clickwhale_Settings.php:916
 msgid ""
 "Define keywords that get automatically turned into links throughout your posts, pages and custom post types. No more "
 "manually linking the same product or brand name every time you mention it."
 msgstr "定义在您的帖子、页面和自定义帖子类型中自动转换为链接的关键词。无需每次提到相同的产品或品牌名称时手动链接。"
 
-#: includes/Admin/Clickwhale_Settings.php:913
+#: includes/Admin/Clickwhale_Settings.php:918
 msgid "Automatically link chosen keywords across your whole site"
 msgstr "在整个网站上自动链接所选关键词"
 
-#: includes/Admin/Clickwhale_Settings.php:914
+#: includes/Admin/Clickwhale_Settings.php:919
 msgid "Set a per-keyword link limit so pages don't get over-linked"
 msgstr "设置每个关键词的链接限制，以免页面过度链接"
 
-#: includes/Admin/Clickwhale_Settings.php:915
+#: includes/Admin/Clickwhale_Settings.php:920
 msgid "Case-sensitive matching and whole-word options"
 msgstr "区分大小写的匹配和完整单词选项"
 
-#: includes/Admin/Clickwhale_Settings.php:916
+#: includes/Admin/Clickwhale_Settings.php:921
 msgid "Exclude specific posts, pages or post types"
 msgstr "排除特定的帖子、页面或帖子类型"
 
-#: includes/Admin/Clickwhale_Settings.php:930
+#: includes/Admin/Clickwhale_Settings.php:935
 msgid "Tracking Codes Settings"
 msgstr "跟踪代码设置"
 
-#: includes/Admin/Clickwhale_Settings.php:931
+#: includes/Admin/Clickwhale_Settings.php:936
 msgid ""
 "Fine-tune how your tracking codes behave. Hide the ClickWhale credit added to active tracking codes and unlock "
 "WooCommerce / Easy Digital Downloads conversion tracking in the code editor."
 msgstr "微调您的跟踪代码行为。隐藏添加到活动跟踪代码的 ClickWhale 积分，并在代码编辑器中解锁 WooCommerce / Easy Digital Downloads 转换跟踪。"
 
-#: includes/Admin/Clickwhale_Settings.php:933
+#: includes/Admin/Clickwhale_Settings.php:938
 msgid "Hide plugin credits on active tracking codes"
 msgstr "在活动跟踪代码上隐藏插件积分"
 
-#: includes/Admin/Clickwhale_Settings.php:934
+#: includes/Admin/Clickwhale_Settings.php:939
 msgid "WooCommerce & Easy Digital Downloads conversion tracking"
 msgstr "WooCommerce 和 Easy Digital Downloads 转换跟踪"
 
-#: includes/Admin/Clickwhale_Settings.php:935
+#: includes/Admin/Clickwhale_Settings.php:940
 msgid "Unlimited active tracking codes"
 msgstr "无限活动跟踪代码"
 
@@ -4007,7 +4007,7 @@ msgstr "未找到智能框。"
 msgid "Could not duplicate this smart box."
 msgstr "无法复制此智能框。"
 
-#: includes/Admin/Clickwhale_Settings.php:653
+#: includes/Admin/Clickwhale_Settings.php:658
 #: templates/admin/linkpages/edit.php:116
 #: templates/admin/linkpages/edit.php:335
 #: templates/admin/links/edit.php:81
@@ -4019,12 +4019,29 @@ msgstr "在ClickWhale PRO中可用"
 msgid "Upgrade to ClickWhale PRO"
 msgstr "升级到ClickWhale PRO"
 
-#: includes/Admin/Clickwhale_Settings.php:652
+#: includes/Admin/Clickwhale_Settings.php:657
 msgid "Show Smart Display credits."
 msgstr "显示智能显示的版权信息。"
 
-#: includes/Admin/Clickwhale_Settings.php:655
+#: includes/Admin/Clickwhale_Settings.php:660
 #. translators: %s: ClickWhale PRO link URL
 #, php-format
 msgid "With <a href=\"%s\" target=\"_blank\" rel=\"noopener\">ClickWhale PRO</a> you can remove this credit."
 msgstr "使用 <a href=\"%s\" target=\"_blank\" rel=\"noopener\">ClickWhale PRO</a>，您可以删除此版权信息。"
+
+#: includes/Admin/Clickwhale_Instance_Edit.php:120
+#: includes/Helpers/Helper.php:1007
+msgid "Sorry, you are not allowed to do that."
+msgstr "抱歉，您不被允许这样做。"
+
+#: includes/Admin/Clickwhale_Settings.php:420
+msgid "Only users who may add unfiltered HTML can change this."
+msgstr "只有可以添加未过滤 HTML 的用户才能更改此内容。"
+
+#: templates/admin/tools/tools.php:77
+msgid "Only administrators can reset ClickWhale."
+msgstr "只有管理员可以重置 ClickWhale。"
+
+#: templates/admin/tracking-codes/edit.php:41
+msgid "Your user role is not allowed to add unfiltered HTML, so you cannot save tracking codes."
+msgstr "您的用户角色不允许添加未过滤 HTML，因此您无法保存跟踪代码。"

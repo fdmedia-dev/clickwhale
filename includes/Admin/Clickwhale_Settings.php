@@ -414,6 +414,11 @@ final class Clickwhale_Settings {
                         'description' => $credits_description
                 )
         );
+        // Custom CSS / JS are printed unfiltered, see sanitize_linkpages_options()
+        $can_edit_code = current_user_can( 'unfiltered_html' );
+        $code_disabled = $can_edit_code ? '' : ' disabled';
+        $code_notice   = $can_edit_code ? '' : ' ' . esc_html__( 'Only users who may add unfiltered HTML can change this.', 'clickwhale' );
+
         add_settings_field(
                 'custom_css',
                 __( 'Custom CSS', 'clickwhale' ),
@@ -423,8 +428,8 @@ final class Clickwhale_Settings {
                 array(
                         'control'     => 'html',
                         'id'          => 'linkpages_custom_css',
-                        'content'     => '<textarea id="linkpages_custom_css" name="clickwhale_linkpages_options[custom_css]" rows="10" class="large-text code">' . esc_textarea( $linkpages_options['custom_css'] ?? '' ) . '</textarea>',
-                        'description' => esc_html__( 'Added before the closing head tag on all Link Pages.', 'clickwhale' )
+                        'content'     => '<textarea id="linkpages_custom_css" name="clickwhale_linkpages_options[custom_css]" rows="10" class="large-text code"' . $code_disabled . '>' . esc_textarea( $linkpages_options['custom_css'] ?? '' ) . '</textarea>',
+                        'description' => esc_html__( 'Added before the closing head tag on all Link Pages.', 'clickwhale' ) . $code_notice
                 )
         );
         add_settings_field(
@@ -436,8 +441,8 @@ final class Clickwhale_Settings {
                 array(
                         'control'     => 'html',
                         'id'          => 'linkpages_custom_js',
-                        'content'     => '<textarea id="linkpages_custom_js" name="clickwhale_linkpages_options[custom_js]" rows="10" class="large-text code">' . esc_textarea( $linkpages_options['custom_js'] ?? '' ) . '</textarea>',
-                        'description' => esc_html__( 'Added before the closing body tag on all Link Pages.', 'clickwhale' )
+                        'content'     => '<textarea id="linkpages_custom_js" name="clickwhale_linkpages_options[custom_js]" rows="10" class="large-text code"' . $code_disabled . '>' . esc_textarea( $linkpages_options['custom_js'] ?? '' ) . '</textarea>',
+                        'description' => esc_html__( 'Added before the closing body tag on all Link Pages.', 'clickwhale' ) . $code_notice
                 )
         );
 
@@ -975,69 +980,45 @@ final class Clickwhale_Settings {
         }
     }
 
+    /**
+     * Let roles with ClickWhale access save ClickWhale settings
+     *
+     * Returns a capability they already have instead of granting manage_options:
+     * add_cap() is stored in user meta and would outlive the request.
+     *
+     * @param string $capability
+     *
+     * @return string
+     */
     public function extend_capability( $capability ) {
-        $current_user = wp_get_current_user();
-
-        if ( ! $current_user->exists() ) {
+        if ( current_user_can( $capability ) ) {
             return $capability;
         }
 
-        if ( $current_user->has_cap( 'manage_options' ) ) {
-            return $capability;
-        }
-
-        $current_user_roles = clickwhale()->user->get_current_user_roles();
-
-        if ( in_array( 'administrator', $current_user_roles ) ) {
-            return $capability;
-        }
-
-        $general_options = get_option( 'clickwhale_general_options' );
-        $access_roles    = $general_options['access_level'] ?? [ 'administrator' ];
-
-        if ( array_intersect( $access_roles, $current_user_roles ) ) {
-            set_transient( 'clickwhale_user_' . $current_user->ID . '_role_caps', $current_user->get_role_caps(), 10 ); // 10 seconds
-            $current_user->add_cap( 'manage_options' );
+        if ( clickwhale()->user->is_current_user_role_access_granted() ) {
+            return 'read';
         }
 
         return $capability;
     }
 
     public function sanitize_option_capability( $options ) {
-        if ( in_array( 'administrator', clickwhale()->user->get_current_user_roles() ) ) {
+        if ( current_user_can( 'manage_options' ) ) {
             return $options;
         }
 
-        $current_user = wp_get_current_user();
-
-        if ( ! $current_user->exists() ) {
+        if ( 'sanitize_option_clickwhale_general_options' !== current_filter() || ! is_array( $options ) ) {
             return $options;
         }
 
-        $cached_role_caps = get_transient( 'clickwhale_user_' . $current_user->ID . '_role_caps' );
+        // Only admins decide who has access to ClickWhale.
+        // `access_level` is hidden from non-admin roles, so keep the stored value whatever was posted.
+        $general_options = get_option( 'clickwhale_general_options' );
 
-        if ( ! $cached_role_caps ) {
-            return $options;
-        }
-
-        if ( ! isset( $cached_role_caps['manage_options'] ) ) {
-            $current_user->remove_cap( 'manage_options' );
-        }
-
-        delete_transient( 'clickwhale_user_' . $current_user->ID . '_role_caps' );
-
-        if ( 'sanitize_option_clickwhale_general_options' !== current_filter() ) {
-            return $options;
-        }
-
-        // `access_level` at General tab is hidden from non-admin roles.
-        // To avoid saving the default option value we restore `access_level` that was set for current user
-        if ( ! isset( $options['access_level'] ) ) {
-            $general_options = get_option( 'clickwhale_general_options' );
-
-            if ( isset( $general_options['access_level'] ) ) {
-                $options['access_level'] = $general_options['access_level'];
-            }
+        if ( isset( $general_options['access_level'] ) ) {
+            $options['access_level'] = $general_options['access_level'];
+        } else {
+            unset( $options['access_level'] );
         }
 
         return $options;
@@ -1173,9 +1154,10 @@ final class Clickwhale_Settings {
 
         // Disclosure Position
         $allowed_positions              = array( 'none', 'tooltip', 'before', 'after' );
-        $options['disclosure_position'] = in_array( $options['disclosure_position'] ?? 'none', $allowed_positions, true )
-                ? $options['disclosure_position']
-                : 'none';
+		$disclosure_position            = $options['disclosure_position'] ?? 'none';
+		$options['disclosure_position'] = in_array( $disclosure_position, $allowed_positions, true )
+				? $disclosure_position
+				: 'none';
 
         return $options;
     }
@@ -1188,9 +1170,16 @@ final class Clickwhale_Settings {
         // Show Credits
         $options['show_linkpage_credits'] = ! empty( $options['show_linkpage_credits'] ) ? 1 : 0;
 
-        // Custom CSS / JS — admin-only, no stripping of < > characters
-        $options['custom_css'] = wp_unslash( $options['custom_css'] ?? '' );
-        $options['custom_js']  = wp_unslash( $options['custom_js'] ?? '' );
+        // Custom CSS / JS — raw output, no stripping of < > characters.
+        // Users without unfiltered_html keep the stored values.
+        if ( current_user_can( 'unfiltered_html' ) ) {
+            $options['custom_css'] = wp_unslash( $options['custom_css'] ?? '' );
+            $options['custom_js']  = wp_unslash( $options['custom_js'] ?? '' );
+        } else {
+            $stored_options        = get_option( 'clickwhale_linkpages_options' );
+            $options['custom_css'] = $stored_options['custom_css'] ?? '';
+            $options['custom_js']  = $stored_options['custom_js'] ?? '';
+        }
 
         return $options;
     }

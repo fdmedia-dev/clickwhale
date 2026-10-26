@@ -65,7 +65,7 @@ do_action( 'clickwhale_admin_banner' );
           action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
     >
         <input type="hidden" name="action" value="save_update_clickwhale_<?php echo esc_attr( $clickwhale_link->instance_single ); ?>" />
-        <input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( basename( __FILE__ ) ) ); ?>" />
+        <?php wp_nonce_field( $clickwhale_link->get_nonce_action() ); ?>
         <input type="hidden" name="id" value="<?php echo esc_attr( $clickwhale_item_id ); ?>" />
 
         <div id="post-body-content">
