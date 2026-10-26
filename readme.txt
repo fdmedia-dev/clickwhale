@@ -4,7 +4,7 @@ Donate link: https://github.com/sponsors/flowdee
 Tags: link manager, link shortener, link in bio, affiliate links, link tracker
 Requires at least: 6.0
 Requires PHP: 7.4
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 2.8.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -165,6 +165,7 @@ This plugin utilizes third-party services to ensure proper licensing, provide op
 * Fix: Security hardening of access and nonce checks when saving and in AJAX requests
 * Fix: rel="sponsored" added to links that aren't marked as sponsored
 * Fix: PHP warning when saving Link Manager settings without a disclosure position
+* Info: WordPress 7.1.3 compatibility
 
 = Version 2.8.3 (8th October 2026) =
 * New: Dashboard widget to quickly add links
