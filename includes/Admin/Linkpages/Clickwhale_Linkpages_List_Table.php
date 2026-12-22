@@ -263,6 +263,9 @@ class Clickwhale_Linkpages_List_Table extends WP_List_Table {
 					continue;
 				}
 
+				// Duplicates count towards the limit, too.
+				Linkpages_Helper::get_limitation_error( 0 );
+
 				$base_slug = $original['slug'] . '-copy';
 				$new_slug  = $base_slug;
 				$counter   = 1;

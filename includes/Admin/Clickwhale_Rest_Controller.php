@@ -9,12 +9,8 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_HTTP_Response;
 
-use Clickwhale\Helpers\{
-	Helper,
-	Links_Helper,
-	Linkpages_Helper,
-	Categories_Helper
-};
+use Clickwhale\Helpers\Links_Helper;
+use Clickwhale\Services\Links_Service;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -183,116 +179,27 @@ class Clickwhale_Rest_Controller extends WP_REST_Controller {
 	public function create_item( $request ) {
 		$schema = $this->get_item_schema();
 		$params = array_intersect_key( $request->get_params(), $schema['properties'] );
-		$slug   = Links_Helper::sanitize_slug( $params['slug'] );
 
-		if ( '' === $slug ) {
-			return new WP_Error( 'slug_is_not_valid',
-				__( 'The requested slug is not valid.', 'clickwhale' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		/** Check if this slug already exists in WP */
-
-		// 1. Search in CW `links` table
-		$slug_match = Links_Helper::get_by_slug( $slug );
-
-		if ( ! empty( $slug_match ) ) {
-			return new WP_Error( 'cw_link_exists',
-				__( 'ClickWhale link with this slug already exists.', 'clickwhale' ),
-				array( 'status' => 409 )
-			);
-		}
-
-		// 2. Search in CW `linkpages` table
-		$slug_match = Linkpages_Helper::get_by_slug( $slug );
-
-		if ( ! empty( $slug_match ) ) {
-			return new WP_Error( 'cw_linkpage_exists',
-				__( 'ClickWhale link page with this slug already exists.', 'clickwhale' ),
-				array( 'status' => 409 )
-			);
-		}
-
-		// 3. Search in WP `posts` table
-		$slug_match = Helper::get_post_by_slug( $slug );
-
-		if ( ! empty( $slug_match ) ) {
-			return new WP_Error( 'wp_post_exists',
-				sprintf(
-				/* translators: %s: matched resource type (e.g. post type or taxonomy) */
-					__( 'WordPress %s with this slug already exists.', 'clickwhale' ),
-					$slug_match['type']
-				),
-				array( 'status' => 409 )
-			);
-		}
-
-		// 4. Search in WP taxonomies
-		$slug_match = Helper::get_taxonomy_by_slug( $slug );
-
-		if ( ! empty( $slug_match ) ) {
-			return new WP_Error( 'wp_taxonomy_exists',
-				sprintf(
-				/* translators: %s: matched resource type (e.g. post type or taxonomy) */
-					__( 'WordPress %s with this slug already exists.', 'clickwhale' ),
-					$slug_match['type']
-				),
-				array( 'status' => 409 )
-			);
-		}
-
-		// 5. HTTP request to URL: check if slug is handled by custom endpoints, rewrite rules, .htaccess rules, etc.
-		$slug_match = wp_remote_get( home_url( $slug ), [ 'timeout' => 2 ] );
-
-		if ( ! is_wp_error( $slug_match ) && 200 === wp_remote_retrieve_response_code( $slug_match ) ) {
-			return new WP_Error( 'wp_custom_endpoint_exists',
-				__( 'WordPress custom endpoint with this slug already exists.', 'clickwhale' ),
-				array( 'status' => 409 )
-			);
-		}
-
-		global $wpdb;
-		$link = array(
-			'slug'           => $slug,
-			'title'          => $params['title'],
-			'url'            => $params['target_url'],
-			'redirection'    => $params['redirection'],
-			'link_target'    => $params['link_target'],
-			'nofollow'       => $params['nofollow'],
-			'sponsored'      => $params['sponsored'],
-			'description'    => $params['description'],
-			'created_by_api' => true
+		$link = Links_Service::create(
+			[
+				'slug'        => $params['slug'],
+				'title'       => $params['title'],
+				'url'         => $params['target_url'],
+				'redirection' => $params['redirection'],
+				'link_target' => $params['link_target'],
+				'nofollow'    => $params['nofollow'],
+				'sponsored'   => $params['sponsored'],
+				'description' => $params['description'],
+				'categories'  => $params['categories'],
+			],
+			[ 'created_by_api' => true ]
 		);
 
-		$categories = array();
-		$all_cats   = Categories_Helper::get_all();
-
-		foreach ( $all_cats as $category ) {
-			$categories[] = intval( $category->id );
+		if ( is_wp_error( $link ) ) {
+			return $link;
 		}
 
-		$link['categories'] = implode( ',', array_intersect( $params['categories'], $categories ) );
-		$link['author']     = get_current_user_id();
-
-		$current_date       = gmdate( 'Y-m-d H:i:s' );
-		$link['created_at'] = $current_date;
-		$link['updated_at'] = $current_date;
-		$links_table        = Helper::get_db_table_name( 'links' );
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->insert( $links_table, $link );
-
-		$id = $wpdb->insert_id;
-
-		if ( 0 === $id ) {
-			return new WP_Error( 'cw_link_cannot_create',
-				__( 'There was an error saving the ClickWhale link.', 'clickwhale' ),
-				array( 'status' => 500 )
-			);
-		}
-
-		$link['id'] = $id;
+		$id = (int) $link['id'];
 		//$request->set_param( 'context', 'edit' );
 		$response = $this->prepare_item_for_response( $link, $request );
 
@@ -323,12 +230,12 @@ class Clickwhale_Rest_Controller extends WP_REST_Controller {
 			'slug'           => (string) $item['slug'],
 			'url'            => home_url( $item['slug'] ),
 			'target_url'     => (string) $item['url'],
-			'title'          => (string) $item['title'],
+			'title'          => wp_unslash( (string) $item['title'] ),
 			'redirection'    => (int) $item['redirection'],
 			'link_target'    => (string) $item['link_target'],
 			'nofollow'       => (bool) $item['nofollow'],
 			'sponsored'      => (bool) $item['sponsored'],
-			'description'    => (string) $item['description'],
+			'description'    => wp_unslash( (string) $item['description'] ),
 			'categories'     => (string) $item['categories'],
 			'clicks'         => (int) $clicks,
 			'author'         => (int) $item['author'],

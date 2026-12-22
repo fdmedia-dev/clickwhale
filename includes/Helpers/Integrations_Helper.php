@@ -160,7 +160,12 @@ class Integrations_Helper {
 		}
 
 		$output .= '</div>';
-		$output .= '<p class="description">' . esc_html__( 'Your AMZ Connect API key. Get one at amzconnect.io.', 'clickwhale' ) . '</p>';
+		$link    = '<a href="' . esc_url( self::get_integration_default_options( 'amz_connect' )['url'] ) . '" target="_blank" rel="noopener noreferrer">amzconnect.io</a>';
+		$output .= '<p class="description">' . sprintf(
+			/* translators: %s: link to amzconnect.io */
+			esc_html__( 'Your AMZ Connect API key. Get one at %s.', 'clickwhale' ),
+			$link
+		) . '</p>';
 
 		return $output;
 	}

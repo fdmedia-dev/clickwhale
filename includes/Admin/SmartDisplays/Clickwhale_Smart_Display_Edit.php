@@ -9,6 +9,7 @@ use Clickwhale\Helpers\{
         Smart_Displays_Helper,
         Links_Helper
 };
+use Clickwhale\Services\Smart_Displays_Service;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -49,138 +50,91 @@ class Clickwhale_Smart_Display_Edit extends Clickwhale_Instance_Edit {
      * @return array
      */
     public function get_defaults(): array {
-        $smart_displays_options  = get_option( 'clickwhale_smart_displays_options' );
-        $plugin_defaults         = clickwhale()->settings->default_options();
-        $smart_displays_defaults = $plugin_defaults['smart_displays']['options'];
-        $primary_defaults        = $smart_displays_defaults['primary'];
-        $primary_options         = $smart_displays_options['primary'] ?? $primary_defaults;
-
-        return array(
-                'id'          => 0,
-                'name'        => '',
-                'title'       => '',
-                'image'       => 0,
-                'link_id'     => '',
-                'description' => '',
-                'disclosure'  => esc_textarea( wp_unslash( $smart_displays_options['disclosure'] ?? $smart_displays_defaults['disclosure'] ) ),
-                'options'     => array(
-                        'is_title_linked' => 0,
-                        'primary'         => array(
-                                'text' => ''
-                        )
-                ),
-                'created_at'  => ''
-        );
+		return Smart_Displays_Service::get_defaults();
     }
 
-    public function save_update() {
-        global $wpdb;
-        $table      = Helper::get_db_table_name( $this->instance_plural );
-        $data_table = Helper::get_db_table_name( 'smart_display_data' );
-        $item       = array_intersect_key(
-                $_POST,
-                apply_filters( 'clickwhale_smart_display_defaults', $this->get_defaults() )
-        );
+	/**
+	 * Save the submitted form through the shared service.
+	 *
+	 * @return void
+	 */
+	public function save_update() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- handle_save_update() checked the nonce.
+		$posted = wp_unslash( $_POST );
+		$item   = array_intersect_key(
+			$posted,
+			apply_filters( 'clickwhale_smart_display_defaults', $this->get_defaults() )
+		);
+		$item   = Smart_Displays_Service::sanitize_content(
+			array_merge(
+				[
+					'name'        => '',
+					'title'       => '',
+					'description' => '',
+				],
+				$item
+			)
+		);
 
-        // Name
-        $item['name'] = sanitize_text_field( wp_unslash( $item['name'] ?? '' ) );
+		$options = Smart_Displays_Service::sanitize_options( is_array( $item['options'] ?? null ) ? $item['options'] : [] );
 
-        // Title
-        $item['title'] = sanitize_text_field( wp_unslash( $item['title'] ?? '' ) );
+		// If ASIN removed from a previously Set display — clear all AMZ-populated fields, keep only name.
+		$submitted_asin = sanitize_text_field( $posted['sd_integrations']['amz_connect']['asin'] ?? '' );
+		$current_id     = intval( $item['id'] ?? 0 );
+		if ( $current_id && empty( $submitted_asin ) ) {
+			$existing_amz = Smart_Displays_Helper::get_integration_data( $current_id, 'amz_connect' );
+			if ( ! empty( $existing_amz['is_active'] ) ) {
+				$item['title']        = '';
+				$item['description']  = '';
+				$item['image']        = 0;
+				$options['image_url'] = '';
+				$options['link_url']  = '';
+				$options['price']     = '';
+			}
+		}
 
-        // Description
-        $description         = ! empty( $item['description'] ) ? wp_unslash( $item['description'] ) : '';
-        $description         = html_entity_decode( $description, ENT_QUOTES, 'UTF-8' );
-        $item['description'] = wp_kses_post( $description );
+		// Handle original data snapshot (kept while AMZ is active, removed when reverting).
+		$is_amz_set        = ! empty( $posted['sd_integrations']['amz_connect']['is_set'] );
+		$original_json_raw = $posted['sd_original_json'] ?? '';
+		if ( $is_amz_set && ! empty( $original_json_raw ) ) {
+			$original_decoded = json_decode( $original_json_raw, true );
+			if ( is_array( $original_decoded ) ) {
+				$options['original'] = $original_decoded;
+			}
+		} else {
+			unset( $options['original'] );
+		}
 
-        $options = $item['options'];
+		// Override flags — only persist when AMZ is active.
+		if ( $is_amz_set ) {
+			$options['override']['title']       = ! empty( $posted['sd_override']['title'] );
+			$options['override']['description'] = ! empty( $posted['sd_override']['description'] );
+		} else {
+			unset( $options['override'] );
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
-        // Primary button text
-        if ( isset( $options['primary']['text'] ) ) {
-            $options['primary']['text'] = sanitize_text_field( wp_unslash( $options['primary']['text'] ) );
-        }
+		$item['options'] = maybe_serialize( $options );
+		$id              = intval( $item['id'] ?? 0 );
+		$exists          = $id && Smart_Displays_Helper::get_by_id( $id );
+		$smart_display   = Smart_Displays_Service::write( $item, $exists ? $id : 0 );
 
-        // Title as link
-        $options['is_title_linked'] = ! empty( $options['is_title_linked'] ) ? 1 : 0;
+		if ( is_wp_error( $smart_display ) ) {
+			wp_die(
+				esc_html( $smart_display->get_error_message() ),
+				esc_html__( 'Error', 'clickwhale' ),
+				[ 'back_link' => true ]
+			);
+		}
 
-        // Price
-        if ( isset( $options['price'] ) ) {
-            $options['price'] = sanitize_text_field( wp_unslash( $options['price'] ) );
-        }
+		$id = (int) $smart_display['id'];
+		$this->set_transient( $id, $exists ? 'updated' : 'added' );
+		$this->save_integration_data( $id );
 
-        // Image URL and Link URL (populated from integrations like AMZ Connect)
-        if ( isset( $options['image_url'] ) ) {
-            $options['image_url'] = esc_url_raw( wp_unslash( $options['image_url'] ) );
-        }
-        if ( isset( $options['link_url'] ) ) {
-            $options['link_url'] = esc_url_raw( wp_unslash( $options['link_url'] ) );
-        }
-
-        // If ASIN removed from a previously Set display — clear all AMZ-populated fields, keep only name
-        $submitted_asin = sanitize_text_field( wp_unslash( $_POST['sd_integrations']['amz_connect']['asin'] ?? '' ) );
-        $current_id     = intval( $item['id'] ?? 0 );
-        if ( $current_id && empty( $submitted_asin ) ) {
-            $existing_amz = Smart_Displays_Helper::get_integration_data( $current_id, 'amz_connect' );
-            if ( ! empty( $existing_amz['is_active'] ) ) {
-                $item['title']       = '';
-                $item['description'] = '';
-                $item['image']       = 0;
-                $options['image_url'] = '';
-                $options['link_url']  = '';
-                $options['price']     = '';
-            }
-        }
-
-        // Handle original data snapshot (kept while AMZ is active, removed when reverting)
-        $is_amz_set        = ! empty( $_POST['sd_integrations']['amz_connect']['is_set'] );
-        $original_json_raw = wp_unslash( $_POST['sd_original_json'] ?? '' );
-        if ( $is_amz_set && ! empty( $original_json_raw ) ) {
-            $original_decoded = json_decode( $original_json_raw, true );
-            if ( is_array( $original_decoded ) ) {
-                $options['original'] = $original_decoded;
-            }
-        } else {
-            unset( $options['original'] );
-        }
-
-        // Override flags — only persist when AMZ is active
-        if ( $is_amz_set ) {
-            $options['override']['title']       = ! empty( $_POST['sd_override']['title'] );
-            $options['override']['description'] = ! empty( $_POST['sd_override']['description'] );
-        } else {
-            unset( $options['override'] );
-        }
-
-        $item['options'] = maybe_serialize( $options );
-        $item            = apply_filters( 'clickwhale_smart_display_data_before_save', $item );
-        $id              = intval( $item['id'] );
-
-        // Check if item exists and then update or insert
-        // in some cases default check (not false and < 0) goes wrong
-        if ( Smart_Displays_Helper::get_by_id( $id ) ) {
-            $wpdb->update(
-                    $table,
-                    $item,
-                    array( 'id' => $id )
-            );
-            $this->set_transient( $id, 'updated' );
-
-        } else {
-            unset( $item['id'] );
-            $wpdb->insert(
-                    $table,
-                    $item
-            );
-            $id = $wpdb->insert_id;
-            $this->set_transient( $id, 'added' );
-        }
-
-        $this->save_integration_data( $id );
-
-        $url = 'admin.php?page=' . CLICKWHALE_SLUG . '-edit-smart-display&id=' . $id;
-        wp_redirect( esc_url_raw( admin_url( $url ) ) );
-        exit;
-    }
+		$url = 'admin.php?page=' . CLICKWHALE_SLUG . '-edit-smart-display&id=' . $id;
+		wp_safe_redirect( esc_url_raw( admin_url( $url ) ) );
+		exit;
+	}
 
     private function save_integration_data( int $sd_id ): void {
         $sd_integrations = $_POST['sd_integrations'] ?? array();

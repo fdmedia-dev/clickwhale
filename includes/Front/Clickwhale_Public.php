@@ -370,6 +370,88 @@ final class Clickwhale_Public {
 		return $content;
 	}
 
+	/**
+	 * Add the "CSS Class" setting (Link Manager) to ClickWhale links inside content.
+	 *
+	 * @since 2.9.0
+	 *
+	 * @param string $content Post content.
+	 *
+	 * @return string
+	 */
+	public function add_class_to_clickwhale_links( string $content ): string {
+		// WP_HTML_Tag_Processor is available since WordPress 6.2.
+		if ( false === stripos( $content, '<a' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $content;
+		}
+
+		$options = get_option( 'clickwhale_link_manager_options' );
+
+		$link_class = is_array( $options ) ? (string) ( $options['link_class'] ?? '' ) : '';
+
+		if ( '' === $link_class && ! has_filter( 'clickwhale_content_link_class' ) ) {
+			return $content;
+		}
+
+		// First pass: collect the slugs of all internal links, so they can be looked up with one query.
+		$processor = new \WP_HTML_Tag_Processor( $content );
+		$slugs     = [];
+
+		while ( $processor->next_tag( [ 'tag_name' => 'a' ] ) ) {
+			$slug = $this->get_link_tag_slug( $processor );
+
+			if ( '' !== $slug ) {
+				$slugs[] = $slug;
+			}
+		}
+
+		if ( empty( $slugs ) ) {
+			return $content;
+		}
+
+		$links = Links_Helper::get_by_slugs( $slugs );
+
+		if ( empty( $links ) ) {
+			return $content;
+		}
+
+		// Second pass: add the classes to the ClickWhale links.
+		$processor = new \WP_HTML_Tag_Processor( $content );
+
+		while ( $processor->next_tag( [ 'tag_name' => 'a' ] ) ) {
+			$slug = $this->get_link_tag_slug( $processor );
+
+			if ( '' === $slug || ! isset( $links[ $slug ] ) ) {
+				continue;
+			}
+
+			$existing = $processor->get_attribute( 'class' );
+			$existing = is_string( $existing ) ? preg_split( '/\s+/', $existing, -1, PREG_SPLIT_NO_EMPTY ) : [];
+
+			foreach ( Links_Helper::get_content_link_classes( $links[ $slug ] ) as $class ) {
+				// Checked here because add_class() can duplicate numeric classes such as `0`.
+				if ( ! in_array( $class, $existing, true ) ) {
+					$processor->add_class( $class );
+				}
+			}
+		}
+
+		return $processor->get_updated_html();
+	}
+
+	/**
+	 * ClickWhale slug the current `<a>` tag of a tag processor points to, or '' if it is no internal link.
+	 *
+	 * @param \WP_HTML_Tag_Processor $processor Tag processor positioned on an `<a>` tag.
+	 *
+	 * @return string
+	 */
+	private function get_link_tag_slug( \WP_HTML_Tag_Processor $processor ): string {
+		$href = $processor->get_attribute( 'href' );
+
+		return is_string( $href ) ? Links_Helper::get_slug_from_url( $href ) : '';
+	}
+
 	public function maybe_add_disclosure_to_content( string $content ): string {
 		$options  = get_option( 'clickwhale_link_manager_options' );
 		$position = $options['disclosure_position'] ?? 'none';

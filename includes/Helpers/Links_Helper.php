@@ -64,6 +64,26 @@ class Links_Helper extends Helper_Abstract {
         return $string;
     }
 
+	/**
+	 * Find a title or description that doesn't fit its column once stored slashed
+	 *
+	 * Both columns are TINYTEXT (255 bytes), and slashing adds a byte per quote or backslash.
+	 *
+	 * @param array $fields Unslashed values, keyed by column name.
+	 *
+	 * @return string The first column whose value is too long, or an empty string.
+	 * @since 2.8.5
+	 */
+	public static function find_too_long_text( array $fields ): string {
+		foreach ( [ 'title', 'description' ] as $column ) {
+			if ( isset( $fields[ $column ] ) && strlen( wp_slash( (string) $fields[ $column ] ) ) > 255 ) {
+				return $column;
+			}
+		}
+
+		return '';
+	}
+
     /**
      * @param int $link_id
      * @param string $meta_key
@@ -111,6 +131,200 @@ class Links_Helper extends Helper_Abstract {
         );
     }
 
+	/**
+	 * Sanitize a space-separated list of CSS classes.
+	 *
+	 * @param string $classes Space-separated class names.
+	 * @return string
+	 */
+	public static function sanitize_css_classes( string $classes ): string {
+		$sanitized = [];
+
+		foreach ( preg_split( '/\s+/', $classes, -1, PREG_SPLIT_NO_EMPTY ) as $class ) {
+			$class = sanitize_html_class( $class );
+
+			if ( '' !== $class ) {
+				$sanitized[ $class ] = $class;
+			}
+		}
+
+		return implode( ' ', $sanitized );
+	}
+
+	/**
+	 * CSS classes to add to a ClickWhale link placed inside content.
+	 *
+	 * @since 2.9.0
+	 *
+	 * @param array $link Link row.
+	 * @return string[]
+	 */
+	public static function get_content_link_classes( array $link ): array {
+		$options = get_option( 'clickwhale_link_manager_options' );
+		$classes = is_array( $options ) ? (string) ( $options['link_class'] ?? '' ) : '';
+
+		/**
+		 * Filters the CSS classes added to a ClickWhale link inside content.
+		 *
+		 * Runs once for every ClickWhale link found in the content, so a link that appears
+		 * several times (or content that is filtered more than once) calls it several times.
+		 *
+		 * @since 2.9.0
+		 *
+		 * @param string $classes Space-separated classes from the "CSS Class" setting. Return '' to skip the link.
+		 * @param array  $link    Link row.
+		 */
+		$classes = (string) apply_filters( 'clickwhale_content_link_class', $classes, $link );
+
+		$classes = self::sanitize_css_classes( $classes );
+
+		return '' === $classes ? [] : explode( ' ', $classes );
+	}
+
+	/**
+	 * Get the ClickWhale slug an internal URL points to, e.g. `https://example.com/go/amazon?x=1` → `go/amazon`.
+	 * Returns '' for external, anchor, non-http and relative-to-page URLs.
+	 *
+	 * @since 2.9.0
+	 *
+	 * @param string $url URL from an `href` attribute.
+	 * @return string
+	 */
+	public static function get_slug_from_url( string $url ): string {
+		$url = trim( $url );
+
+		if ( '' === $url || '#' === $url[0] ) {
+			return '';
+		}
+
+		$parts = wp_parse_url( $url );
+
+		if ( ! is_array( $parts ) || empty( $parts['path'] ) ) {
+			return '';
+		}
+
+		$home = wp_parse_url( home_url() );
+
+		if ( isset( $parts['host'] ) ) {
+			if ( empty( $home['host'] ) || strtolower( $parts['host'] ) !== strtolower( $home['host'] ) ) {
+				return '';
+			}
+
+			if ( isset( $parts['scheme'] ) && ! in_array( strtolower( $parts['scheme'] ), [ 'http', 'https' ], true ) ) {
+				return '';
+			}
+
+			// A protocol-relative URL (`//host:port/…`) uses the page's scheme; assume the site's.
+			if ( ! isset( $parts['scheme'] ) && isset( $home['scheme'] ) ) {
+				$parts['scheme'] = $home['scheme'];
+			}
+
+			if ( self::get_url_port( $parts ) !== self::get_url_port( $home ) ) {
+				return '';
+			}
+		} elseif ( isset( $parts['scheme'] ) || '/' !== $parts['path'][0] ) {
+			// `mailto:`, `tel:` etc., or a path relative to the current page.
+			return '';
+		}//end if
+
+		$path      = $parts['path'];
+		$home_path = rtrim( $home['path'] ?? '', '/' );
+
+		if ( '' !== $home_path ) {
+			if ( 0 !== strpos( $path . '/', $home_path . '/' ) ) {
+				return '';
+			}
+
+			$path = substr( $path, strlen( $home_path ) );
+		}
+
+		return self::sanitize_slug( (string) $path );
+	}
+
+	/**
+	 * Explicit, non-default port of a parsed URL, or null when the URL uses its scheme's default port.
+	 * `http` and `https` without a port are treated alike, so links keep matching across both schemes.
+	 *
+	 * @param array $parts Result of `wp_parse_url()`.
+	 * @return int|null
+	 */
+	private static function get_url_port( array $parts ): ?int {
+		if ( empty( $parts['port'] ) ) {
+			return null;
+		}
+
+		$port    = (int) $parts['port'];
+		$default = [
+			'http'  => 80,
+			'https' => 443,
+		];
+		$scheme  = strtolower( $parts['scheme'] ?? '' );
+
+		return ( isset( $default[ $scheme ] ) && $default[ $scheme ] === $port ) ? null : $port;
+	}
+
+	/**
+	 * Get several links by slug with one query.
+	 *
+	 * @since 2.9.0
+	 *
+	 * @param string[] $slugs Link slugs.
+	 * @return array<string, array> Link rows keyed by the requested slug. Slugs are compared by the database
+	 *                              collation, like `get_by_slug()` does. Slugs without a link are left out.
+	 */
+	public static function get_by_slugs( array $slugs ): array {
+		global $wpdb;
+
+		$slugs = array_values(
+			array_unique(
+				array_filter(
+					array_map( 'strval', $slugs ),
+					static function ( string $slug ): bool {
+						return '' !== $slug;
+					}
+				)
+			)
+		);
+
+		if ( empty( $slugs ) ) {
+			return [];
+		}
+
+		$table = Helper::get_db_table_name( static::$plural );
+
+		/*
+		 * Join the requested slugs as a derived table instead of `WHERE slug IN (…)`, so every row
+		 * comes back with the spelling that matched it. The comparison uses the column's collation,
+		 * exactly like `WHERE slug=%s` in `get_by_slug()`.
+		 */
+		$requested = implode( ' UNION ALL ', array_fill( 0, count( $slugs ), 'SELECT %s AS cw_requested_slug' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT links.*, requested.cw_requested_slug FROM {$table} links INNER JOIN ( {$requested} ) requested ON links.slug = requested.cw_requested_slug ORDER BY links.id",
+				...$slugs
+			),
+			ARRAY_A
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+
+		$links = [];
+
+		foreach ( (array) $rows as $row ) {
+			$slug = (string) $row['cw_requested_slug'];
+			unset( $row['cw_requested_slug'] );
+
+			// Same row as `get_by_slug()` would return if several links match.
+			if ( ! isset( $links[ $slug ] ) ) {
+				$links[ $slug ] = $row;
+			}
+		}
+
+		return $links;
+	}
+
     /**
      * Sanitize Link slug.
      * Allowed: `-`, `_`, `/`, a-z, A-Z, 0-9
@@ -141,8 +355,7 @@ class Links_Helper extends Helper_Abstract {
         $table_track = Helper::get_db_table_name( 'track' );
 
         // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-        return $wpdb->prepare(
-            "SELECT links.*, COALESCE(track.clicks,0) AS clicks_count
+		$sql = "SELECT links.*, COALESCE(track.clicks,0) AS clicks_count
             FROM {$table_links} links
             LEFT JOIN (
               SELECT link_id, COUNT(*) clicks
@@ -150,9 +363,10 @@ class Links_Helper extends Helper_Abstract {
               WHERE event_type='click'
               GROUP BY link_id
             ) track ON links.id = track.link_id
-            $clauses",
-            ...$params
-        );
+            $clauses";
+
+		// wpdb::prepare() needs at least one placeholder, the plain list has none.
+		return $params ? $wpdb->prepare( $sql, ...$params ) : $sql; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table names only, no input.
         // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
     }
 

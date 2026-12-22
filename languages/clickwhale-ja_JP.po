@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ClickWhale\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clickwhale/\n"
-"Last-Translator: gpt-po v1.2.4\n"
+"Last-Translator: gpt-po v1.3.0\n"
 "Language-Team: ClickWhale <mail@clickwhale.pro>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -15,6 +15,7 @@ msgstr ""
 "X-Domain: clickwhale\n"
 
 #: clickwhale.php
+#: includes/Abilities/Abilities.php:48
 #: includes/Admin/Clickwhale_Admin.php:145
 #. Plugin Name of the plugin
 #. Author of the plugin
@@ -35,9 +36,9 @@ msgstr "ライセンス"
 
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:75
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:50
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:201
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:388
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:57
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:202
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:389
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:58
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:53
 msgid "Edit"
 msgstr "編集"
@@ -46,35 +47,35 @@ msgstr "編集"
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:185
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:75
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:200
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:236
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:390
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:77
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:140
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:237
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:391
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:78
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:141
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:63
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:203
-#: includes/minn-admin.php:317
-#: includes/minn-admin.php:395
-#: includes/minn-admin.php:404
+#: includes/minn-admin.php:321
+#: includes/minn-admin.php:399
+#: includes/minn-admin.php:408
 msgid "Delete"
 msgstr "削除"
 
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:159
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:169
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:353
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:354
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:179
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:164
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:233
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:371
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:519
-#: includes/minn-admin.php:196
-#: includes/minn-admin.php:231
-#: includes/minn-admin.php:267
-#: includes/minn-admin.php:379
+#: includes/minn-admin.php:200
+#: includes/minn-admin.php:235
+#: includes/minn-admin.php:271
+#: includes/minn-admin.php:383
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1474
 #: templates/admin/categories/edit.php:56
 #: templates/admin/linkpages/edit.php:131
 #: templates/admin/links/edit.php:97
-#: templates/admin/smart-displays/edit.php:109
+#: templates/admin/smart-displays/edit.php:119
 #: templates/admin/tracking-codes/edit.php:65
 msgid "Title"
 msgstr "タイトル"
@@ -82,14 +83,14 @@ msgstr "タイトル"
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:160
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:180
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:439
-#: includes/minn-admin.php:253
-#: includes/minn-admin.php:288
+#: includes/minn-admin.php:257
+#: includes/minn-admin.php:292
 #: templates/admin/categories/edit.php:108
 #: templates/admin/linkpages/edit.php:158
 #: templates/admin/linkpages/edit.php:163
 #: templates/admin/links/edit.php:244
 #: templates/admin/links/edit.php:249
-#: templates/admin/smart-displays/edit.php:215
+#: templates/admin/smart-displays/edit.php:225
 #: templates/admin/tracking-codes/edit.php:474
 msgid "Description"
 msgstr "説明"
@@ -103,10 +104,10 @@ msgstr "リンク数"
 msgid "No Categories Found"
 msgstr "カテゴリーが見つかりません"
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:82
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:73
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:957
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:397
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:578
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:378
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:532
 #, fuzzy
 msgid "Please enter title"
 msgstr "タイトルを入力する"
@@ -114,8 +115,8 @@ msgstr "タイトルを入力する"
 #: includes/Admin/Clickwhale_Admin.php:107
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:171
 #: includes/Admin/Migration/Clickwhale_Migration.php:227
-#: includes/minn-admin.php:180
-#: includes/minn-admin.php:446
+#: includes/minn-admin.php:184
+#: includes/minn-admin.php:450
 #: pro/includes/Admin/Statistics/Links.php:33
 #: pro/templates/admin/statistics/statistics.php:19
 #: templates/admin/linkpages/edit.php:426
@@ -123,27 +124,27 @@ msgid "Links"
 msgstr "リンク"
 
 #: includes/Admin/Clickwhale_Admin.php:108
-#: includes/Clickwhale.php:542
+#: includes/Clickwhale.php:567
 msgid "Add New Link"
 msgstr "新規リンクを追加"
 
 #: includes/Admin/Clickwhale_Admin.php:109
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:43
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:356
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:357
 #: includes/Admin/Migration/Clickwhale_Migration.php:212
-#: includes/minn-admin.php:453
+#: includes/minn-admin.php:457
 #: pro/includes/Admin/Statistics/Categories.php:33
 #: pro/templates/admin/statistics/statistics.php:20
 msgid "Categories"
 msgstr "カテゴリー"
 
 #: includes/Admin/Clickwhale_Admin.php:110
-#: includes/Clickwhale.php:554
+#: includes/Clickwhale.php:579
 msgid "Add New Category"
 msgstr "新しいカテゴリーを追加"
 
 #: includes/Admin/Clickwhale_Admin.php:113
-#: includes/Admin/Clickwhale_Settings.php:873
+#: includes/Admin/Clickwhale_Settings.php:892
 #: pro/includes/Admin/Statistics/Linkpages.php:28
 #: pro/templates/admin/statistics/statistics.php:21
 #: templates/admin/settings/pro.php:30
@@ -158,13 +159,13 @@ msgid "Link Pages"
 msgstr "リンクページ"
 
 #: includes/Admin/Clickwhale_Admin.php:114
-#: includes/Clickwhale.php:566
+#: includes/Clickwhale.php:591
 #, fuzzy
 msgid "Add New Link Page"
 msgstr "新しいリンクページを追加する"
 
 #: includes/Admin/Clickwhale_Admin.php:115
-#: includes/Admin/Clickwhale_Settings.php:930
+#: includes/Admin/Clickwhale_Settings.php:949
 #: pro/includes/Admin/Clickwhale_Pro_Settings.php:309
 #: templates/admin/settings/pro.php:40
 #: templates/admin/settings/pro.php:71
@@ -174,7 +175,7 @@ msgid "Tracking Codes"
 msgstr "トラッキングコード"
 
 #: includes/Admin/Clickwhale_Admin.php:116
-#: includes/Clickwhale.php:578
+#: includes/Clickwhale.php:603
 #, fuzzy
 msgid "Add New Tracking Code"
 msgstr "新しいトラッキングコードを追加する"
@@ -228,11 +229,11 @@ msgid "Detailed Statistics"
 msgstr "詳細統計"
 
 #: includes/Admin/Clickwhale_Admin.php:623
-#: includes/Admin/Clickwhale_Settings.php:910
-#: includes/Admin/Clickwhale_Settings.php:915
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:88
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:119
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:122
+#: includes/Admin/Clickwhale_Settings.php:929
+#: includes/Admin/Clickwhale_Settings.php:934
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:64
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:95
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:98
 #: pro/includes/Admin/Clickwhale_Pro_Settings.php:305
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:39
 #: templates/admin/settings/pro.php:34
@@ -313,8 +314,8 @@ msgstr "ドキュメント"
 
 #: includes/Admin/Clickwhale_Admin.php:834
 #: includes/Admin/Clickwhale_Admin.php:854
-#: includes/Admin/Clickwhale_Admin.php:917
-#: includes/Admin/Clickwhale_Admin.php:957
+#: includes/Admin/Clickwhale_Admin.php:923
+#: includes/Admin/Clickwhale_Admin.php:963
 msgid "Copied!"
 msgstr "コピーしました!"
 
@@ -343,79 +344,83 @@ msgstr "すべてのプラグインテーブルがリセットされた"
 msgid "All plugin settings has been restored"
 msgstr "すべてのプラグイン設定が復元された"
 
-#: includes/Admin/Clickwhale_Ajax.php:793
-#: includes/Admin/Clickwhale_Ajax.php:807
-#: includes/Admin/Clickwhale_Ajax.php:905
-#: includes/Admin/Clickwhale_Ajax.php:915
+#: includes/Admin/Clickwhale_Ajax.php:539
+#: includes/Admin/Clickwhale_Ajax.php:553
+#: includes/Admin/Clickwhale_Ajax.php:651
+#: includes/Admin/Clickwhale_Ajax.php:661
 #: includes/Admin/Import/Clickwhale_Import.php:83
 #: includes/Admin/Import/Clickwhale_Import.php:121
 #, fuzzy
 msgid "Please, select .csv file"
 msgstr ".csvファイルを選択する"
 
-#: includes/Admin/Clickwhale_Ajax.php:866
+#: includes/Admin/Clickwhale_Ajax.php:612
 msgid "Column name"
 msgstr "列の名前"
 
-#: includes/Admin/Clickwhale_Ajax.php:867
+#: includes/Admin/Clickwhale_Ajax.php:613
 msgid "Map to field"
 msgstr "フィールドへのマップ"
 
-#: includes/Admin/Clickwhale_Ajax.php:873
+#: includes/Admin/Clickwhale_Ajax.php:619
 msgid "Do not import"
 msgstr "インポートしない"
 
-#: includes/Admin/Clickwhale_Ajax.php:884
+#: includes/Admin/Clickwhale_Ajax.php:630
 msgid "Example:"
 msgstr "例:"
 
-#: includes/Admin/Clickwhale_Ajax.php:925
+#: includes/Admin/Clickwhale_Ajax.php:671
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:84
 #: pro/includes/Admin/ContentTemplates/Clickwhale_Pro_Link_Content_Templates.php:100
 #: templates/admin/links/edit.php:37
 msgid "Default"
 msgstr "デフォルト"
 
-#: includes/Admin/Clickwhale_Ajax.php:946
+#: includes/Admin/Clickwhale_Ajax.php:692
 #, fuzzy
 msgid "Error opening file!"
 msgstr "ファイルを開くのにエラーが発生した！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1081
+#: includes/Admin/Clickwhale_Ajax.php:827
 #, fuzzy
 msgid "Nothing to import!"
 msgstr "輸入するものは何もない！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1138
+#: includes/Admin/Clickwhale_Ajax.php:884
 msgid "Bad request"
 msgstr "間違ったリクエスト"
 
-#: includes/Admin/Clickwhale_Ajax.php:1214
-#: includes/Admin/Clickwhale_Ajax.php:1224
+#: includes/Admin/Clickwhale_Ajax.php:960
+#: includes/Admin/Clickwhale_Ajax.php:970
 msgid "Nothing to export"
 msgstr "エクスポートするものがありません"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:192
+#: includes/Admin/Clickwhale_Instance_Edit.php:212
 msgid "You attempted to edit an item that does not exist. Perhaps it was deleted?"
 msgstr "存在しない項目を編集しようとしました。削除された可能性があります。"
 
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:38
 #: includes/Admin/Clickwhale_Instance_Edit.php:121
-#: includes/Admin/Clickwhale_Instance_Edit.php:193
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1141
+#: includes/Admin/Clickwhale_Instance_Edit.php:213
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:208
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:125
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1095
 msgid "Error"
 msgstr "エラー"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:195
+#: includes/Admin/Clickwhale_Instance_Edit.php:215
+#: assets/admin/js/blocks/cw-link-format.js:147
 msgid "Back"
 msgstr "戻る"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:236
+#: includes/Admin/Clickwhale_Instance_Edit.php:256
 #. translators: %s: item title
 #, fuzzy,php-format
 msgid "%s was successfully saved"
 msgstr "%sは正常に保存された"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:245
+#: includes/Admin/Clickwhale_Instance_Edit.php:265
 #. translators: %s: item title
 #, fuzzy,php-format
 msgid "%s was successfully updated"
@@ -510,12 +515,12 @@ msgstr "デフォルトでリンクをスポンサーとしてマークする場
 msgid "Recommended for affiliate links."
 msgstr "アフィリエイト・リンクを推奨する。"
 
-#: includes/Admin/Clickwhale_Settings.php:293
+#: includes/Admin/Clickwhale_Settings.php:312
 #, fuzzy
 msgid "Link Prefix"
 msgstr "リンクプレフィックス"
 
-#: includes/Admin/Clickwhale_Settings.php:305
+#: includes/Admin/Clickwhale_Settings.php:324
 #, fuzzy
 msgid ""
 "Here, you can enter a prefix that will be prepended when creating a new link. For example: "
@@ -523,27 +528,27 @@ msgid ""
 "links."
 msgstr "ここでは、新しいリンクを作成するときに付加される接頭辞を入力できる。例：<em>link</em>.<br><strong>重要：</strong>接頭辞を変更しても、すでに存在するリンクには影響<u>しない</u>。"
 
-#: includes/Admin/Clickwhale_Settings.php:317
+#: includes/Admin/Clickwhale_Settings.php:336
 #, fuzzy
 msgid "Random Slug"
 msgstr "ランダム・スラッグ"
 
-#: includes/Admin/Clickwhale_Settings.php:327
+#: includes/Admin/Clickwhale_Settings.php:346
 #, fuzzy
 msgid "Check to <u>not</u> suggest a random link slug when creating a new link."
 msgstr "新規リンク作成時にランダムなリンクスラッグを提案<u>しない</u>ようにチェックする。"
 
-#: includes/Admin/Clickwhale_Settings.php:865
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:53
+#: includes/Admin/Clickwhale_Settings.php:884
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:29
 #: templates/admin/linkpages/edit.php:125
 msgid "General"
 msgstr "一般"
 
-#: includes/Admin/Clickwhale_Settings.php:869
+#: includes/Admin/Clickwhale_Settings.php:888
 msgid "Tracking"
 msgstr "トラッキング"
 
-#: includes/Admin/Clickwhale_Settings.php:877
+#: includes/Admin/Clickwhale_Settings.php:896
 #: templates/admin/settings/pro.php:30
 #: templates/admin/settings/pro.php:35
 #: templates/admin/settings/pro.php:45
@@ -637,7 +642,7 @@ msgid "View"
 msgstr "表示"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:97
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:258
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:259
 msgid "Copy Link"
 msgstr "リンクをコピー"
 
@@ -646,7 +651,7 @@ msgstr "リンクをコピー"
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1895
 #: pro/includes/Admin/Statistics/Links.php:26
 #: templates/admin/links/edit.php:48
-#: templates/admin/smart-displays/edit.php:193
+#: templates/admin/smart-displays/edit.php:203
 msgid "Link"
 msgstr "リンク"
 
@@ -656,9 +661,9 @@ msgid "Views"
 msgstr "閲覧数"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:173
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:357
-#: includes/minn-admin.php:214
-#: includes/minn-admin.php:491
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:358
+#: includes/minn-admin.php:218
+#: includes/minn-admin.php:495
 #: pro/includes/Admin/Statistics/Statistics_Abstract.php:323
 msgid "Clicks"
 msgstr "クリック数"
@@ -668,7 +673,7 @@ msgstr "クリック数"
 msgid "Author"
 msgstr "投稿者"
 
-#: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:420
+#: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:423
 #, fuzzy
 msgid "No Link Pages Found"
 msgstr "リンクページが見つからない"
@@ -695,6 +700,8 @@ msgstr "ClickWhaleコンテンツ"
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:148
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:121
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2010
+#: assets/admin/js/blocks/cw-link-format.js:26
+#: assets/admin/js/blocks/cw-link-format.js:306
 #, fuzzy
 msgid "ClickWhale Link"
 msgstr "ClickWhaleリンク"
@@ -745,26 +752,26 @@ msgstr "アイテムを選択"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:644
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:681
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:396
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:350
 msgid "Select Image"
 msgstr "画像を選択"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:752
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:428
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:902
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:952
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:382
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:856
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:906
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:852
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:672
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1022
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2089
 #: templates/admin/linkpages/edit.php:221
 #: templates/admin/linkpages/edit.php:656
-#: templates/admin/smart-displays/edit.php:177
+#: templates/admin/smart-displays/edit.php:187
 msgid "Upload image"
 msgstr "画像のアップロード"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:966
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:407
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:388
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:383
 #, fuzzy
 msgid "Please enter slug"
@@ -788,11 +795,13 @@ msgstr "変化なし"
 
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:110
 #: templates/admin/links/edit.php:208
+#: assets/admin/js/blocks/cw-link-format.js:131
 msgid "Nofollow"
 msgstr "ノーフォロー"
 
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:131
 #: templates/admin/links/edit.php:226
+#: assets/admin/js/blocks/cw-link-format.js:136
 msgid "Sponsored"
 msgstr "スポンサー"
 
@@ -812,43 +821,45 @@ msgstr "更新"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:138
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:139
 msgid "All Categories"
 msgstr "すべてのカテゴリー"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:169
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:170
 #: pro/includes/Admin/Statistics/Statistics_Abstract.php:213
 msgid "Filter"
 msgstr "フィルター"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:226
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:389
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:227
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:390
 #, fuzzy
 msgid "Reset Clicks"
 msgstr "クリックをリセットする"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:354
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:355
 #: templates/admin/categories/edit.php:81
 #: templates/admin/linkpages/edit.php:173
 #: templates/admin/links/edit.php:121
+#: assets/admin/js/blocks/cw-link-format.js:124
 msgid "Slug"
 msgstr "スラッグ"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:164
-#: includes/Admin/Clickwhale_Rest_Controller.php:373
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:355
-#: includes/minn-admin.php:235
-#: includes/minn-admin.php:271
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:175
+#: includes/Admin/Clickwhale_Rest_Controller.php:280
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:356
+#: includes/minn-admin.php:239
+#: includes/minn-admin.php:275
 #: templates/admin/links/edit.php:152
+#: assets/admin/js/blocks/cw-link-format.js:116
 msgid "Target URL"
 msgstr "ターゲットURL"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:718
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:696
 #, fuzzy
 msgid "No Links Found"
 msgstr "リンクが見つからない"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:475
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:456
 msgid "Please enter URL"
 msgstr "URL を入力してください"
 
@@ -982,8 +993,8 @@ msgid "Position"
 msgstr "位置"
 
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:183
-#: includes/minn-admin.php:220
-#: includes/minn-admin.php:363
+#: includes/minn-admin.php:224
+#: includes/minn-admin.php:367
 msgid "Created"
 msgstr "作成日"
 
@@ -1022,58 +1033,58 @@ msgstr "EDD変換"
 msgid "All"
 msgstr "すべて"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:365
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:366
 #, fuzzy
 msgid "Select Code position"
 msgstr "コードの位置を選択する"
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:371
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:372
 msgid "Select"
 msgstr "選択"
 
-#: includes/Clickwhale.php:357
+#: includes/Clickwhale.php:380
 msgid "General Options"
 msgstr "一般オプション"
 
-#: includes/Clickwhale.php:358
+#: includes/Clickwhale.php:381
 #, fuzzy
 msgid "Set up ClickWhale plugin global options."
 msgstr "ClickWhaleプラグインのグローバルオプションを設定する。"
 
-#: includes/Clickwhale.php:365
+#: includes/Clickwhale.php:388
 msgid "Tracking Options"
 msgstr "トラッキングオプション"
 
-#: includes/Clickwhale.php:366
+#: includes/Clickwhale.php:389
 #, fuzzy
 msgid "Set up ClickWhale plugin global link tracking options."
 msgstr "ClickWhaleプラグインのグローバルリンクトラッキングオプションを設定する。"
 
-#: includes/Clickwhale.php:382
+#: includes/Clickwhale.php:405
 #, fuzzy
 msgid "Link Manager Options"
 msgstr "リンクマネージャーオプション"
 
-#: includes/Clickwhale.php:383
+#: includes/Clickwhale.php:406
 #, fuzzy
 msgid "Global settings for ClickWhale Links."
 msgstr "ClickWhaleリンクのグローバル設定。"
 
-#: includes/Clickwhale.php:537
+#: includes/Clickwhale.php:562
 #, fuzzy
 msgid "New Link"
 msgstr "新しいリンク"
 
-#: includes/Clickwhale.php:549
+#: includes/Clickwhale.php:574
 msgid "New Category"
 msgstr "新カテゴリーを追加する"
 
-#: includes/Clickwhale.php:561
+#: includes/Clickwhale.php:586
 #, fuzzy
 msgid "New Link Page"
 msgstr "新しいリンクページ"
 
-#: includes/Clickwhale.php:573
+#: includes/Clickwhale.php:598
 #, fuzzy
 msgid "New Tracking Code"
 msgstr "新しいトラッキングコード"
@@ -1157,13 +1168,13 @@ msgstr "画像、アイコン、絵文字のいずれかを選択できる。同
 #: templates/admin/linkpages/edit.php:225
 #: templates/admin/linkpages/edit.php:651
 #: templates/admin/linkpages/edit.php:660
-#: templates/admin/smart-displays/edit.php:168
-#: templates/admin/smart-displays/edit.php:181
+#: templates/admin/smart-displays/edit.php:178
+#: templates/admin/smart-displays/edit.php:191
 msgid "Remove image"
 msgstr "画像を削除"
 
-#: includes/Admin/Clickwhale_Admin.php:1023
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:361
+#: includes/Admin/Clickwhale_Admin.php:1029
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:315
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:861
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2095
 #: templates/admin/tools/tools.php:25
@@ -1230,37 +1241,37 @@ msgstr "ページにある：%s"
 msgid "Security check failed. Please contact the ClickWhale customer support."
 msgstr "セキュリティチェックに失敗した。ClickWhaleカスタマーサポートに連絡する。"
 
-#: includes/Helpers/Links_Helper.php:96
+#: includes/Helpers/Links_Helper.php:116
 #, fuzzy
 msgid "301: Moved permanently"
 msgstr "301: 永久に移動した"
 
-#: includes/Helpers/Links_Helper.php:97
+#: includes/Helpers/Links_Helper.php:117
 #, fuzzy
 msgid "302: Found / Moved temporarily"
 msgstr "302:見つかった / 一時的に移動した"
 
-#: includes/Helpers/Links_Helper.php:98
+#: includes/Helpers/Links_Helper.php:118
 #, fuzzy
 msgid "303: See other"
 msgstr "303: 他を見る"
 
-#: includes/Helpers/Links_Helper.php:99
+#: includes/Helpers/Links_Helper.php:119
 #, fuzzy
 msgid "307: Temporarily redirect"
 msgstr "307: 一時的にリダイレクトする"
 
-#: includes/Helpers/Links_Helper.php:100
+#: includes/Helpers/Links_Helper.php:120
 #, fuzzy
 msgid "308: Permanent redirect"
 msgstr "308: 恒久的なリダイレクト"
 
-#: includes/Helpers/Links_Helper.php:109
+#: includes/Helpers/Links_Helper.php:129
 #, fuzzy
 msgid "New tab/window"
 msgstr "新しいタブ/ウィンドウ"
 
-#: includes/Helpers/Links_Helper.php:110
+#: includes/Helpers/Links_Helper.php:130
 #, fuzzy
 msgid "Same tab/window"
 msgstr "同じタブ/ウィンドウ"
@@ -1276,7 +1287,7 @@ msgstr "間違えましたか ?"
 msgid "Statistics"
 msgstr "統計"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:184
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:160
 #: pro/includes/Admin/Clickwhale_Pro_Admin.php:261
 #, fuzzy
 msgid "Keywords Linked"
@@ -1292,12 +1303,12 @@ msgstr "キーワードオートリンカーのオプション"
 msgid "Global settings for the Keyword Auto Linker."
 msgstr "キーワードオートリンカーのグローバル設定。"
 
-#: includes/Clickwhale.php:373
+#: includes/Clickwhale.php:396
 #, fuzzy
 msgid "Link Pages Options"
 msgstr "リンクページオプション"
 
-#: includes/Clickwhale.php:374
+#: includes/Clickwhale.php:397
 #, fuzzy
 msgid "Global settings for the Link Pages."
 msgstr "リンクページのグローバル設定。"
@@ -1352,12 +1363,12 @@ msgid ""
 "Program</a>.<br>It will then be used automatically in the footer of your link pages."
 msgstr "<a href=\"%s\" target=\"_blank\">アフィリエイトプログラム</a>のメンバーの場合は、個人のアフィリエイトリンクを入力してください。<br>リンクページのフッターで自動的に使用されます。"
 
-#: includes/Admin/Clickwhale_Settings.php:404
-#: includes/Admin/Clickwhale_Settings.php:648
+#: includes/Admin/Clickwhale_Settings.php:423
+#: includes/Admin/Clickwhale_Settings.php:667
 msgid "Credits"
 msgstr "クレジット"
 
-#: includes/Admin/Clickwhale_Settings.php:389
+#: includes/Admin/Clickwhale_Settings.php:408
 #. translators: 1: Affiliate program URL, 2: Settings page URL
 #, fuzzy,php-format
 msgid ""
@@ -1521,7 +1532,7 @@ msgstr "フォーム"
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:848
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1883
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2066
-#: templates/admin/smart-displays/edit.php:156
+#: templates/admin/smart-displays/edit.php:166
 msgid "Image"
 msgstr "画像"
 
@@ -1829,9 +1840,9 @@ msgstr "フォーム"
 msgid "Check to add a link of your choice to the image"
 msgstr "画像に好きなリンクを追加する場合はチェックを入れる"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:94
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:133
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:136
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:70
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:109
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:112
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:43
 #, fuzzy
 msgid "UTM Parameters"
@@ -2251,7 +2262,7 @@ msgstr "ページの背景"
 msgid "Link Page Links Customization Options"
 msgstr "リンク ページ リンク カスタマイズ オプション"
 
-#: includes/Admin/Clickwhale_Settings.php:527
+#: includes/Admin/Clickwhale_Settings.php:546
 #: templates/admin/linkpages/edit.php:434
 msgid "Background Color"
 msgstr "背景色"
@@ -2261,7 +2272,7 @@ msgstr "背景色"
 msgid "Set link background color (normal state)"
 msgstr "リンクの背景色を設定する（通常の状態）"
 
-#: includes/Admin/Clickwhale_Settings.php:543
+#: includes/Admin/Clickwhale_Settings.php:562
 #: templates/admin/linkpages/edit.php:448
 #, fuzzy
 msgid "Background Color (hover/active)"
@@ -2272,7 +2283,7 @@ msgstr "背景色（ホバー/アクティブ）"
 msgid "Set link background color (hover/active)"
 msgstr "リンクの背景色を設定する（hover/active）"
 
-#: includes/Admin/Clickwhale_Settings.php:495
+#: includes/Admin/Clickwhale_Settings.php:514
 #: templates/admin/linkpages/edit.php:462
 msgid "Text Color"
 msgstr "テキストカラー"
@@ -2282,7 +2293,7 @@ msgstr "テキストカラー"
 msgid "Set link text color (normal state)"
 msgstr "リンクの文字色を設定する（通常の状態）"
 
-#: includes/Admin/Clickwhale_Settings.php:511
+#: includes/Admin/Clickwhale_Settings.php:530
 #: templates/admin/linkpages/edit.php:476
 #, fuzzy
 msgid "Text Color (hover/active)"
@@ -2370,7 +2381,7 @@ msgid "View live preview"
 msgstr "ライブ・プレビューを見る"
 
 #: templates/admin/linkpages/edit.php:701
-#: templates/admin/smart-displays/edit.php:426
+#: templates/admin/smart-displays/edit.php:465
 #: templates/admin/tracking-codes/edit.php:515
 msgid "Save"
 msgstr "保存"
@@ -2706,7 +2717,7 @@ msgstr "トラッキングコードを有効にする"
 msgid "Decide who can access plugin admin pages."
 msgstr "プラグイン管理ページにアクセスできる人を決定します。"
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:119
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:110
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:992
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:419
 msgid "Please enter another slug"
@@ -2724,7 +2735,7 @@ msgstr "カテゴリを編集"
 msgid "Edit Tracking Code"
 msgstr "トラッキングコードを編集"
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:279
+#: includes/Admin/Clickwhale_Instance_Edit.php:299
 #. translators: %1$s: item title, %2$s: instance title (e.g. Link Page, Category)
 #, php-format
 msgid "Edit \"%1$s\" %2$s"
@@ -2734,7 +2745,7 @@ msgstr "「%1$s」を編集 %2$s"
 msgid "Please save the page to view Open Graph preview"
 msgstr "ページを保存して Open Graph プレビューを表示してください"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:444
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:425
 #. translators: 1: HTML link to the URL using this slug, 2: HTML string with ID and type
 #, php-format
 msgid "This slug is already used in %1$s"
@@ -2745,80 +2756,58 @@ msgstr "このスラッグはすでに %1$s で使用されています"
 msgid "Please save changes to enable QR code"
 msgstr "QR コードを有効にするには、変更を保存してください"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:71
-#: includes/Admin/Clickwhale_Rest_Controller.php:360
+#: includes/Admin/Clickwhale_Rest_Controller.php:67
+#: includes/Admin/Clickwhale_Rest_Controller.php:267
 msgid "Unique slug or numeric ID of ClickWhale link"
 msgstr "ClickWhaleリンクのユニークスラッグまたは数値ID"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:103
+#: includes/Admin/Clickwhale_Rest_Controller.php:99
 msgid "Sorry, you are not allowed to view and edit links via REST API."
 msgstr "申し訳ありませんが、REST APIを介してリンクを表示および編集することは許可されていません。"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:158
+#: includes/Admin/Clickwhale_Rest_Controller.php:154
 msgid "Provided link slug or ID is not valid."
 msgstr "提供されたリンクスラッグまたはIDは無効です。"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:168
+#: includes/Admin/Clickwhale_Rest_Controller.php:164
+#: includes/Services/Links_Service.php:575
 msgid "The requested ClickWhale link was not found."
 msgstr "要求されたClickWhaleリンクは見つかりませんでした。"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:190
-msgid "The requested slug is not valid."
-msgstr "要求されたスラッグは無効です。"
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:202
-msgid "ClickWhale link with this slug already exists."
-msgstr "このスラッグのClickWhaleリンクはすでに存在します。"
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:212
-msgid "ClickWhale link page with this slug already exists."
-msgstr "このスラッグのClickWhaleリンクページはすでに存在します。"
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:224
-#: includes/Admin/Clickwhale_Rest_Controller.php:238
-#. translators: %s: matched resource type (e.g. post type or taxonomy)
-#, php-format
-msgid "WordPress %s with this slug already exists."
-msgstr "このスラッグのWordPress %sはすでに存在します。"
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:250
-msgid "WordPress custom endpoint with this slug already exists."
-msgstr "このスラッグのWordPressカスタムエンドポイントはすでに存在します。"
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:290
-#: includes/minn-admin.php:566
+#: includes/Services/Links_Service.php:118
+#: includes/Services/Links_Service.php:173
 msgid "There was an error saving the ClickWhale link."
 msgstr "ClickWhaleリンクの保存中にエラーが発生しました。"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:366
+#: includes/Admin/Clickwhale_Rest_Controller.php:273
 msgid "Unique slug of ClickWhale link"
 msgstr "ClickWhaleリンクのユニークスラッグ"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:382
+#: includes/Admin/Clickwhale_Rest_Controller.php:289
 msgid "Link title"
 msgstr "リンクタイトル"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:390
+#: includes/Admin/Clickwhale_Rest_Controller.php:297
 msgid "Redirection type"
 msgstr "リダイレクションタイプ"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:397
+#: includes/Admin/Clickwhale_Rest_Controller.php:304
 msgid "Link target"
 msgstr "リンクターゲット"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:404
+#: includes/Admin/Clickwhale_Rest_Controller.php:311
 msgid "Mark links as nofollow & noindex"
 msgstr "リンクをnofollowおよびnoindexとしてマークする"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:410
+#: includes/Admin/Clickwhale_Rest_Controller.php:317
 msgid "Mark links as sponsored"
 msgstr "リンクをスポンサーとしてマークする"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:416
+#: includes/Admin/Clickwhale_Rest_Controller.php:323
 msgid "Link description"
 msgstr "リンクの説明"
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:423
+#: includes/Admin/Clickwhale_Rest_Controller.php:330
 msgid "Link categories"
 msgstr "リンクカテゴリ"
 
@@ -2826,93 +2815,93 @@ msgstr "リンクカテゴリ"
 msgid "Some content block fields are not valid. Please correct them or remove the blocks."
 msgstr "いくつかのコンテンツブロックフィールドが無効です。修正するか、ブロックを削除してください。"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:153
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:154
 msgid "All Links"
 msgstr "すべてのリンク"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:154
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:155
 msgid "Non-API Links"
 msgstr "非APIリンク"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:155
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:156
 msgid "Created by API Links"
 msgstr "APIリンクによって作成された"
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:206
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:207
 msgid "Scan"
 msgstr "スキャン"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:63
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:39
 msgid "Link Scanner"
 msgstr "リンクスキャナー"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:162
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:138
 msgid "Here you can check the posts and pages to see if this link has been placed on any of them."
 msgstr "ここで、投稿やページを確認して、このリンクがどれかに配置されているかどうかを確認できます。"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:167
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:143
 msgid "Scan Now"
 msgstr "今すぐスキャン"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:169
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:145
 msgid "Please save changes to enable link scanner"
 msgstr "リンクスキャナーを有効にするには、変更を保存してください。"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:173
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:149
 msgid "Last scan:"
 msgstr "最終スキャン："
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:175
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:151
 msgid "result is cached for 1 day"
 msgstr "結果は1日間キャッシュされています"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:178
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:154
 msgid "Scanned links"
 msgstr "スキャンされたリンク"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:181
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:157
 msgid "Post ID"
 msgstr "投稿ID"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:182
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:158
 msgid "Post Type"
 msgstr "投稿タイプ"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:183
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:159
 msgid "Post Title"
 msgstr "投稿タイトル"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:185
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:161
 msgid "Actions"
 msgstr "アクション"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:191
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:167
 msgid "This link could not be found on any posts or pages."
 msgstr "このリンクは、投稿やページのいずれにも見つかりませんでした。"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:441
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:422
 msgid "by WordPress (core, theme, plugin or rewrite rules)."
 msgstr "WordPress（コア、テーマ、プラグインまたはリライトルール）によって。"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:448
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:429
 msgid "Please enter another slug."
 msgstr "別のスラッグを入力してください。"
 
-#: includes/Helpers/Links_Helper.php:212
+#: includes/Helpers/Links_Helper.php:426
 msgid "Edit post"
 msgstr "投稿を編集"
 
-#: includes/Helpers/Links_Helper.php:213
+#: includes/Helpers/Links_Helper.php:427
 msgid "View post"
 msgstr "投稿を表示"
 
-#: includes/Helpers/Links_Helper.php:233
+#: includes/Helpers/Links_Helper.php:447
 msgid "Show all"
 msgstr "すべて表示"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:704
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:658
 #: includes/Front/SmartDisplays/Clickwhale_Smart_Display_Template.php:175
-#: includes/Helpers/Links_Helper.php:233
+#: includes/Helpers/Links_Helper.php:447
 msgid "Show less"
 msgstr "少なく表示"
 
@@ -2932,26 +2921,26 @@ msgstr "現在のキーワードの名前を変更（または削除）するか
 msgid "The keyword you entered: <b>%s</b> has already been added to this link. Please rename or remove the duplicates."
 msgstr "入力したキーワード：<b>%s</b>はこのリンクにすでに追加されています。重複を名前変更するか削除してください。"
 
-#: includes/Admin/Clickwhale_Ajax.php:1114
+#: includes/Admin/Clickwhale_Ajax.php:860
 #. translators: %s: link title
 #, php-format
 msgid "Link <strong>&quot;%s&quot;</strong> successfully imported!"
 msgstr "リンク <strong>&quot;%s&quot;</strong> が正常にインポートされました！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1120
+#: includes/Admin/Clickwhale_Ajax.php:866
 #. translators: %s: link title
 #, php-format
 msgid "<strong>Error!</strong> Link <strong>&quot;%s&quot;</strong> not imported!"
 msgstr "<strong>エラー！</strong> リンク <strong>&quot;%s&quot;</strong> がインポートされませんでした！"
 
-#: includes/Admin/Clickwhale_Ajax.php:1174
+#: includes/Admin/Clickwhale_Ajax.php:920
 msgid "No valid columns selected"
 msgstr "有効な列が選択されていません"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:639
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:688
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:778
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:391
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:345
 msgid "Insert Image"
 msgstr "画像を挿入"
 
@@ -3056,28 +3045,28 @@ msgstr "サイトアイコンは正方形で、少なくとも512×512ピクセ�
 msgid "Recommended image size 1200 × 630 pixels."
 msgstr "推奨画像サイズは1200 × 630ピクセルです。"
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:98
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:89
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:428
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:252
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:233
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:397
 msgid "Please enter slug. Allowed characters:"
 msgstr "スラッグを入力してください。許可されている文字："
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:100
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:91
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:430
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:254
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:235
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:399
 msgid "alphanumeric (a...z, A...Z, 0...9)"
 msgstr "英数字 (a...z, A...Z, 0...9)"
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:102
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:93
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:432
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:256
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:237
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:401
 msgid "underscore (_) and dash (-)"
 msgstr "アンダースコア (_) とダッシュ (-)"
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:117
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:108
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:990
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:417
 #. translators: 1: matched resource title, 2: resource type, 3: resource numeric ID
@@ -3091,11 +3080,11 @@ msgstr "このスラッグは %1$s (%2$s ID: %3$d) ですでに使用されて�
 msgid "Something went wrong: %s"
 msgstr "何かがうまくいきませんでした: %s"
 
-#: includes/Admin/Clickwhale_Ajax.php:801
+#: includes/Admin/Clickwhale_Ajax.php:547
 msgid "Invalid upload."
 msgstr "無効なアップロードです。"
 
-#: includes/Admin/Clickwhale_Settings.php:413
+#: includes/Admin/Clickwhale_Settings.php:432
 msgid "Check to show Link Page credits."
 msgstr "リンクページのクレジットを表示するにはチェックしてください。"
 
@@ -3108,18 +3097,18 @@ msgid "Download Example CSV"
 msgstr "例のCSVをダウンロード"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:434
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:258
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:239
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:403
 msgid "with optional slash (/) as separator"
 msgstr "オプションのスラッシュ (/) を区切り文字として使用"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:436
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:417
 #. translators: %s: matched resource ID (post/term ID)
 #, php-format
 msgid "ID: %s"
 msgstr "ID: %s"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:439
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:420
 #. translators: %s: matched resource type (e.g. post type or taxonomy)
 #, php-format
 msgid "type: %s"
@@ -3191,7 +3180,7 @@ msgid "Currently, a maximum of %1$d link can be added."
 msgid_plural "Currently, a maximum of %1$d links can be added."
 msgstr[0] "現在、最大 %1$d リンクを追加できます。"
 
-#: includes/Helpers/Tracking_Codes_Helper.php:68
+#: includes/Helpers/Tracking_Codes_Helper.php:84
 #. translators: %1$d: maximum number of links
 #, php-format
 msgid "Currently, a maximum of %1$d tracking code can be added."
@@ -3210,15 +3199,15 @@ msgid ""
 "target=\"_blank\">reading settings!</a>"
 msgstr "検索エンジンはこのサイトをインデックスすることが許可されていません。「検索エンジンの可視性」オプションを <a href=\"%s\" target=\"_blank\">読み取り設定</a> で確認してください！"
 
-#: includes/Helpers/Tracking_Codes_Helper.php:94
+#: includes/Helpers/Tracking_Codes_Helper.php:110
 msgid "Before </head>"
 msgstr "</head> の前"
 
-#: includes/Helpers/Tracking_Codes_Helper.php:95
+#: includes/Helpers/Tracking_Codes_Helper.php:111
 msgid "After <body>"
 msgstr "<body> の後"
 
-#: includes/Helpers/Tracking_Codes_Helper.php:96
+#: includes/Helpers/Tracking_Codes_Helper.php:112
 msgid "Before </body>"
 msgstr "</body> の前"
 
@@ -3242,12 +3231,12 @@ msgid "Check to replace keywords inside ACF Fields (text, textarea, WYSIWYG, rep
 msgstr "ACFフィールド（テキスト、テキストエリア、WYSIWYG、リピーター、フレキシブルコンテンツ）内のキーワードを置き換えるためにチェックしてください。"
 
 #: includes/Admin/Clickwhale_Admin.php:111
-#: includes/Admin/Clickwhale_Settings.php:881
+#: includes/Admin/Clickwhale_Settings.php:900
 msgid "Smart Displays"
 msgstr "スマートディスプレイ"
 
 #: includes/Admin/Clickwhale_Admin.php:112
-#: includes/Clickwhale.php:590
+#: includes/Clickwhale.php:615
 msgid "Add New Smart Display"
 msgstr "新しいスマートディスプレイを追加"
 
@@ -3255,112 +3244,112 @@ msgstr "新しいスマートディスプレイを追加"
 msgid "Edit Smart Display"
 msgstr "スマートディスプレイを編集"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:362
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:316
 msgid "Reset color"
 msgstr "色をリセット"
 
-#: includes/Admin/Clickwhale_Settings.php:353
-#: includes/Admin/Clickwhale_Settings.php:455
+#: includes/Admin/Clickwhale_Settings.php:372
+#: includes/Admin/Clickwhale_Settings.php:474
 msgid "Disclosure Text"
 msgstr "開示テキスト"
 
-#: includes/Admin/Clickwhale_Settings.php:464
+#: includes/Admin/Clickwhale_Settings.php:483
 msgid "Set default disclosure text"
 msgstr "デフォルトの開示テキストを設定"
 
-#: includes/Admin/Clickwhale_Settings.php:469
-#: includes/Clickwhale.php:425
+#: includes/Admin/Clickwhale_Settings.php:488
+#: includes/Clickwhale.php:449
 msgid "Primary Button"
 msgstr "プライマリボタン"
 
-#: includes/Admin/Clickwhale_Settings.php:480
+#: includes/Admin/Clickwhale_Settings.php:499
 msgid "Text"
 msgstr "テキスト"
 
-#: includes/Admin/Clickwhale_Settings.php:490
+#: includes/Admin/Clickwhale_Settings.php:509
 msgid "Set default text for primary button"
 msgstr "プライマリボタンのデフォルトテキストを設定"
 
-#: includes/Admin/Clickwhale_Settings.php:506
+#: includes/Admin/Clickwhale_Settings.php:525
 msgid "Set default text color (normal state) for primary button"
 msgstr "プライマリボタンのデフォルトテキストカラー（通常状態）を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:522
+#: includes/Admin/Clickwhale_Settings.php:541
 msgid "Set default text color (hover/active) for primary button"
 msgstr "プライマリボタンのデフォルトテキストカラー（ホバー/アクティブ）を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:538
+#: includes/Admin/Clickwhale_Settings.php:557
 msgid "Set default background color (normal state) for primary button"
 msgstr "プライマリボタンのデフォルト背景色（通常状態）を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:554
+#: includes/Admin/Clickwhale_Settings.php:573
 msgid "Set default background color (hover/active) for primary button"
 msgstr "プライマリボタンのデフォルト背景色（ホバー/アクティブ）を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:559
+#: includes/Admin/Clickwhale_Settings.php:578
 msgid "Border Width"
 msgstr "ボーダー幅"
 
-#: includes/Admin/Clickwhale_Settings.php:571
+#: includes/Admin/Clickwhale_Settings.php:590
 msgid "Set default border width for primary button"
 msgstr "プライマリボタンのデフォルトボーダー幅を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:576
+#: includes/Admin/Clickwhale_Settings.php:595
 msgid "Border Style"
 msgstr "ボーダースタイル"
 
-#: includes/Admin/Clickwhale_Settings.php:586
+#: includes/Admin/Clickwhale_Settings.php:605
 msgid "Set default border style for primary button"
 msgstr "プライマリボタンのデフォルトボーダースタイルを設定"
 
-#: includes/Admin/Clickwhale_Settings.php:591
+#: includes/Admin/Clickwhale_Settings.php:610
 msgid "Border Radius"
 msgstr "ボーダー半径"
 
-#: includes/Admin/Clickwhale_Settings.php:603
+#: includes/Admin/Clickwhale_Settings.php:622
 msgid "Set default border radius for primary button"
 msgstr "プライマリボタンのデフォルトボーダー半径を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:608
+#: includes/Admin/Clickwhale_Settings.php:627
 msgid "Border Color"
 msgstr "ボーダーカラー"
 
-#: includes/Admin/Clickwhale_Settings.php:619
+#: includes/Admin/Clickwhale_Settings.php:638
 msgid "Set default border color (normal state) for primary button"
 msgstr "プライマリボタンのデフォルトボーダーカラー（通常状態）を設定"
 
-#: includes/Admin/Clickwhale_Settings.php:624
+#: includes/Admin/Clickwhale_Settings.php:643
 msgid "Border Color (hover/active)"
 msgstr "ボーダーカラー（ホバー/アクティブ）"
 
-#: includes/Admin/Clickwhale_Settings.php:635
+#: includes/Admin/Clickwhale_Settings.php:654
 msgid "Set default border color (hover/active) for primary button"
 msgstr "プライマリボタンのデフォルトボーダーカラー（ホバー/アクティブ）を設定"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:98
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:99
 msgid "Copy Shortcode"
 msgstr "ショートコードをコピー"
 
-#: includes/Admin/Clickwhale_Settings.php:362
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:120
-#: includes/minn-admin.php:357
-#: templates/admin/smart-displays/edit.php:143
+#: includes/Admin/Clickwhale_Settings.php:381
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:121
+#: includes/minn-admin.php:361
+#: templates/admin/smart-displays/edit.php:153
 msgid "Shortcode"
 msgstr "ショートコード"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:311
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:301
 msgid "No Smart Displays Found"
 msgstr "スマートディスプレイが見つかりませんでした"
 
-#: includes/Clickwhale.php:398
+#: includes/Clickwhale.php:422
 msgid "Smart Displays Options"
 msgstr "スマートディスプレイオプション"
 
-#: includes/Clickwhale.php:399
+#: includes/Clickwhale.php:423
 msgid "Global settings for the Smart Displays."
 msgstr "スマートディスプレイのグローバル設定。"
 
-#: includes/Clickwhale.php:585
+#: includes/Clickwhale.php:610
 msgid "New Smart Display"
 msgstr "新しいスマートディスプレイ"
 
@@ -3369,55 +3358,55 @@ msgstr "新しいスマートディスプレイ"
 msgid "Currently, a maximum of %d smart displays can be added."
 msgstr "現在、最大で%dのスマートディスプレイを追加できます。"
 
-#: templates/admin/smart-displays/edit.php:53
+#: templates/admin/smart-displays/edit.php:63
 #: assets/admin/js/blocks/cw-smart-display-block.js:107
 #: assets/admin/js/blocks/cw-smart-display-block.js:132
 #: assets/admin/js/blocks/cw-smart-display-block.js:151
 msgid "Smart Display"
 msgstr "スマートディスプレイ"
 
-#: templates/admin/smart-displays/edit.php:84
+#: templates/admin/smart-displays/edit.php:94
 msgid "Smart Display Settings"
 msgstr "スマートディスプレイ設定"
 
-#: templates/admin/smart-displays/edit.php:120
+#: templates/admin/smart-displays/edit.php:130
 msgid "Smart Display Title"
 msgstr "スマートディスプレイタイトル"
 
-#: includes/Admin/Clickwhale_Settings.php:362
-#: templates/admin/smart-displays/edit.php:142
+#: includes/Admin/Clickwhale_Settings.php:381
+#: templates/admin/smart-displays/edit.php:152
 msgid "Copy shortcode"
 msgstr "ショートコードをコピー"
 
-#: templates/admin/smart-displays/edit.php:200
+#: templates/admin/smart-displays/edit.php:210
 msgid "Select Link"
 msgstr "リンクを選択"
 
-#: templates/admin/smart-displays/edit.php:216
+#: templates/admin/smart-displays/edit.php:226
 msgid "Paste your content here"
 msgstr "ここにコンテンツを貼り付けてください"
 
-#: templates/admin/smart-displays/edit.php:236
+#: templates/admin/smart-displays/edit.php:246
 msgid "Primary Button Text"
 msgstr "プライマリボタンテキスト"
 
-#: templates/admin/smart-displays/edit.php:243
+#: templates/admin/smart-displays/edit.php:253
 msgid "Set primary button text (leave blank to use default value)"
 msgstr "プライマリボタンのテキストを設定（デフォルト値を使用するには空白のままにしてください）"
 
-#: templates/admin/smart-displays/edit.php:249
+#: templates/admin/smart-displays/edit.php:259
 msgid "Price"
 msgstr "価格"
 
-#: templates/admin/smart-displays/edit.php:255
+#: templates/admin/smart-displays/edit.php:265
 msgid "e.g. $1999.99 or 1999.99 USD"
 msgstr "例：$1999.99または1999.99 USD"
 
-#: templates/admin/smart-displays/edit.php:256
+#: templates/admin/smart-displays/edit.php:266
 msgid "Set price (leave blank to omit)"
 msgstr "価格を設定（省略するには空白のままにしてください）"
 
-#: templates/admin/smart-displays/edit.php:382
+#: templates/admin/smart-displays/edit.php:421
 msgid "Smart Display Preview"
 msgstr "スマートディスプレイプレビュー"
 
@@ -3455,118 +3444,118 @@ msgstr "無効なAPIキー"
 msgid "Validating..."
 msgstr "検証中..."
 
-#: includes/Admin/Clickwhale_Ajax.php:1331
-#: includes/Admin/Clickwhale_Ajax.php:1365
-#: includes/Helpers/Integrations_Helper.php:172
+#: includes/Admin/Clickwhale_Ajax.php:1077
+#: includes/Admin/Clickwhale_Ajax.php:1111
+#: includes/Helpers/Integrations_Helper.php:177
 msgid "AMZ Connect API key is not configured"
 msgstr "AMZ Connect APIキーが設定されていません"
 
-#: includes/Admin/Clickwhale_Ajax.php:1359
+#: includes/Admin/Clickwhale_Ajax.php:1105
 msgid "ASIN and store are required"
 msgstr "ASINとストアは必須です"
 
-#: includes/Admin/Clickwhale_Settings.php:677
-#: includes/Clickwhale.php:467
+#: includes/Admin/Clickwhale_Settings.php:696
+#: includes/Clickwhale.php:492
 msgid "About"
 msgstr "概要"
 
-#: includes/Admin/Clickwhale_Settings.php:689
+#: includes/Admin/Clickwhale_Settings.php:708
 msgid "API Key"
 msgstr "APIキー"
 
-#: includes/Admin/Clickwhale_Settings.php:703
+#: includes/Admin/Clickwhale_Settings.php:722
 msgid "Usage Quota"
 msgstr "使用クォータ"
 
-#: includes/Admin/Clickwhale_Settings.php:716
-#: includes/Clickwhale.php:493
-#: templates/admin/smart-displays/edit.php:310
+#: includes/Admin/Clickwhale_Settings.php:735
+#: includes/Clickwhale.php:518
+#: templates/admin/smart-displays/edit.php:320
 msgid "Store"
 msgstr "ストア"
 
-#: includes/Admin/Clickwhale_Settings.php:729
+#: includes/Admin/Clickwhale_Settings.php:748
 msgid "Used as the default when creating a new Smart Display. Can be overridden per display."
 msgstr "新しいスマートディスプレイを作成する際のデフォルトとして使用されます。ディスプレイごとに上書き可能です。"
 
-#: includes/Admin/Clickwhale_Settings.php:734
-#: includes/Clickwhale.php:478
+#: includes/Admin/Clickwhale_Settings.php:753
+#: includes/Clickwhale.php:503
 msgid "Tracking ID"
 msgstr "トラッキングID"
 
-#: includes/Admin/Clickwhale_Settings.php:746
+#: includes/Admin/Clickwhale_Settings.php:765
 #. translators: 1: Amazon Associates tracking ID example
 msgid "Your Amazon Associates tracking ID (e.g. mysite-21). Without it, your sales won't be attributed to your account."
 msgstr "あなたのAmazonアソシエイツトラッキングID（例：mysite-21）。これがないと、あなたの売上はアカウントに帰属しません。"
 
-#: includes/Admin/Clickwhale_Settings.php:754
+#: includes/Admin/Clickwhale_Settings.php:773
 msgid "Output Settings"
 msgstr "出力設定"
 
-#: includes/Admin/Clickwhale_Settings.php:765
+#: includes/Admin/Clickwhale_Settings.php:784
 msgid "Button Text"
 msgstr "ボタンテキスト"
 
-#: includes/Admin/Clickwhale_Settings.php:777
+#: includes/Admin/Clickwhale_Settings.php:796
 msgid "Default text shown on the buy button. Can be overridden per display."
 msgstr "購入ボタンに表示されるデフォルトのテキスト。ディスプレイごとに上書き可能です。"
 
-#: includes/Admin/Clickwhale_Settings.php:785
+#: includes/Admin/Clickwhale_Settings.php:804
 msgid "Description Bullets"
 msgstr "説明の箇条書き"
 
-#: includes/Admin/Clickwhale_Settings.php:796
+#: includes/Admin/Clickwhale_Settings.php:815
 msgid "Maximum number of description bullet points to show. Set to 0 for all."
 msgstr "表示する説明の箇条書きの最大数。すべて表示するには0に設定します。"
 
-#: includes/Admin/Clickwhale_Settings.php:802
+#: includes/Admin/Clickwhale_Settings.php:821
 msgid "Long Descriptions"
 msgstr "長い説明"
 
-#: includes/Admin/Clickwhale_Settings.php:812
+#: includes/Admin/Clickwhale_Settings.php:831
 msgid "Truncate"
 msgstr "切り詰める"
 
-#: includes/Admin/Clickwhale_Settings.php:813
+#: includes/Admin/Clickwhale_Settings.php:832
 msgid "Show \"Show more\" toggle"
 msgstr "「もっと表示」トグルを表示"
 
-#: includes/Admin/Clickwhale_Settings.php:816
+#: includes/Admin/Clickwhale_Settings.php:835
 msgid "Used when a product has more bullet points than your limit."
 msgstr "製品に箇条書きが制限を超える場合に使用されます。"
 
-#: includes/Admin/Clickwhale_Settings.php:885
+#: includes/Admin/Clickwhale_Settings.php:904
 msgid "Integrations"
 msgstr "統合"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:45
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:46
 msgid "Inactive"
 msgstr "非アクティブ"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:119
-#: includes/minn-admin.php:340
-#: includes/minn-admin.php:375
-#: templates/admin/smart-displays/edit.php:88
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:120
+#: includes/minn-admin.php:344
+#: includes/minn-admin.php:379
+#: templates/admin/smart-displays/edit.php:98
 msgid "Name"
 msgstr "名前"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:703
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:657
 #: includes/Front/SmartDisplays/Clickwhale_Smart_Display_Template.php:174
 msgid "Show more"
 msgstr "もっと表示"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1117
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1071
 msgid "Please enter an ASIN"
 msgstr "ASINを入力してください"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1123
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1077
 msgid "Fetching"
 msgstr "取得中"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1135
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1089
 msgid "Done"
 msgstr "完了"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1146
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1100
 msgid "Request failed"
 msgstr "リクエストに失敗しました"
 
@@ -3582,45 +3571,45 @@ msgstr "次のスマートディスプレイは、Amazon製品データを取得
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: includes/Clickwhale.php:452
+#: includes/Clickwhale.php:476
 msgid "Integrations Options"
 msgstr "統合オプション"
 
-#: includes/Clickwhale.php:453
+#: includes/Clickwhale.php:477
 msgid "Connect ClickWhale with the third-party services."
 msgstr "ClickWhaleをサードパーティサービスと接続します。"
 
-#: includes/Clickwhale.php:456
+#: includes/Clickwhale.php:480
 msgid "AMZ Connect"
 msgstr "AMZ Connect"
 
-#: includes/Clickwhale.php:457
+#: includes/Clickwhale.php:481
 msgid "Amazon product data for Smart Displays"
 msgstr "スマートディスプレイ用のAmazon製品データ"
 
-#: includes/Clickwhale.php:462
+#: includes/Clickwhale.php:487
 msgid ""
 "Fetches live Amazon product data (title, image, price, buy link) into your Smart Displays and keeps it up to date "
 "automatically."
 msgstr "ライブのAmazon製品データ（タイトル、画像、価格、購入リンク）をスマートディスプレイに取得し、自動的に最新の状態に保ちます。"
 
-#: includes/Clickwhale.php:468
+#: includes/Clickwhale.php:493
 msgid "API key"
 msgstr "APIキー"
 
-#: includes/Clickwhale.php:472
+#: includes/Clickwhale.php:497
 msgid "Default store"
 msgstr "デフォルトストア"
 
-#: includes/Clickwhale.php:483
+#: includes/Clickwhale.php:508
 msgid "Default button text"
 msgstr "デフォルトボタンテキスト"
 
-#: includes/Clickwhale.php:489
+#: includes/Clickwhale.php:514
 msgid "ASIN"
 msgstr "ASIN"
 
-#: includes/Clickwhale.php:500
+#: includes/Clickwhale.php:525
 msgid "Buy on Amazon"
 msgstr "Amazonで購入"
 
@@ -3636,145 +3625,136 @@ msgstr "キーを削除"
 msgid "Paste API key here"
 msgstr "ここにAPIキーを貼り付けてください"
 
-#: includes/Helpers/Integrations_Helper.php:163
-msgid "Your AMZ Connect API key. Get one at amzconnect.io."
-msgstr "あなたのAMZ Connect APIキー。amzconnect.ioで取得してください。"
-
-#: includes/Helpers/Integrations_Helper.php:180
+#: includes/Helpers/Integrations_Helper.php:185
 #. translators: 1: number of used requests, 2: total limit, 3: month name, 4: number remaining
 #, php-format
 msgid "%1$s of %2$s monthly fetches used <span class=\"muted\">(%3$s remaining)</span>"
 msgstr "%1$s / %2$s の月間取得が使用されました <span class=\"muted\">(%3$s 残り)</span>"
 
-#: includes/Helpers/Integrations_Helper.php:189
+#: includes/Helpers/Integrations_Helper.php:194
 msgid "Refresh"
 msgstr "更新"
 
-#: includes/Helpers/Integrations_Helper.php:197
+#: includes/Helpers/Integrations_Helper.php:202
 msgid "Updated:"
 msgstr "更新日："
 
-#: includes/Helpers/Integrations_Helper.php:232
+#: includes/Helpers/Integrations_Helper.php:237
 msgid "Failed to fetch AMZ Connect quota"
 msgstr "AMZ Connectクォータの取得に失敗しました"
 
-#: includes/Helpers/Integrations_Helper.php:331
+#: includes/Helpers/Integrations_Helper.php:336
 msgid "AMZ Connect API request failed"
 msgstr "AMZ Connect APIリクエストに失敗しました"
 
-#: templates/admin/smart-displays/edit.php:65
+#: templates/admin/smart-displays/edit.php:75
 msgid "This display is inactive because required fields are empty. Fill in at least the Title to publish it."
 msgstr "このディスプレイは、必須フィールドが空であるため非アクティブです。公開するには、少なくともタイトルを入力してください。"
 
-#: templates/admin/smart-displays/edit.php:99
+#: templates/admin/smart-displays/edit.php:109
 msgid "Internal name for admin use"
 msgstr "管理者用の内部名"
 
-#: templates/admin/smart-displays/edit.php:101
+#: templates/admin/smart-displays/edit.php:111
 msgid "Used in the admin list and block editor. Not shown on the frontend."
 msgstr "管理リストやブロックエディタで使用されます。フロントエンドには表示されません。"
 
-#: templates/admin/smart-displays/edit.php:134
-#: templates/admin/smart-displays/edit.php:228
+#: templates/admin/smart-displays/edit.php:144
+#: templates/admin/smart-displays/edit.php:238
 msgid "Override with custom value"
 msgstr "カスタム値で上書き"
 
-#: templates/admin/smart-displays/edit.php:295
+#: templates/admin/smart-displays/edit.php:305
 msgid "Product ASIN"
 msgstr "製品ASIN"
 
-#: templates/admin/smart-displays/edit.php:302
+#: templates/admin/smart-displays/edit.php:312
 msgid "e.g. B08MQZXN1X"
 msgstr "例：B08MQZXN1X"
 
-#: templates/admin/smart-displays/edit.php:323
+#: templates/admin/smart-displays/edit.php:333
 msgid "Default from settings. Can be overridden per display."
 msgstr "設定からのデフォルト。ディスプレイごとに上書き可能です。"
 
-#: templates/admin/smart-displays/edit.php:332
+#: templates/admin/smart-displays/edit.php:342
 msgid "Fetch Product"
 msgstr "製品を取得"
 
-#: templates/admin/smart-displays/edit.php:343
+#: templates/admin/smart-displays/edit.php:353
 msgid "Use Amazon product data"
 msgstr "Amazon製品データを使用"
 
-#: templates/admin/smart-displays/edit.php:349
+#: templates/admin/smart-displays/edit.php:359
 msgid "Product URL"
 msgstr "製品URL"
 
-#: templates/admin/smart-displays/edit.php:364
+#: templates/admin/smart-displays/edit.php:374
 msgid "Product data fetched. Last sync:"
 msgstr "製品データが取得されました。最終同期："
 
-#: templates/admin/smart-displays/edit.php:374
-#, php-format
-msgid "AMZ Connect is not configured. Please check <a href=\"%s\">Integrations Settings</a>"
-msgstr "AMZ Connectが設定されていません。<a href=\"%s\">統合設定</a>を確認してください"
-
-#: templates/admin/smart-displays/edit.php:386
+#: templates/admin/smart-displays/edit.php:425
 msgid "No display data yet. Fill in the fields above."
 msgstr "まだディスプレイデータがありません。上のフィールドに入力してください。"
 
-#: includes/Admin/Clickwhale_Settings.php:339
+#: includes/Admin/Clickwhale_Settings.php:358
 msgid "Show Asterisk"
 msgstr "アスタリスクを表示"
 
-#: includes/Admin/Clickwhale_Settings.php:348
+#: includes/Admin/Clickwhale_Settings.php:367
 msgid "Check to show asterisk after the link on the site."
 msgstr "サイトのリンクの後にアスタリスクを表示するにはチェックしてください。"
 
-#: includes/Admin/Clickwhale_Settings.php:362
+#: includes/Admin/Clickwhale_Settings.php:381
 msgid "Use the shortcode to output the disclosure text anywhere, regardless of the position setting below."
 msgstr "ショートコードを使用して、下の位置設定に関係なく、どこにでも開示テキストを出力します。"
 
-#: includes/Admin/Clickwhale_Settings.php:367
+#: includes/Admin/Clickwhale_Settings.php:386
 msgid "Disclosure Position"
 msgstr "開示位置"
 
-#: includes/Admin/Clickwhale_Settings.php:377
+#: includes/Admin/Clickwhale_Settings.php:396
 msgid "None"
 msgstr "なし"
 
-#: includes/Admin/Clickwhale_Settings.php:378
+#: includes/Admin/Clickwhale_Settings.php:397
 msgid "Tooltip (on hover)"
 msgstr "ツールチップ（ホバー時）"
 
-#: includes/Admin/Clickwhale_Settings.php:379
+#: includes/Admin/Clickwhale_Settings.php:398
 msgid "Before post content"
 msgstr "投稿コンテンツの前"
 
-#: includes/Admin/Clickwhale_Settings.php:380
+#: includes/Admin/Clickwhale_Settings.php:399
 msgid "After post content"
 msgstr "投稿コンテンツの後"
 
-#: includes/Admin/Clickwhale_Settings.php:424
+#: includes/Admin/Clickwhale_Settings.php:443
 msgid "Custom CSS"
 msgstr "カスタムCSS"
 
-#: includes/Admin/Clickwhale_Settings.php:432
+#: includes/Admin/Clickwhale_Settings.php:451
 msgid "Added before the closing head tag on all Link Pages."
 msgstr "すべてのリンクページの閉じるheadタグの前に追加されます。"
 
-#: includes/Admin/Clickwhale_Settings.php:437
+#: includes/Admin/Clickwhale_Settings.php:456
 msgid "Custom JS"
 msgstr "カスタムJS"
 
-#: includes/Admin/Clickwhale_Settings.php:445
+#: includes/Admin/Clickwhale_Settings.php:464
 msgid "Added before the closing body tag on all Link Pages."
 msgstr "すべてのリンクページの閉じるbodyタグの前に追加されます。"
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:65
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:216
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:67
-#: includes/minn-admin.php:390
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:217
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:68
+#: includes/minn-admin.php:394
 msgid "Duplicate"
 msgstr "複製"
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:202
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:205
-#: includes/minn-admin.php:729
-#: includes/minn-admin.php:732
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:206
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:209
+#: includes/minn-admin.php:706
+#: includes/minn-admin.php:709
 #. translators: %s: original smart display name
 #. translators: %s: original smart display title
 #. translators: %s: original smart box name
@@ -3815,57 +3795,57 @@ msgstr "ClickWhale バージョン"
 msgid "ClickWhale Quick Add"
 msgstr "ClickWhaleクイック追加"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:159
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:170
 msgid "Turn a long link into a trackable ClickWhale link."
 msgstr "長いリンクを追跡可能なClickWhaleリンクに変換します。"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:169
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:180
 msgid "Custom slug"
 msgstr "カスタムスラッグ"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:170
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:181
 msgid "optional"
 msgstr "オプション"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:180
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:191
 msgid "Create Link"
 msgstr "リンクを作成"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:315
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:326
 msgid "Could not create this link."
 msgstr "このリンクを作成できませんでした。"
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:322
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:333
 msgid "Could not reach the server. Please try again."
 msgstr "サーバーに接続できませんでした。もう一度お試しください。"
 
-#: includes/Admin/Clickwhale_Settings.php:916
+#: includes/Admin/Clickwhale_Settings.php:935
 msgid ""
 "Define keywords that get automatically turned into links throughout your posts, pages and custom post types. No more "
 "manually linking the same product or brand name every time you mention it."
 msgstr "投稿、ページ、カスタム投稿タイプ全体で自動的にリンクに変換されるキーワードを定義します。同じ製品やブランド名を言及するたびに手動でリンクを作成する必要はありません。"
 
-#: includes/Admin/Clickwhale_Settings.php:918
+#: includes/Admin/Clickwhale_Settings.php:937
 msgid "Automatically link chosen keywords across your whole site"
 msgstr "サイト全体で選択したキーワードを自動的にリンクします"
 
-#: includes/Admin/Clickwhale_Settings.php:919
+#: includes/Admin/Clickwhale_Settings.php:938
 msgid "Set a per-keyword link limit so pages don't get over-linked"
 msgstr "ページが過剰にリンクされないように、キーワードごとのリンク制限を設定します"
 
-#: includes/Admin/Clickwhale_Settings.php:920
+#: includes/Admin/Clickwhale_Settings.php:939
 msgid "Case-sensitive matching and whole-word options"
 msgstr "大文字と小文字を区別する一致と単語全体のオプション"
 
-#: includes/Admin/Clickwhale_Settings.php:921
+#: includes/Admin/Clickwhale_Settings.php:940
 msgid "Exclude specific posts, pages or post types"
 msgstr "特定の投稿、ページ、または投稿タイプを除外します"
 
-#: includes/Admin/Clickwhale_Settings.php:935
+#: includes/Admin/Clickwhale_Settings.php:954
 msgid "Tracking Codes Settings"
 msgstr "トラッキングコード設定"
 
-#: includes/Admin/Clickwhale_Settings.php:936
+#: includes/Admin/Clickwhale_Settings.php:955
 msgid ""
 "Fine-tune how your tracking codes behave. Hide the ClickWhale credit added to active tracking codes and unlock "
 "WooCommerce / Easy Digital Downloads conversion tracking in the code editor."
@@ -3873,15 +3853,15 @@ msgstr ""
 "トラッキングコードの動作を微調整します。アクティブなトラッキングコードに追加されたClickWhaleのクレジットを非表示にし、コードエディタでWooCommerce / Easy Digital "
 "Downloadsのコンバージョントラッキングを解除します。"
 
-#: includes/Admin/Clickwhale_Settings.php:938
+#: includes/Admin/Clickwhale_Settings.php:957
 msgid "Hide plugin credits on active tracking codes"
 msgstr "アクティブなトラッキングコードでプラグインのクレジットを非表示にします"
 
-#: includes/Admin/Clickwhale_Settings.php:939
+#: includes/Admin/Clickwhale_Settings.php:958
 msgid "WooCommerce & Easy Digital Downloads conversion tracking"
 msgstr "WooCommerceおよびEasy Digital Downloadsのコンバージョントラッキング"
 
-#: includes/Admin/Clickwhale_Settings.php:940
+#: includes/Admin/Clickwhale_Settings.php:959
 msgid "Unlimited active tracking codes"
 msgstr "無制限のアクティブトラッキングコード"
 
@@ -3903,140 +3883,136 @@ msgstr "プロフィールの順序をドラッグして変更します"
 msgid "Show/hide individual profiles"
 msgstr "個々のプロフィールを表示/非表示にします"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:123
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:99
 msgid ""
 "Define keywords for this link. Any matching text on your site is automatically turned into a link to it, so you don't "
 "have to link it manually every time you mention it."
 msgstr "このリンクのキーワードを定義します。サイト上の一致するテキストは自動的にリンクに変換されるため、言及するたびに手動でリンクを作成する必要はありません。"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:125
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:101
 msgid "Up to 10 keywords per link"
 msgstr "リンクごとに最大10個のキーワード"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:126
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:102
 msgid "Toggle each keyword on/off individually"
 msgstr "各キーワードを個別にオン/オフに切り替えます"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:127
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:103
 msgid "Combine with the global Auto Linker settings"
 msgstr "グローバルオートリンク設定と組み合わせます"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:137
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:113
 msgid ""
 "Attach UTM campaign parameters to this link so its clicks show up clearly in Google Analytics and other campaign "
 "reports."
 msgstr "このリンクにUTMキャンペーンパラメータを添付し、そのクリックがGoogle Analyticsや他のキャンペーンレポートに明確に表示されるようにします。"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:139
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:115
 msgid "Set source, medium, campaign, term and content per link"
 msgstr "リンクごとにソース、メディア、キャンペーン、用語、コンテンツを設定します"
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:140
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:116
 msgid "Parameters are appended automatically on redirect"
 msgstr "パラメータはリダイレクト時に自動的に追加されます"
 
-#: includes/minn-admin.php:107
+#: includes/minn-admin.php:100
 msgid "Title and a valid target URL are both required."
 msgstr "タイトルと有効なターゲットURLの両方が必要です。"
 
-#: includes/minn-admin.php:202
+#: includes/minn-admin.php:206
 msgid "Short link"
 msgstr "短縮リンク"
 
-#: includes/minn-admin.php:208
+#: includes/minn-admin.php:212
 msgid "Target"
 msgstr "ターゲット"
 
-#: includes/minn-admin.php:225
+#: includes/minn-admin.php:229
 msgid "Add link"
 msgstr "リンクを追加"
 
-#: includes/minn-admin.php:241
-#: includes/minn-admin.php:276
+#: includes/minn-admin.php:245
+#: includes/minn-admin.php:280
 msgid "Redirect type"
 msgstr "リダイレクトタイプ"
 
-#: includes/minn-admin.php:247
-#: includes/minn-admin.php:282
+#: includes/minn-admin.php:251
+#: includes/minn-admin.php:286
 msgid "Open in"
 msgstr "開く場所"
 
-#: includes/minn-admin.php:296
+#: includes/minn-admin.php:300
 msgid "Open short link"
 msgstr "短縮リンクを開く"
 
-#: includes/minn-admin.php:300
+#: includes/minn-admin.php:304
 msgid "Visit target"
 msgstr "ターゲットを訪問"
 
-#: includes/minn-admin.php:304
-#: includes/minn-admin.php:386
+#: includes/minn-admin.php:308
+#: includes/minn-admin.php:390
 msgid "Edit in ClickWhale"
 msgstr "ClickWhaleで編集"
 
-#: includes/minn-admin.php:308
+#: includes/minn-admin.php:312
 msgid "Delete link"
 msgstr "リンクを削除"
 
-#: includes/minn-admin.php:311
+#: includes/minn-admin.php:315
 msgid "Delete this link permanently?"
 msgstr "このリンクを永久に削除しますか？"
 
-#: includes/minn-admin.php:320
+#: includes/minn-admin.php:324
 msgid "Delete the selected links permanently?"
 msgstr "選択したリンクを永久に削除しますか？"
 
-#: includes/minn-admin.php:328
+#: includes/minn-admin.php:332
 msgid "Smart Boxes"
 msgstr "スマートボックス"
 
-#: includes/minn-admin.php:346
+#: includes/minn-admin.php:350
 msgid "Status"
 msgstr "ステータス"
 
-#: includes/minn-admin.php:352
+#: includes/minn-admin.php:356
 msgid "Promotes"
 msgstr "プロモート"
 
-#: includes/minn-admin.php:398
+#: includes/minn-admin.php:402
 msgid "Delete this smart box permanently?"
 msgstr "このスマートボックスを永久に削除しますか？"
 
-#: includes/minn-admin.php:407
+#: includes/minn-admin.php:411
 msgid "Delete the selected smart boxes permanently?"
 msgstr "選択したスマートボックスを永久に削除しますか？"
 
-#: includes/minn-admin.php:464
+#: includes/minn-admin.php:468
 msgid "Clicks, 7 days"
 msgstr "クリック数、7日間"
 
-#: includes/minn-admin.php:468
+#: includes/minn-admin.php:472
 msgid "Clicks, all time"
 msgstr "クリック数、全期間"
 
-#: includes/minn-admin.php:490
+#: includes/minn-admin.php:494
 msgid "Last 14 days"
 msgstr "過去14日間"
 
-#: includes/minn-admin.php:497
+#: includes/minn-admin.php:501
 msgid "Open ClickWhale"
 msgstr "ClickWhaleを開く"
 
-#: includes/minn-admin.php:593
-msgid "Link not found."
-msgstr "リンクが見つかりません。"
-
-#: includes/minn-admin.php:668
-#: includes/minn-admin.php:681
-#: includes/minn-admin.php:724
+#: includes/minn-admin.php:643
+#: includes/minn-admin.php:655
+#: includes/minn-admin.php:697
 msgid "Smart box not found."
 msgstr "スマートボックスが見つかりません。"
 
-#: includes/minn-admin.php:738
+#: includes/minn-admin.php:715
 msgid "Could not duplicate this smart box."
 msgstr "このスマートボックスを複製できませんでした。"
 
-#: includes/Admin/Clickwhale_Settings.php:658
+#: includes/Admin/Clickwhale_Settings.php:677
 #: templates/admin/linkpages/edit.php:116
 #: templates/admin/linkpages/edit.php:335
 #: templates/admin/links/edit.php:81
@@ -4048,11 +4024,11 @@ msgstr "ClickWhale PROで利用可能"
 msgid "Upgrade to ClickWhale PRO"
 msgstr "ClickWhale PROにアップグレード"
 
-#: includes/Admin/Clickwhale_Settings.php:657
+#: includes/Admin/Clickwhale_Settings.php:676
 msgid "Show Smart Display credits."
 msgstr "スマートディスプレイのクレジットを表示します。"
 
-#: includes/Admin/Clickwhale_Settings.php:660
+#: includes/Admin/Clickwhale_Settings.php:679
 #. translators: %s: ClickWhale PRO link URL
 #, php-format
 msgid "With <a href=\"%s\" target=\"_blank\" rel=\"noopener\">ClickWhale PRO</a> you can remove this credit."
@@ -4063,7 +4039,7 @@ msgstr "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">ClickWhale PRO</a>を�
 msgid "Sorry, you are not allowed to do that."
 msgstr "申し訳ありませんが、それを行うことはできません。"
 
-#: includes/Admin/Clickwhale_Settings.php:420
+#: includes/Admin/Clickwhale_Settings.php:439
 msgid "Only users who may add unfiltered HTML can change this."
 msgstr "フィルタリングされていないHTMLを追加できるユーザーのみがこれを変更できます。"
 
@@ -4074,3 +4050,460 @@ msgstr "管理者のみがClickWhaleをリセットできます。"
 #: templates/admin/tracking-codes/edit.php:41
 msgid "Your user role is not allowed to add unfiltered HTML, so you cannot save tracking codes."
 msgstr "あなたのユーザー役割はフィルタリングされていないHTMLを追加することが許可されていないため、トラッキングコードを保存することはできません。"
+
+#: includes/Abilities/Abilities.php:49
+msgid "Short links with click tracking, link categories and Smart Displays (product boxes) managed by ClickWhale."
+msgstr "クリック追跡、リンクカテゴリ、ClickWhale によって管理される Smart Displays（商品ボックス）付きの短縮リンク。"
+
+#: includes/Abilities/Category_Abilities.php:28
+msgid "List ClickWhale categories"
+msgstr "ClickWhale のカテゴリを一覧表示"
+
+#: includes/Abilities/Category_Abilities.php:29
+msgid "Lists all ClickWhale link categories with the number of links in each, and how many more categories can be created."
+msgstr "各カテゴリ内のリンク数と、さらにいくつカテゴリを作成できるかを含め、ClickWhale のリンクカテゴリをすべて一覧表示します。"
+
+#: includes/Abilities/Category_Abilities.php:45
+msgid "Maximum number of categories."
+msgstr "カテゴリの最大数。"
+
+#: includes/Abilities/Category_Abilities.php:53
+msgid "Create a ClickWhale category"
+msgstr "ClickWhale のカテゴリを作成"
+
+#: includes/Abilities/Category_Abilities.php:54
+msgid ""
+"Creates a ClickWhale link category. Without a slug, one is generated from the title. List the categories first, the "
+"category may already exist."
+msgstr "ClickWhale のリンクカテゴリを作成します。slug がない場合は、タイトルから生成されます。まずカテゴリを一覧表示してください。カテゴリは既に存在している可能性があります。"
+
+#: includes/Abilities/Link_Abilities.php:30
+msgid "List ClickWhale links"
+msgstr "ClickWhale のリンクを一覧表示"
+
+#: includes/Abilities/Link_Abilities.php:31
+msgid ""
+"Lists ClickWhale links (tracked short links that redirect to a target URL) with their click counts: all-time and in a "
+"period (default: last 30 days). Search, filter by category, sort (e.g. orderby \"clicks_period\" to find the most "
+"clicked links) and paginate."
+msgstr ""
+"ClickWhale のリンク（ターゲット URL にリダイレクトする追跡付き短縮リンク）を、クリック数とともに一覧表示します。全期間および期間内（既定: 過去 30 日間）。検索、カテゴリによるフィルタ、並べ替え（例: "
+"最もクリックされたリンクを見つけるには orderby \"clicks_period\"）、ページ分割が可能です。"
+
+#: includes/Abilities/Link_Abilities.php:39
+msgid "Searched in title, slug and target URL."
+msgstr "タイトル、slug、ターゲット URL で検索されます。"
+
+#: includes/Abilities/Link_Abilities.php:44
+msgid "Only links in this category ID."
+msgstr "このカテゴリ ID のリンクのみ。"
+
+#: includes/Abilities/Link_Abilities.php:67
+msgid "Get a ClickWhale link"
+msgstr "ClickWhale のリンクを取得"
+
+#: includes/Abilities/Link_Abilities.php:68
+msgid ""
+"Gets one ClickWhale link with its click counts, found by ID, slug or target URL. Look up the target URL before creating "
+"a link to avoid duplicates; \"found\" is false when no link matches."
+msgstr ""
+"ID、slug、またはターゲット URL で見つかった、クリック数付きの ClickWhale リンクを 1 件取得します。重複を避けるため、リンクを作成する前にターゲット URL "
+"を確認してください。リンクが一致しない場合、\"found\" は false になります。"
+
+#: includes/Abilities/Link_Abilities.php:97
+msgid "Create a ClickWhale link"
+msgstr "ClickWhale のリンクを作成"
+
+#: includes/Abilities/Link_Abilities.php:98
+msgid ""
+"Creates a tracked short link that redirects to the target URL. Without a slug, one is generated from the title. Returns "
+"the link with its short_url, which is what you place in content. Check with clickwhale/get-link (target_url) first if "
+"the link may already exist."
+msgstr ""
+"ターゲット URL にリダイレクトする追跡付き短縮リンクを作成します。slug がない場合は、タイトルから生成されます。short_url "
+"を含むリンクを返します。これはコンテンツに配置するものです。リンクが既に存在する可能性がある場合は、まず clickwhale/get-link (target_url) で確認してください。"
+
+#: includes/Abilities/Link_Abilities.php:110
+msgid "Update a ClickWhale link"
+msgstr "ClickWhale のリンクを更新"
+
+#: includes/Abilities/Link_Abilities.php:111
+msgid ""
+"Changes a ClickWhale link. Only the passed fields change. Changing the slug changes the short URL, so existing links to "
+"the old URL stop working."
+msgstr "ClickWhale のリンクを変更します。変更されるのは渡されたフィールドのみです。slug を変更すると短縮 URL も変わるため、古い URL への既存リンクは機能しなくなります。"
+
+#: includes/Abilities/Link_Abilities.php:131
+msgid "Delete a ClickWhale link"
+msgstr "ClickWhale のリンクを削除"
+
+#: includes/Abilities/Link_Abilities.php:132
+msgid ""
+"Permanently deletes a ClickWhale link. Its short URL stops working everywhere it is used, and Smart Displays that use "
+"it lose their button. Recorded clicks are kept in the statistics."
+msgstr "ClickWhale のリンクを完全に削除します。その短縮 URL は使用されているすべての場所で機能しなくなり、それを使用している Smart Displays はボタンを失います。記録されたクリック数は統計に保持されます。"
+
+#: includes/Abilities/Link_Abilities.php:216
+msgid "Pass id, slug or target_url."
+msgstr "id、slug、または target_url を指定してください。"
+
+#: includes/Abilities/Schema.php:30
+msgid "Count clicks of the last N days (default 30). Ignored when date_from or date_to is set."
+msgstr "直近 N 日間のクリック数を数えます（既定 30）。date_from または date_to が設定されている場合は無視されます。"
+
+#: includes/Abilities/Schema.php:35
+msgid "First day of the stats period (YYYY-MM-DD, site timezone, included)."
+msgstr "統計期間の開始日（YYYY-MM-DD、サイトのタイムゾーン、含む）。"
+
+#: includes/Abilities/Schema.php:40
+msgid "Last day of the stats period (YYYY-MM-DD, site timezone, included). Default today."
+msgstr "統計期間の終了日（YYYY-MM-DD、サイトのタイムゾーン、含む）。既定は今日です。"
+
+#: includes/Abilities/Schema.php:59
+msgid "Page number."
+msgstr "ページ番号。"
+
+#: includes/Abilities/Schema.php:66
+msgid "Items per page."
+msgstr "1 ページあたりの項目数。"
+
+#: includes/Abilities/Schema.php:79
+msgid "The period the \"period\" click counts cover, in the site timezone. \"from\" is included, \"to\" is not."
+msgstr "サイトのタイムゾーンにおける、「period」のクリック数が対象とする期間。\"from\" は含まれ、\"to\" は含まれません。"
+
+#: includes/Abilities/Schema.php:102
+msgid "All clicks ever recorded."
+msgstr "これまでに記録されたすべてのクリック。"
+
+#: includes/Abilities/Schema.php:106
+msgid "Clicks in the requested period."
+msgstr "指定期間内のクリック。"
+
+#: includes/Abilities/Schema.php:123
+msgid "Link title, only shown in the admin."
+msgstr "リンクのタイトル。管理画面でのみ表示されます。"
+
+#: includes/Abilities/Schema.php:129
+msgid "Where the link redirects to, e.g. the affiliate URL."
+msgstr "リンクのリダイレクト先。たとえばアフィリエイト URL です。"
+
+#: includes/Abilities/Schema.php:134
+msgid ""
+"Path of the short link on this site, e.g. \"go/kitchen-knife\". Letters, numbers, \"_\" and \"-\", with \"/\" as "
+"separator. Must not be used by another link, page or post."
+msgstr "このサイト上の短縮リンクのパス。たとえば \"go/kitchen-knife\"。英字、数字、\"_\"、\"-\" を使用でき、区切り文字として \"/\" を使用します。他のリンク、ページ、投稿で使用してはなりません。"
+
+#: includes/Abilities/Schema.php:139
+msgid "HTTP status code of the redirect. Defaults to the setting in ClickWhale."
+msgstr "リダイレクトの HTTP ステータスコード。ClickWhale の設定が既定値になります。"
+
+#: includes/Abilities/Schema.php:144
+msgid "Open the link in a new tab (\"blank\") or the same tab (\"self\"). Defaults to the setting in ClickWhale."
+msgstr "リンクを新しいタブ（\"blank\"）で開くか、同じタブ（\"self\"）で開くか。ClickWhale の設定が既定値になります。"
+
+#: includes/Abilities/Schema.php:148
+msgid "Add rel=\"nofollow\". Defaults to the setting in ClickWhale."
+msgstr "rel=\"nofollow\" を追加します。ClickWhale の設定が既定値になります。"
+
+#: includes/Abilities/Schema.php:152
+msgid "Add rel=\"sponsored\", recommended for affiliate links. Defaults to the setting in ClickWhale."
+msgstr "rel=\"sponsored\" を追加します。アフィリエイトリンクに推奨されます。ClickWhale の設定が既定値になります。"
+
+#: includes/Abilities/Schema.php:157
+msgid "Internal note."
+msgstr "内部メモ。"
+
+#: includes/Abilities/Schema.php:166
+msgid "Category IDs (see clickwhale/list-categories). Replaces the current categories."
+msgstr "カテゴリ ID（clickwhale/list-categories を参照）。現在のカテゴリを置き換えます。"
+
+#: includes/Abilities/Schema.php:184
+msgid "The tracked short link to place in content."
+msgstr "コンテンツに配置する追跡用短縮リンク。"
+
+#: includes/Abilities/Schema.php:203
+msgid "Clicks on this link."
+msgstr "このリンクのクリック数。"
+
+#: includes/Abilities/Schema.php:239
+msgid "Internal name, only shown in the admin."
+msgstr "内部名。管理画面でのみ表示されます。"
+
+#: includes/Abilities/Schema.php:245
+msgid "Headline shown in the box."
+msgstr "ボックス内に表示される見出し。"
+
+#: includes/Abilities/Schema.php:249
+msgid "Text shown in the box. Basic HTML is allowed, e.g. <p>, <ul>, <strong>."
+msgstr "ボックス内に表示されるテキスト。<p>、<ul>、<strong> などの基本的な HTML が使用できます。"
+
+#: includes/Abilities/Schema.php:254
+msgid "ID of the ClickWhale link the button points to. 0 removes the link."
+msgstr "ボタンが指す ClickWhale リンクの ID。0 でリンクを削除します。"
+
+#: includes/Abilities/Schema.php:259
+msgid "Attachment ID of an image from the media library. 0 removes the image."
+msgstr "メディアライブラリ内の画像の添付ファイル ID。0 で画像を削除します。"
+
+#: includes/Abilities/Schema.php:264
+msgid "Button label. Empty uses the default from the Smart Display settings."
+msgstr "ボタンラベル。空欄の場合は Smart Display 設定の既定値を使用します。"
+
+#: includes/Abilities/Schema.php:269
+msgid "Price text shown in the box, e.g. \"$49.99\"."
+msgstr "ボックス内に表示される価格テキスト。たとえば \"$49.99\"。"
+
+#: includes/Abilities/Schema.php:273
+msgid "Link the title to the link, too."
+msgstr "タイトルにもリンクを設定します。"
+
+#: includes/Abilities/Schema.php:293
+msgid "Smart Displays without a title are inactive and not shown."
+msgstr "タイトルのない Smart Display は無効で、表示されません。"
+
+#: includes/Abilities/Schema.php:317
+msgid "Whether the content is filled from Amazon (AMZ Connect). That can only be changed in the admin."
+msgstr "コンテンツが Amazon（AMZ Connect）から入力されているかどうか。これは管理画面でのみ変更できます。"
+
+#: includes/Abilities/Schema.php:321
+msgid "Shortcode to place the box in classic content."
+msgstr "クラシックコンテンツにボックスを配置するためのショートコード。"
+
+#: includes/Abilities/Schema.php:325
+msgid "Block markup to place the box in block editor content."
+msgstr "ブロックエディターのコンテンツにボックスを配置するためのブロックマークアップ。"
+
+#: includes/Abilities/Schema.php:327
+msgid ""
+"Clicks of the linked link (Smart Displays have no tracking of their own yet), so they include clicks from anywhere else "
+"the link is used."
+msgstr "リンク先リンクのクリック数（Smart Display にはまだ独自の追跡機能がありません）。そのため、リンクが他の場所で使用されたクリックも含まれます。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:39
+msgid "List ClickWhale Smart Displays"
+msgstr "ClickWhale Smart Display を一覧表示"
+
+#: includes/Abilities/Smart_Display_Abilities.php:40
+msgid ""
+"Lists Smart Displays (product boxes that promote a ClickWhale link) with their link, shortcode, block markup and the "
+"clicks of their link. Also returns how many Smart Displays can be created."
+msgstr "リンク、ショートコード、ブロックマークアップ、およびリンクのクリック数を含む Smart Display（ClickWhale リンクを宣伝する商品ボックス）を一覧表示します。また、作成可能な Smart Display の数も返します。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:48
+msgid "Searched in name and title."
+msgstr "名前とタイトルで検索されます。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:53
+msgid "Only Smart Displays that use this link."
+msgstr "このリンクを使用している Smart Display のみ。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:67
+msgid "Maximum number of Smart Displays."
+msgstr "Smart Display の最大数。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:75
+msgid "Get a ClickWhale Smart Display"
+msgstr "ClickWhale Smart Display を取得"
+
+#: includes/Abilities/Smart_Display_Abilities.php:76
+msgid "Gets one Smart Display with its link, shortcode, block markup and the clicks of its link."
+msgstr "リンク、ショートコード、ブロックマークアップ、およびリンクのクリック数を含む 1 つの Smart Display を取得します。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:94
+msgid "Create a ClickWhale Smart Display"
+msgstr "ClickWhale スマートディスプレイを作成"
+
+#: includes/Abilities/Smart_Display_Abilities.php:95
+msgid ""
+"Creates a Smart Display (product box) for a ClickWhale link. Returns its shortcode and block markup; to show it, insert "
+"one of them into a post with your WordPress tools. The number of Smart Displays is limited, see "
+"clickwhale/list-smart-displays."
+msgstr ""
+"ClickWhale リンク用のスマートディスプレイ（商品ボックス）を作成します。ショートコードとブロックマークアップを返します。表示するには、WordPress "
+"のツールを使って投稿にそのどちらかを挿入してください。スマートディスプレイの数には上限があります。clickwhale/list-smart-displays を参照してください。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:107
+msgid "Update a ClickWhale Smart Display"
+msgstr "ClickWhale スマートディスプレイを更新"
+
+#: includes/Abilities/Smart_Display_Abilities.php:108
+msgid ""
+"Changes a Smart Display. Only the passed fields change. Posts that show it update automatically. For Smart Displays "
+"filled from Amazon (\"amazon\": true), a changed title or description is kept from then on instead of being refreshed "
+"from Amazon, and the price cannot be changed."
+msgstr ""
+"スマートディスプレイを変更します。変更されるのは渡されたフィールドのみです。表示している投稿は自動的に更新されます。Amazon から取得した内容（\"amazon\": "
+"true）のスマートディスプレイでは、タイトルまたは説明を変更すると、その後は Amazon から再取得されず、その変更が保持され、価格は変更できません。"
+
+#: includes/Abilities/Smart_Display_Abilities.php:120
+msgid "Delete a ClickWhale Smart Display"
+msgstr "ClickWhale スマートディスプレイを削除"
+
+#: includes/Abilities/Smart_Display_Abilities.php:121
+msgid ""
+"Permanently deletes a Smart Display. Posts that contain its shortcode or block show nothing in its place. The link it "
+"promotes is kept."
+msgstr "スマートディスプレイを完全に削除します。そのショートコードまたはブロックを含む投稿では、その場所に何も表示されなくなります。リンク先は保持されます。"
+
+#: includes/Admin/Clickwhale_Settings.php:295
+msgid "CSS Class"
+msgstr "CSS クラス"
+
+#: includes/Admin/Clickwhale_Settings.php:306
+msgid ""
+"Added to all ClickWhale links inside your post and page content. Separate multiple classes with spaces. Leave empty to "
+"add none."
+msgstr "投稿本文とページ本文内のすべての ClickWhale リンクに追加されます。複数のクラスはスペースで区切ってください。何も追加しない場合は空欄のままにしてください。"
+
+#: includes/Clickwhale.php:482
+msgid "Automatically fetch Amazon product data (title, image, price, buy link) within your displays."
+msgstr "表示内で Amazon の商品データ（タイトル、画像、価格、購入リンク）を自動的に取得します。"
+
+#: includes/Helpers/Integrations_Helper.php:166
+#. translators: %s: link to amzconnect.io
+#, php-format
+msgid "Your AMZ Connect API key. Get one at %s."
+msgstr "AMZ Connect API キーです。%s で取得できます。"
+
+#: includes/minn-admin.php:110
+#: includes/Services/Links_Service.php:371
+#. translators: %s: field name
+#, php-format
+msgid "The %s is too long."
+msgstr "%s が長すぎます。"
+
+#: includes/Services/Categories_Service.php:58
+msgid "The requested ClickWhale category was not found."
+msgstr "要求された ClickWhale カテゴリーが見つかりませんでした。"
+
+#: includes/Services/Categories_Service.php:72
+#: includes/Services/Links_Service.php:356
+#: includes/Services/Smart_Displays_Service.php:149
+msgid "Please enter a title."
+msgstr "タイトルを入力してください。"
+
+#: includes/Services/Categories_Service.php:80
+msgid "Please enter a valid slug."
+msgstr "有効なスラッグを入力してください。"
+
+#: includes/Services/Categories_Service.php:90
+#. translators: 1: slug, 2: title of the category using it
+#, php-format
+msgid "The slug \"%1$s\" is already used by the category \"%2$s\". Please use another slug."
+msgstr "スラッグ \"%1$s\" はすでにカテゴリー \"%2$s\" で使用されています。別のスラッグを使用してください。"
+
+#: includes/Services/Categories_Service.php:120
+msgid "There was an error saving the ClickWhale category."
+msgstr "ClickWhale カテゴリーの保存中にエラーが発生しました。"
+
+#: includes/Services/Links_Service.php:378
+msgid "Please enter a valid target URL."
+msgstr "有効なターゲット URL を入力してください。"
+
+#: includes/Services/Links_Service.php:389
+#. translators: %s: allowed redirection codes
+#, php-format
+msgid "Invalid redirection type. Allowed: %s."
+msgstr "無効なリダイレクトタイプです。使用可能: %s。"
+
+#: includes/Services/Links_Service.php:399
+#. translators: %s: allowed link targets
+#, php-format
+msgid "Invalid link target. Allowed: %s."
+msgstr "無効なリンクターゲットです。使用可能: %s。"
+
+#: includes/Services/Links_Service.php:458
+msgid "Please enter a valid slug. Allowed are letters, numbers, underscores and dashes, with slashes as separators."
+msgstr "有効なスラッグを入力してください。使用できるのは、英字、数字、アンダースコア、ダッシュで、区切りにはスラッシュを使用できます。"
+
+#: includes/Services/Links_Service.php:473
+#. translators: 1: slug, 2: type of the item using it, 3: its title
+#, php-format
+msgid "The slug \"%1$s\" is already used by %2$s \"%3$s\". Please use another slug."
+msgstr "スラッグ \"%1$s\" はすでに %2$s \"%3$s\" で使用されています。別のスラッグを使用してください。"
+
+#: includes/Services/Links_Service.php:503
+msgid "Could not find a free slug for this title. Please pass a slug."
+msgstr "このタイトルに対して空きスラッグを見つけられませんでした。スラッグを指定してください。"
+
+#: includes/Services/Smart_Displays_Service.php:158
+msgid "The price of this Smart Display comes from Amazon and is updated daily, so it cannot be changed."
+msgstr "このスマートディスプレイの価格は Amazon から取得され、毎日更新されるため、変更できません。"
+
+#: includes/Services/Smart_Displays_Service.php:180
+msgid "The image must be the ID of an image in the media library."
+msgstr "画像はメディアライブラリ内の画像の ID である必要があります。"
+
+#: includes/Services/Smart_Displays_Service.php:248
+msgid "There was an error saving the Smart Display."
+msgstr "スマートディスプレイの保存中にエラーが発生しました。"
+
+#: includes/Services/Smart_Displays_Service.php:342
+msgid "The requested Smart Display was not found."
+msgstr "要求されたスマートディスプレイが見つかりませんでした。"
+
+#: includes/Services/Stats_Service.php:73
+msgid "date_from must not be after date_to."
+msgstr "date_from は date_to より後であってはなりません。"
+
+#: includes/Services/Stats_Service.php:199
+#. translators: %s: field name
+#, php-format
+msgid "%s must be a date in the format YYYY-MM-DD."
+msgstr "%s は YYYY-MM-DD 形式の日付でなければなりません。"
+
+#: templates/admin/smart-displays/edit.php:387
+msgid "Available Integrations"
+msgstr "利用可能な連携"
+
+#: templates/admin/smart-displays/edit.php:391
+msgid "Connect a service to fill this Smart Display with data automatically."
+msgstr "サービスを接続して、このスマートディスプレイにデータを自動的に入力します。"
+
+#: templates/admin/smart-displays/edit.php:404
+msgid "Not connected"
+msgstr "接続されていません"
+
+#: templates/admin/smart-displays/edit.php:411
+msgid "Check settings"
+msgstr "設定を確認してください"
+
+#: templates/admin/smart-displays/edit.php:411
+msgid "Set up"
+msgstr "セットアップ"
+
+#: assets/admin/js/blocks/cw-link-format.js:79
+msgid "No links found."
+msgstr "リンクが見つかりませんでした。"
+
+#: assets/admin/js/blocks/cw-link-format.js:141
+msgid "Open in new tab"
+msgstr "新しいタブで開く"
+
+#: assets/admin/js/blocks/cw-link-format.js:153
+msgid "Creating…"
+msgstr "作成中…"
+
+#: assets/admin/js/blocks/cw-link-format.js:153
+msgid "Create & Insert"
+msgstr "作成して挿入"
+
+#: assets/admin/js/blocks/cw-link-format.js:294
+msgid "Could not create the link."
+msgstr "リンクを作成できませんでした。"
+
+#: assets/admin/js/blocks/cw-link-format.js:306
+msgid "Remove ClickWhale Link"
+msgstr "ClickWhaleリンクを削除"
+
+#: assets/admin/js/blocks/cw-link-format.js:342
+msgid "Search ClickWhale links"
+msgstr "ClickWhaleリンクを検索"
+
+#: assets/admin/js/blocks/cw-link-format.js:344
+msgid "Search ClickWhale links…"
+msgstr "ClickWhaleリンクを検索…"
+
+#: assets/admin/js/blocks/cw-link-format.js:353
+msgid "Create new ClickWhale link"
+msgstr "新しいClickWhaleリンクを作成"

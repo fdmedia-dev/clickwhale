@@ -4,7 +4,7 @@ namespace Clickwhale\Admin;
 
 use Clickwhale\Helpers\{
     Helper,
-    Categories_Helper,
+    Slug_Helper,
     Integrations_Helper,
     Linkpages_Helper,
     Links_Helper,
@@ -261,235 +261,9 @@ class Clickwhale_Ajax {
             wp_send_json_error();
         }
         $id = ( isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0 );
-        $result = array();
-        switch ( $type ) {
-            case 'link':
-            case 'linkpage':
-                // Search in CW `links` table
-                $link = Links_Helper::get_by_slug( $slug );
-                if ( !empty( $link['id'] ) ) {
-                    if ( 'link' !== $type || (int) $link['id'] !== $id ) {
-                        $result = array(
-                            'id'    => (int) $link['id'],
-                            'title' => esc_html( wp_unslash( $link['title'] ) ),
-                            'type'  => 'CW link',
-                        );
-                    }
-                    break;
-                }
-                // Search in CW `linkpages` table
-                $linkpage = Linkpages_Helper::get_by_slug( $slug );
-                if ( !empty( $linkpage['id'] ) ) {
-                    if ( 'linkpage' !== $type || (int) $linkpage['id'] !== $id ) {
-                        $result = array(
-                            'id'    => (int) $linkpage['id'],
-                            'title' => esc_html( wp_unslash( $linkpage['title'] ) ),
-                            'type'  => 'CW link page',
-                        );
-                    }
-                    break;
-                }
-                // Search in WP `posts` table
-                $post = Helper::get_post_by_slug( $slug );
-                if ( !empty( $post['id'] ) ) {
-                    $result = array(
-                        'id'    => (int) $post['id'],
-                        'title' => esc_html( wp_unslash( $post['title'] ) ),
-                        'type'  => esc_html( $post['type'] ),
-                    );
-                    break;
-                }
-                // Search in WP taxonomies
-                $taxonomy = Helper::get_taxonomy_by_slug( $slug );
-                if ( !empty( $taxonomy['id'] ) ) {
-                    $result = array(
-                        'id'    => (int) $taxonomy['id'],
-                        'title' => esc_html( wp_unslash( $taxonomy['title'] ) ),
-                        'type'  => esc_html( $taxonomy['type'] ),
-                    );
-                    break;
-                }
-                // Search in WP virtual URLs: posts page (blog archive) and CPT archives
-                $virtual = Helper::get_virtual_url_by_slug( $slug );
-                if ( !empty( $virtual ) ) {
-                    $result = array(
-                        'id'    => (int) $virtual['id'],
-                        'title' => esc_html( wp_unslash( $virtual['title'] ) ),
-                        'type'  => esc_html( $virtual['type'] ),
-                    );
-                    break;
-                }
-                // HTTP probe to URL: detect if slug is handled by custom endpoints, rewrite rules, .htaccess rules, etc.
-                // Strategy:
-                // - Use HEAD (fallback to GET) with redirection disabled to observe raw status and Location.
-                // - 200 → occupied (custom endpoint)
-                // - 3xx → compare Location with control redirect of a random non-existing path
-                //        if equal → catch-all (free); if different → specific redirect (occupied)
-                // - 404/410 → free
-                // - 401/403/405/406/429 or 5xx → conservative: occupied
-                $probe_url = home_url( ltrim( $slug, '/' ) );
-                $args = array(
-                    'timeout'     => 5,
-                    'redirection' => 0,
-                );
-                $response = wp_remote_head( $probe_url, $args );
-                if ( is_wp_error( $response ) ) {
-                    // retry with GET once; if still fails — loopback likely blocked, treat as free
-                    $response = wp_remote_get( $probe_url, $args );
-                    if ( is_wp_error( $response ) ) {
-                        break;
-                    }
-                }
-                $code = (int) wp_remote_retrieve_response_code( $response );
-                // If HEAD not allowed, some servers return 405. Fallback to GET once.
-                if ( 405 === $code ) {
-                    $response = wp_remote_get( $probe_url, $args );
-                    if ( is_wp_error( $response ) ) {
-                        // loopback unreliable — treat as free
-                        break;
-                    }
-                    $code = (int) wp_remote_retrieve_response_code( $response );
-                }
-                // Build control probe at the same path-prefix as the slug so that
-                // prefix-based handlers (e.g. AAWP's /link/* endpoint) respond the same
-                // way for the control request as they would for the actual slug.
-                $slug_prefix = ( false !== strrpos( $slug, '/' ) ? substr( $slug, 0, strrpos( $slug, '/' ) + 1 ) : '' );
-                $ctrl_token = '__cw_probe__' . wp_rand( 100000, 999999 ) . '__';
-                if ( 200 === $code ) {
-                    // Some hosts return 200 for every URL (soft/theme 404).
-                    // Run a control probe: if a random non-existent path also returns 200
-                    // it is a catch-all → slug is free.
-                    $ctrl_url = home_url( $slug_prefix . $ctrl_token );
-                    $ctrl_resp = wp_remote_head( $ctrl_url, $args );
-                    if ( is_wp_error( $ctrl_resp ) ) {
-                        $ctrl_resp = wp_remote_get( $ctrl_url, $args );
-                        if ( is_wp_error( $ctrl_resp ) ) {
-                            break;
-                            // loopback unreliable — treat as free
-                        }
-                    }
-                    $ctrl_code = (int) wp_remote_retrieve_response_code( $ctrl_resp );
-                    if ( 405 === $ctrl_code ) {
-                        $ctrl_resp = wp_remote_get( $ctrl_url, $args );
-                        if ( is_wp_error( $ctrl_resp ) ) {
-                            break;
-                        }
-                        $ctrl_code = (int) wp_remote_retrieve_response_code( $ctrl_resp );
-                    }
-                    if ( 200 === $ctrl_code ) {
-                        break;
-                        // catch-all 200 → free
-                    }
-                    $result = array(
-                        'id'    => 0,
-                        'title' => esc_html( $slug ),
-                        'type'  => 'custom endpoint',
-                    );
-                    break;
-                }
-                if ( $code >= 300 && $code < 400 ) {
-                    $loc = wp_remote_retrieve_header( $response, 'location' );
-                    if ( is_array( $loc ) ) {
-                        $loc = reset( $loc );
-                    }
-                    // 3xx without Location → specific handler
-                    if ( empty( $loc ) ) {
-                        $result = array(
-                            'id'    => 0,
-                            'title' => esc_html( $slug ),
-                            'type'  => 'custom endpoint',
-                        );
-                        break;
-                    }
-                    // Control probe: if the same random path also redirects to the SAME destination,
-                    // it is a catch-all rule (http→https, www→non-www, etc.) → free.
-                    // Per-slug redirects (e.g. blog → blog/, docs → docs/) have different destinations → occupied.
-                    $ctrl_url = home_url( $slug_prefix . $ctrl_token );
-                    $ctrl_resp = wp_remote_head( $ctrl_url, $args );
-                    if ( is_wp_error( $ctrl_resp ) ) {
-                        $ctrl_resp = wp_remote_get( $ctrl_url, $args );
-                        if ( is_wp_error( $ctrl_resp ) ) {
-                            break;
-                            // loopback unreliable — treat as free
-                        }
-                    }
-                    $ctrl_code = (int) wp_remote_retrieve_response_code( $ctrl_resp );
-                    if ( 405 === $ctrl_code ) {
-                        $ctrl_resp = wp_remote_get( $ctrl_url, $args );
-                        if ( is_wp_error( $ctrl_resp ) ) {
-                            break;
-                        }
-                        $ctrl_code = (int) wp_remote_retrieve_response_code( $ctrl_resp );
-                    }
-                    $ctrl_loc = wp_remote_retrieve_header( $ctrl_resp, 'location' );
-                    if ( is_array( $ctrl_loc ) ) {
-                        $ctrl_loc = reset( $ctrl_loc );
-                    }
-                    // Both redirect to the same destination → catch-all → free
-                    if ( $ctrl_code >= 300 && $ctrl_code < 400 && !empty( $ctrl_loc ) && Helper::urls_effectively_equal( $loc, $ctrl_loc ) ) {
-                        break;
-                    }
-                    // Different destinations → specific redirect → occupied
-                    $result = array(
-                        'id'    => 0,
-                        'title' => esc_html( $slug ),
-                        'type'  => 'custom endpoint',
-                    );
-                    break;
-                }
-                if ( in_array( $code, array(
-                    401,
-                    403,
-                    406,
-                    429
-                ), true ) || $code >= 500 ) {
-                    // Could be a WAF/security plugin blocking all loopback requests.
-                    // Control probe: if a random path also gets blocked (not a normal 404/410),
-                    // it is server-level → slug is free.
-                    $ctrl_url = home_url( $slug_prefix . $ctrl_token );
-                    $ctrl_resp = wp_remote_head( $ctrl_url, $args );
-                    if ( is_wp_error( $ctrl_resp ) ) {
-                        $ctrl_resp = wp_remote_get( $ctrl_url, $args );
-                        if ( is_wp_error( $ctrl_resp ) ) {
-                            break;
-                            // loopback unreliable — treat as free
-                        }
-                    }
-                    $ctrl_code = (int) wp_remote_retrieve_response_code( $ctrl_resp );
-                    if ( 405 === $ctrl_code ) {
-                        $ctrl_resp = wp_remote_get( $ctrl_url, $args );
-                        if ( is_wp_error( $ctrl_resp ) ) {
-                            break;
-                        }
-                        $ctrl_code = (int) wp_remote_retrieve_response_code( $ctrl_resp );
-                    }
-                    // Control also blocked (not a plain 404/410) → server-wide rule → free
-                    if ( $ctrl_code >= 400 && !in_array( $ctrl_code, array(404, 410), true ) ) {
-                        break;
-                    }
-                    $result = array(
-                        'id'    => 0,
-                        'title' => esc_html( $slug ),
-                        'type'  => 'custom endpoint',
-                    );
-                    break;
-                }
-                // 404/410 or other non-success, non-redirect codes → free
-                break;
-            case 'category':
-                $category = Categories_Helper::get_by_slug( $slug );
-                if ( !empty( $category ) ) {
-                    if ( (int) $category['id'] !== $id ) {
-                        $result = array(
-                            'id'    => (int) $category['id'],
-                            'title' => esc_html( wp_unslash( $category['title'] ) ),
-                            'type'  => 'CW category',
-                        );
-                    }
-                }
-                break;
-            default:
-                wp_send_json_error();
+        $result = Slug_Helper::find_conflict( $type, $slug, $id );
+        if ( null === $result ) {
+            wp_send_json_error();
         }
         wp_send_json_success( $result );
     }
@@ -614,12 +388,20 @@ class Clickwhale_Ajax {
         Helper::ajax_check_access( 'unfiltered_html' );
         $result = array();
         $table = Helper::get_db_table_name( 'tracking_codes' );
-        $data = array(
-            'is_active' => ( isset( $_POST['status'] ) ? sanitize_text_field( wp_unslash( $_POST['status'] ) ) : 0 ),
-        );
-        $where = array(
-            'id' => ( isset( $_POST['id'] ) ? intval( wp_unslash( $_POST['id'] ) ) : 0 ),
-        );
+        $id = ( isset( $_POST['id'] ) ? intval( wp_unslash( $_POST['id'] ) ) : 0 );
+        $active = ( !empty( $_POST['status'] ) ? 1 : 0 );
+        if ( $active && !Tracking_Codes_Helper::can_be_active( $id ) ) {
+            wp_send_json_error( [
+                'message'            => Tracking_Codes_Helper::get_limitation_notice(),
+                'action_disable_all' => true,
+            ] );
+        }
+        $data = [
+            'is_active' => $active,
+        ];
+        $where = [
+            'id' => $id,
+        ];
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $wpdb->update( $table, $data, $where );
         $result['action_disable_all'] = Tracking_Codes_Helper::is_active_limit();

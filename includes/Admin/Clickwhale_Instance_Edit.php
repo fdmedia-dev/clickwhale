@@ -125,7 +125,27 @@ abstract class Clickwhale_Instance_Edit {
 
 		check_admin_referer( $this->get_nonce_action() );
 
+		$this->check_limit();
 		$this->save_update();
+	}
+
+	/**
+	 * Refuse to create an item when the limit is reached
+	 *
+	 * The edit screen hides the form at the limit, but the form handler has to check too.
+	 *
+	 * @return void
+	 * @since 2.8.5
+	 */
+	protected function check_limit(): void {
+		$helper = 'Clickwhale\\Helpers\\' . $this->to_helper_classname( $this->instance_plural );
+		$id     = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle_save_update().
+
+		if ( $id && ! empty( call_user_func( [ $helper, 'get_by_id' ], $id ) ) ) {
+			return;
+		}
+
+		call_user_func( [ $helper, 'get_limitation_error' ], 0 );
 	}
 
 	/**

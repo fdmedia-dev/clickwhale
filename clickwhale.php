@@ -9,9 +9,10 @@
  * Plugin Name:       ClickWhale
  * Plugin URI:        https://clickwhale.pro
  * Description:       Link Manager, Link Shortener, Click Tracker for Affiliate Links & Link Pages.
- * Version:           2.8.4
+ * Version:           2.8.5
  * Requires at least: 6.0
  * Requires PHP:      7.4
+ * Tested up to:      7.2
  * Author:            ClickWhale
  * Author URI:        https://clickwhale.pro
  * License:           GPL-2.0+
@@ -34,7 +35,7 @@ if ( function_exists( 'clickwhale_fs' ) ) {
     /**
      * Current plugin version.
      */
-    define( 'CLICKWHALE_VERSION', '2.8.4' );
+    define( 'CLICKWHALE_VERSION', '2.8.5' );
     /**
      * @since 1.4.1
      */

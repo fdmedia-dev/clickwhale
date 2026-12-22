@@ -45,6 +45,22 @@ class Tracking_Codes_Helper extends Helper_Abstract {
         return count( self::get_active() ) >= self::get_active_limit();
     }
 
+	/**
+	 * Whether a tracking code may be active: it already is, or the active limit isn't reached yet
+	 *
+	 * @param int $id Tracking code ID, 0 for a new one.
+	 *
+	 * @return bool
+	 * @since 2.8.5
+	 */
+	public static function can_be_active( int $id ): bool {
+		if ( $id && in_array( $id, array_map( 'intval', wp_list_pluck( self::get_active(), 'id' ) ), true ) ) {
+			return true;
+		}
+
+		return ! self::is_active_limit();
+	}
+
     /**
      * @return array
      */

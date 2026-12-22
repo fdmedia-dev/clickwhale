@@ -321,7 +321,8 @@ class Clickwhale_Tracking_Code_Edit extends Clickwhale_Instance_Edit {
         }
 
         $item['position']  = maybe_serialize( $item['position'] );
-        $item['is_active'] = ! empty( $item['is_active'] ) ? 1 : 0;
+		// The form disables the checkbox at the active limit, but the handler has to check too.
+		$item['is_active'] = ! empty( $item['is_active'] ) && Tracking_Codes_Helper::can_be_active( intval( $item['id'] ?? 0 ) ) ? 1 : 0;
         $item              = apply_filters( 'clickwhale_tracking_code_data_before_save', $item );
         $id                = intval( $item['id'] );
 

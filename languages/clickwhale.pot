@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: ClickWhale 2.8.4\n"
+"Project-Id-Version: ClickWhale 2.8.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clickwhale-fs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-26T09:20:20+00:00\n"
+"POT-Creation-Date: 2026-12-22T08:03:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: clickwhale\n"
@@ -17,6 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: clickwhale.php
+#: includes/Abilities/Abilities.php:48
 #: includes/Admin/Clickwhale_Admin.php:145
 msgid "ClickWhale"
 msgstr ""
@@ -36,11 +37,267 @@ msgstr ""
 msgid "License"
 msgstr ""
 
+#: includes/Abilities/Abilities.php:49
+msgid "Short links with click tracking, link categories and Smart Displays (product boxes) managed by ClickWhale."
+msgstr ""
+
+#: includes/Abilities/Category_Abilities.php:28
+msgid "List ClickWhale categories"
+msgstr ""
+
+#: includes/Abilities/Category_Abilities.php:29
+msgid "Lists all ClickWhale link categories with the number of links in each, and how many more categories can be created."
+msgstr ""
+
+#: includes/Abilities/Category_Abilities.php:45
+msgid "Maximum number of categories."
+msgstr ""
+
+#: includes/Abilities/Category_Abilities.php:53
+msgid "Create a ClickWhale category"
+msgstr ""
+
+#: includes/Abilities/Category_Abilities.php:54
+msgid "Creates a ClickWhale link category. Without a slug, one is generated from the title. List the categories first, the category may already exist."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:30
+msgid "List ClickWhale links"
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:31
+msgid "Lists ClickWhale links (tracked short links that redirect to a target URL) with their click counts: all-time and in a period (default: last 30 days). Search, filter by category, sort (e.g. orderby \"clicks_period\" to find the most clicked links) and paginate."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:39
+msgid "Searched in title, slug and target URL."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:44
+msgid "Only links in this category ID."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:67
+msgid "Get a ClickWhale link"
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:68
+msgid "Gets one ClickWhale link with its click counts, found by ID, slug or target URL. Look up the target URL before creating a link to avoid duplicates; \"found\" is false when no link matches."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:97
+msgid "Create a ClickWhale link"
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:98
+msgid "Creates a tracked short link that redirects to the target URL. Without a slug, one is generated from the title. Returns the link with its short_url, which is what you place in content. Check with clickwhale/get-link (target_url) first if the link may already exist."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:110
+msgid "Update a ClickWhale link"
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:111
+msgid "Changes a ClickWhale link. Only the passed fields change. Changing the slug changes the short URL, so existing links to the old URL stop working."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:131
+msgid "Delete a ClickWhale link"
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:132
+msgid "Permanently deletes a ClickWhale link. Its short URL stops working everywhere it is used, and Smart Displays that use it lose their button. Recorded clicks are kept in the statistics."
+msgstr ""
+
+#: includes/Abilities/Link_Abilities.php:216
+msgid "Pass id, slug or target_url."
+msgstr ""
+
+#: includes/Abilities/Schema.php:30
+msgid "Count clicks of the last N days (default 30). Ignored when date_from or date_to is set."
+msgstr ""
+
+#: includes/Abilities/Schema.php:35
+msgid "First day of the stats period (YYYY-MM-DD, site timezone, included)."
+msgstr ""
+
+#: includes/Abilities/Schema.php:40
+msgid "Last day of the stats period (YYYY-MM-DD, site timezone, included). Default today."
+msgstr ""
+
+#: includes/Abilities/Schema.php:59
+msgid "Page number."
+msgstr ""
+
+#: includes/Abilities/Schema.php:66
+msgid "Items per page."
+msgstr ""
+
+#: includes/Abilities/Schema.php:79
+msgid "The period the \"period\" click counts cover, in the site timezone. \"from\" is included, \"to\" is not."
+msgstr ""
+
+#: includes/Abilities/Schema.php:102
+msgid "All clicks ever recorded."
+msgstr ""
+
+#: includes/Abilities/Schema.php:106
+msgid "Clicks in the requested period."
+msgstr ""
+
+#: includes/Abilities/Schema.php:123
+msgid "Link title, only shown in the admin."
+msgstr ""
+
+#: includes/Abilities/Schema.php:129
+msgid "Where the link redirects to, e.g. the affiliate URL."
+msgstr ""
+
+#: includes/Abilities/Schema.php:134
+msgid "Path of the short link on this site, e.g. \"go/kitchen-knife\". Letters, numbers, \"_\" and \"-\", with \"/\" as separator. Must not be used by another link, page or post."
+msgstr ""
+
+#: includes/Abilities/Schema.php:139
+msgid "HTTP status code of the redirect. Defaults to the setting in ClickWhale."
+msgstr ""
+
+#: includes/Abilities/Schema.php:144
+msgid "Open the link in a new tab (\"blank\") or the same tab (\"self\"). Defaults to the setting in ClickWhale."
+msgstr ""
+
+#: includes/Abilities/Schema.php:148
+msgid "Add rel=\"nofollow\". Defaults to the setting in ClickWhale."
+msgstr ""
+
+#: includes/Abilities/Schema.php:152
+msgid "Add rel=\"sponsored\", recommended for affiliate links. Defaults to the setting in ClickWhale."
+msgstr ""
+
+#: includes/Abilities/Schema.php:157
+msgid "Internal note."
+msgstr ""
+
+#: includes/Abilities/Schema.php:166
+msgid "Category IDs (see clickwhale/list-categories). Replaces the current categories."
+msgstr ""
+
+#: includes/Abilities/Schema.php:184
+msgid "The tracked short link to place in content."
+msgstr ""
+
+#: includes/Abilities/Schema.php:203
+msgid "Clicks on this link."
+msgstr ""
+
+#: includes/Abilities/Schema.php:239
+msgid "Internal name, only shown in the admin."
+msgstr ""
+
+#: includes/Abilities/Schema.php:245
+msgid "Headline shown in the box."
+msgstr ""
+
+#: includes/Abilities/Schema.php:249
+msgid "Text shown in the box. Basic HTML is allowed, e.g. <p>, <ul>, <strong>."
+msgstr ""
+
+#: includes/Abilities/Schema.php:254
+msgid "ID of the ClickWhale link the button points to. 0 removes the link."
+msgstr ""
+
+#: includes/Abilities/Schema.php:259
+msgid "Attachment ID of an image from the media library. 0 removes the image."
+msgstr ""
+
+#: includes/Abilities/Schema.php:264
+msgid "Button label. Empty uses the default from the Smart Display settings."
+msgstr ""
+
+#: includes/Abilities/Schema.php:269
+msgid "Price text shown in the box, e.g. \"$49.99\"."
+msgstr ""
+
+#: includes/Abilities/Schema.php:273
+msgid "Link the title to the link, too."
+msgstr ""
+
+#: includes/Abilities/Schema.php:293
+msgid "Smart Displays without a title are inactive and not shown."
+msgstr ""
+
+#: includes/Abilities/Schema.php:317
+msgid "Whether the content is filled from Amazon (AMZ Connect). That can only be changed in the admin."
+msgstr ""
+
+#: includes/Abilities/Schema.php:321
+msgid "Shortcode to place the box in classic content."
+msgstr ""
+
+#: includes/Abilities/Schema.php:325
+msgid "Block markup to place the box in block editor content."
+msgstr ""
+
+#: includes/Abilities/Schema.php:327
+msgid "Clicks of the linked link (Smart Displays have no tracking of their own yet), so they include clicks from anywhere else the link is used."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:39
+msgid "List ClickWhale Smart Displays"
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:40
+msgid "Lists Smart Displays (product boxes that promote a ClickWhale link) with their link, shortcode, block markup and the clicks of their link. Also returns how many Smart Displays can be created."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:48
+msgid "Searched in name and title."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:53
+msgid "Only Smart Displays that use this link."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:67
+msgid "Maximum number of Smart Displays."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:75
+msgid "Get a ClickWhale Smart Display"
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:76
+msgid "Gets one Smart Display with its link, shortcode, block markup and the clicks of its link."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:94
+msgid "Create a ClickWhale Smart Display"
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:95
+msgid "Creates a Smart Display (product box) for a ClickWhale link. Returns its shortcode and block markup; to show it, insert one of them into a post with your WordPress tools. The number of Smart Displays is limited, see clickwhale/list-smart-displays."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:107
+msgid "Update a ClickWhale Smart Display"
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:108
+msgid "Changes a Smart Display. Only the passed fields change. Posts that show it update automatically. For Smart Displays filled from Amazon (\"amazon\": true), a changed title or description is kept from then on instead of being refreshed from Amazon, and the price cannot be changed."
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:120
+msgid "Delete a ClickWhale Smart Display"
+msgstr ""
+
+#: includes/Abilities/Smart_Display_Abilities.php:121
+msgid "Permanently deletes a Smart Display. Posts that contain its shortcode or block show nothing in its place. The link it promotes is kept."
+msgstr ""
+
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:75
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:50
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:201
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:388
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:57
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:202
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:389
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:58
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:53
 msgid "Edit"
 msgstr ""
@@ -49,35 +306,35 @@ msgstr ""
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:185
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:75
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:200
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:236
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:390
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:77
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:140
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:237
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:391
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:78
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:141
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:63
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:203
-#: includes/minn-admin.php:317
-#: includes/minn-admin.php:395
-#: includes/minn-admin.php:404
+#: includes/minn-admin.php:321
+#: includes/minn-admin.php:399
+#: includes/minn-admin.php:408
 msgid "Delete"
 msgstr ""
 
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:159
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:169
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:353
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:354
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:179
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:164
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:233
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:371
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:519
-#: includes/minn-admin.php:196
-#: includes/minn-admin.php:231
-#: includes/minn-admin.php:267
-#: includes/minn-admin.php:379
+#: includes/minn-admin.php:200
+#: includes/minn-admin.php:235
+#: includes/minn-admin.php:271
+#: includes/minn-admin.php:383
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1474
 #: templates/admin/categories/edit.php:56
 #: templates/admin/linkpages/edit.php:131
 #: templates/admin/links/edit.php:97
-#: templates/admin/smart-displays/edit.php:109
+#: templates/admin/smart-displays/edit.php:119
 #: templates/admin/tracking-codes/edit.php:65
 msgid "Title"
 msgstr ""
@@ -85,14 +342,14 @@ msgstr ""
 #: includes/Admin/Categories/Clickwhale_Categories_List_Table.php:160
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:180
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:439
-#: includes/minn-admin.php:253
-#: includes/minn-admin.php:288
+#: includes/minn-admin.php:257
+#: includes/minn-admin.php:292
 #: templates/admin/categories/edit.php:108
 #: templates/admin/linkpages/edit.php:158
 #: templates/admin/linkpages/edit.php:163
 #: templates/admin/links/edit.php:244
 #: templates/admin/links/edit.php:249
-#: templates/admin/smart-displays/edit.php:215
+#: templates/admin/smart-displays/edit.php:225
 #: templates/admin/tracking-codes/edit.php:474
 msgid "Description"
 msgstr ""
@@ -105,43 +362,52 @@ msgstr ""
 msgid "No Categories Found"
 msgstr ""
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:82
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:38
+#: includes/Admin/Clickwhale_Instance_Edit.php:121
+#: includes/Admin/Clickwhale_Instance_Edit.php:213
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:208
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:125
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1095
+msgid "Error"
+msgstr ""
+
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:73
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:957
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:397
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:578
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:378
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:532
 msgid "Please enter title"
 msgstr ""
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:98
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:89
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:428
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:252
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:233
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:397
 msgid "Please enter slug. Allowed characters:"
 msgstr ""
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:100
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:91
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:430
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:254
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:235
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:399
 msgid "alphanumeric (a...z, A...Z, 0...9)"
 msgstr ""
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:102
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:93
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:432
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:256
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:237
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:401
 msgid "underscore (_) and dash (-)"
 msgstr ""
 
 #. translators: 1: matched resource title, 2: resource type, 3: resource numeric ID
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:117
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:108
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:990
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:417
 #, php-format
 msgid "This slug is already used in %1$s (%2$s ID: %3$d)"
 msgstr ""
 
-#: includes/Admin/Categories/Clickwhale_Category_Edit.php:119
+#: includes/Admin/Categories/Clickwhale_Category_Edit.php:110
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:992
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:419
 msgid "Please enter another slug"
@@ -150,8 +416,8 @@ msgstr ""
 #: includes/Admin/Clickwhale_Admin.php:107
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:171
 #: includes/Admin/Migration/Clickwhale_Migration.php:227
-#: includes/minn-admin.php:180
-#: includes/minn-admin.php:446
+#: includes/minn-admin.php:184
+#: includes/minn-admin.php:450
 #: pro/includes/Admin/Statistics/Links.php:33
 #: pro/templates/admin/statistics/statistics.php:19
 #: templates/admin/linkpages/edit.php:426
@@ -159,37 +425,37 @@ msgid "Links"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:108
-#: includes/Clickwhale.php:542
+#: includes/Clickwhale.php:567
 msgid "Add New Link"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:109
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:43
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:356
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:357
 #: includes/Admin/Migration/Clickwhale_Migration.php:212
-#: includes/minn-admin.php:453
+#: includes/minn-admin.php:457
 #: pro/includes/Admin/Statistics/Categories.php:33
 #: pro/templates/admin/statistics/statistics.php:20
 msgid "Categories"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:110
-#: includes/Clickwhale.php:554
+#: includes/Clickwhale.php:579
 msgid "Add New Category"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:111
-#: includes/Admin/Clickwhale_Settings.php:881
+#: includes/Admin/Clickwhale_Settings.php:900
 msgid "Smart Displays"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:112
-#: includes/Clickwhale.php:590
+#: includes/Clickwhale.php:615
 msgid "Add New Smart Display"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:113
-#: includes/Admin/Clickwhale_Settings.php:873
+#: includes/Admin/Clickwhale_Settings.php:892
 #: pro/includes/Admin/Statistics/Linkpages.php:28
 #: pro/templates/admin/statistics/statistics.php:21
 #: templates/admin/settings/pro.php:30
@@ -203,12 +469,12 @@ msgid "Link Pages"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:114
-#: includes/Clickwhale.php:566
+#: includes/Clickwhale.php:591
 msgid "Add New Link Page"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:115
-#: includes/Admin/Clickwhale_Settings.php:930
+#: includes/Admin/Clickwhale_Settings.php:949
 #: pro/includes/Admin/Clickwhale_Pro_Settings.php:309
 #: templates/admin/settings/pro.php:40
 #: templates/admin/settings/pro.php:71
@@ -217,7 +483,7 @@ msgid "Tracking Codes"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:116
-#: includes/Clickwhale.php:578
+#: includes/Clickwhale.php:603
 msgid "Add New Tracking Code"
 msgstr ""
 
@@ -305,11 +571,11 @@ msgid "Detailed Statistics"
 msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:623
-#: includes/Admin/Clickwhale_Settings.php:910
-#: includes/Admin/Clickwhale_Settings.php:915
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:88
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:119
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:122
+#: includes/Admin/Clickwhale_Settings.php:929
+#: includes/Admin/Clickwhale_Settings.php:934
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:64
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:95
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:98
 #: pro/includes/Admin/Clickwhale_Pro_Settings.php:305
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:39
 #: templates/admin/settings/pro.php:34
@@ -385,13 +651,13 @@ msgstr ""
 
 #: includes/Admin/Clickwhale_Admin.php:834
 #: includes/Admin/Clickwhale_Admin.php:854
-#: includes/Admin/Clickwhale_Admin.php:917
-#: includes/Admin/Clickwhale_Admin.php:957
+#: includes/Admin/Clickwhale_Admin.php:923
+#: includes/Admin/Clickwhale_Admin.php:963
 msgid "Copied!"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Admin.php:1023
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:361
+#: includes/Admin/Clickwhale_Admin.php:1029
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:315
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:861
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2095
 #: templates/admin/tools/tools.php:25
@@ -418,82 +684,82 @@ msgstr ""
 msgid "All plugin settings has been restored"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:793
-#: includes/Admin/Clickwhale_Ajax.php:807
-#: includes/Admin/Clickwhale_Ajax.php:905
-#: includes/Admin/Clickwhale_Ajax.php:915
+#: includes/Admin/Clickwhale_Ajax.php:539
+#: includes/Admin/Clickwhale_Ajax.php:553
+#: includes/Admin/Clickwhale_Ajax.php:651
+#: includes/Admin/Clickwhale_Ajax.php:661
 #: includes/Admin/Import/Clickwhale_Import.php:83
 #: includes/Admin/Import/Clickwhale_Import.php:121
 msgid "Please, select .csv file"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:801
+#: includes/Admin/Clickwhale_Ajax.php:547
 msgid "Invalid upload."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:866
+#: includes/Admin/Clickwhale_Ajax.php:612
 msgid "Column name"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:867
+#: includes/Admin/Clickwhale_Ajax.php:613
 msgid "Map to field"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:873
+#: includes/Admin/Clickwhale_Ajax.php:619
 msgid "Do not import"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:884
+#: includes/Admin/Clickwhale_Ajax.php:630
 msgid "Example:"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:925
+#: includes/Admin/Clickwhale_Ajax.php:671
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:84
 #: pro/includes/Admin/ContentTemplates/Clickwhale_Pro_Link_Content_Templates.php:100
 #: templates/admin/links/edit.php:37
 msgid "Default"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:946
+#: includes/Admin/Clickwhale_Ajax.php:692
 msgid "Error opening file!"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:1081
+#: includes/Admin/Clickwhale_Ajax.php:827
 msgid "Nothing to import!"
 msgstr ""
 
 #. translators: %s: link title
-#: includes/Admin/Clickwhale_Ajax.php:1114
+#: includes/Admin/Clickwhale_Ajax.php:860
 #, php-format
 msgid "Link <strong>&quot;%s&quot;</strong> successfully imported!"
 msgstr ""
 
 #. translators: %s: link title
-#: includes/Admin/Clickwhale_Ajax.php:1120
+#: includes/Admin/Clickwhale_Ajax.php:866
 #, php-format
 msgid "<strong>Error!</strong> Link <strong>&quot;%s&quot;</strong> not imported!"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:1138
+#: includes/Admin/Clickwhale_Ajax.php:884
 msgid "Bad request"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:1174
+#: includes/Admin/Clickwhale_Ajax.php:920
 msgid "No valid columns selected"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:1214
-#: includes/Admin/Clickwhale_Ajax.php:1224
+#: includes/Admin/Clickwhale_Ajax.php:960
+#: includes/Admin/Clickwhale_Ajax.php:970
 msgid "Nothing to export"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:1331
-#: includes/Admin/Clickwhale_Ajax.php:1365
-#: includes/Helpers/Integrations_Helper.php:172
+#: includes/Admin/Clickwhale_Ajax.php:1077
+#: includes/Admin/Clickwhale_Ajax.php:1111
+#: includes/Helpers/Integrations_Helper.php:177
 msgid "AMZ Connect API key is not configured"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Ajax.php:1359
+#: includes/Admin/Clickwhale_Ajax.php:1105
 msgid "ASIN and store are required"
 msgstr ""
 
@@ -501,36 +767,37 @@ msgstr ""
 msgid "ClickWhale Quick Add"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:159
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:170
 msgid "Turn a long link into a trackable ClickWhale link."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:164
-#: includes/Admin/Clickwhale_Rest_Controller.php:373
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:355
-#: includes/minn-admin.php:235
-#: includes/minn-admin.php:271
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:175
+#: includes/Admin/Clickwhale_Rest_Controller.php:280
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:356
+#: includes/minn-admin.php:239
+#: includes/minn-admin.php:275
 #: templates/admin/links/edit.php:152
+#: assets/admin/js/blocks/cw-link-format.js:116
 msgid "Target URL"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:169
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:180
 msgid "Custom slug"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:170
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:181
 msgid "optional"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:180
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:191
 msgid "Create Link"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:315
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:326
 msgid "Could not create this link."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Dashboard_Widget.php:322
+#: includes/Admin/Clickwhale_Dashboard_Widget.php:333
 msgid "Could not reach the server. Please try again."
 msgstr ""
 
@@ -539,112 +806,80 @@ msgstr ""
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:121
-#: includes/Admin/Clickwhale_Instance_Edit.php:193
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1141
-msgid "Error"
-msgstr ""
-
-#: includes/Admin/Clickwhale_Instance_Edit.php:192
+#: includes/Admin/Clickwhale_Instance_Edit.php:212
 msgid "You attempted to edit an item that does not exist. Perhaps it was deleted?"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Instance_Edit.php:195
+#: includes/Admin/Clickwhale_Instance_Edit.php:215
+#: assets/admin/js/blocks/cw-link-format.js:147
 msgid "Back"
 msgstr ""
 
 #. translators: %s: item title
-#: includes/Admin/Clickwhale_Instance_Edit.php:236
+#: includes/Admin/Clickwhale_Instance_Edit.php:256
 #, php-format
 msgid "%s was successfully saved"
 msgstr ""
 
 #. translators: %s: item title
-#: includes/Admin/Clickwhale_Instance_Edit.php:245
+#: includes/Admin/Clickwhale_Instance_Edit.php:265
 #, php-format
 msgid "%s was successfully updated"
 msgstr ""
 
 #. translators: %1$s: item title, %2$s: instance title (e.g. Link Page, Category)
-#: includes/Admin/Clickwhale_Instance_Edit.php:279
+#: includes/Admin/Clickwhale_Instance_Edit.php:299
 #, php-format
 msgid "Edit \"%1$s\" %2$s"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:71
-#: includes/Admin/Clickwhale_Rest_Controller.php:360
+#: includes/Admin/Clickwhale_Rest_Controller.php:67
+#: includes/Admin/Clickwhale_Rest_Controller.php:267
 msgid "Unique slug or numeric ID of ClickWhale link"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:103
+#: includes/Admin/Clickwhale_Rest_Controller.php:99
 msgid "Sorry, you are not allowed to view and edit links via REST API."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:158
+#: includes/Admin/Clickwhale_Rest_Controller.php:154
 msgid "Provided link slug or ID is not valid."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:168
+#: includes/Admin/Clickwhale_Rest_Controller.php:164
+#: includes/Services/Links_Service.php:575
 msgid "The requested ClickWhale link was not found."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:190
-msgid "The requested slug is not valid."
-msgstr ""
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:202
-msgid "ClickWhale link with this slug already exists."
-msgstr ""
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:212
-msgid "ClickWhale link page with this slug already exists."
-msgstr ""
-
-#. translators: %s: matched resource type (e.g. post type or taxonomy)
-#: includes/Admin/Clickwhale_Rest_Controller.php:224
-#: includes/Admin/Clickwhale_Rest_Controller.php:238
-#, php-format
-msgid "WordPress %s with this slug already exists."
-msgstr ""
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:250
-msgid "WordPress custom endpoint with this slug already exists."
-msgstr ""
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:290
-#: includes/minn-admin.php:566
-msgid "There was an error saving the ClickWhale link."
-msgstr ""
-
-#: includes/Admin/Clickwhale_Rest_Controller.php:366
+#: includes/Admin/Clickwhale_Rest_Controller.php:273
 msgid "Unique slug of ClickWhale link"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:382
+#: includes/Admin/Clickwhale_Rest_Controller.php:289
 msgid "Link title"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:390
+#: includes/Admin/Clickwhale_Rest_Controller.php:297
 msgid "Redirection type"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:397
+#: includes/Admin/Clickwhale_Rest_Controller.php:304
 msgid "Link target"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:404
+#: includes/Admin/Clickwhale_Rest_Controller.php:311
 msgid "Mark links as nofollow & noindex"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:410
+#: includes/Admin/Clickwhale_Rest_Controller.php:317
 msgid "Mark links as sponsored"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:416
+#: includes/Admin/Clickwhale_Rest_Controller.php:323
 msgid "Link description"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Rest_Controller.php:423
+#: includes/Admin/Clickwhale_Rest_Controller.php:330
 msgid "Link categories"
 msgstr ""
 
@@ -725,204 +960,212 @@ msgstr ""
 msgid "Recommended for affiliate links."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:293
+#: includes/Admin/Clickwhale_Settings.php:295
+msgid "CSS Class"
+msgstr ""
+
+#: includes/Admin/Clickwhale_Settings.php:306
+msgid "Added to all ClickWhale links inside your post and page content. Separate multiple classes with spaces. Leave empty to add none."
+msgstr ""
+
+#: includes/Admin/Clickwhale_Settings.php:312
 msgid "Link Prefix"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:305
+#: includes/Admin/Clickwhale_Settings.php:324
 msgid "Here, you can enter a prefix that will be prepended when creating a new link. For example: <em>link</em>.<br><strong>Important:</strong> If you change the prefix, it will <u>not</u> affect already existing links."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:317
+#: includes/Admin/Clickwhale_Settings.php:336
 msgid "Random Slug"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:327
+#: includes/Admin/Clickwhale_Settings.php:346
 msgid "Check to <u>not</u> suggest a random link slug when creating a new link."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:339
+#: includes/Admin/Clickwhale_Settings.php:358
 msgid "Show Asterisk"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:348
+#: includes/Admin/Clickwhale_Settings.php:367
 msgid "Check to show asterisk after the link on the site."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:353
-#: includes/Admin/Clickwhale_Settings.php:455
+#: includes/Admin/Clickwhale_Settings.php:372
+#: includes/Admin/Clickwhale_Settings.php:474
 msgid "Disclosure Text"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:362
-#: templates/admin/smart-displays/edit.php:142
+#: includes/Admin/Clickwhale_Settings.php:381
+#: templates/admin/smart-displays/edit.php:152
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:362
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:120
-#: includes/minn-admin.php:357
-#: templates/admin/smart-displays/edit.php:143
+#: includes/Admin/Clickwhale_Settings.php:381
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:121
+#: includes/minn-admin.php:361
+#: templates/admin/smart-displays/edit.php:153
 msgid "Shortcode"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:362
+#: includes/Admin/Clickwhale_Settings.php:381
 msgid "Use the shortcode to output the disclosure text anywhere, regardless of the position setting below."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:367
+#: includes/Admin/Clickwhale_Settings.php:386
 msgid "Disclosure Position"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:377
+#: includes/Admin/Clickwhale_Settings.php:396
 msgid "None"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:378
+#: includes/Admin/Clickwhale_Settings.php:397
 msgid "Tooltip (on hover)"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:379
+#: includes/Admin/Clickwhale_Settings.php:398
 msgid "Before post content"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:380
+#: includes/Admin/Clickwhale_Settings.php:399
 msgid "After post content"
 msgstr ""
 
 #. translators: 1: Affiliate program URL, 2: Settings page URL
-#: includes/Admin/Clickwhale_Settings.php:389
+#: includes/Admin/Clickwhale_Settings.php:408
 #, php-format
 msgid "As a member of our <a href=\"%1$s\" target=\"_blank\">affiliate program</a>, you can enter your affiliate link in the settings <a href=\"%2$s\">here</a>,<br>which will then be used when the credits are displayed."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:404
-#: includes/Admin/Clickwhale_Settings.php:648
+#: includes/Admin/Clickwhale_Settings.php:423
+#: includes/Admin/Clickwhale_Settings.php:667
 msgid "Credits"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:413
+#: includes/Admin/Clickwhale_Settings.php:432
 msgid "Check to show Link Page credits."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:420
+#: includes/Admin/Clickwhale_Settings.php:439
 msgid "Only users who may add unfiltered HTML can change this."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:424
+#: includes/Admin/Clickwhale_Settings.php:443
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:432
+#: includes/Admin/Clickwhale_Settings.php:451
 msgid "Added before the closing head tag on all Link Pages."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:437
+#: includes/Admin/Clickwhale_Settings.php:456
 msgid "Custom JS"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:445
+#: includes/Admin/Clickwhale_Settings.php:464
 msgid "Added before the closing body tag on all Link Pages."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:464
+#: includes/Admin/Clickwhale_Settings.php:483
 msgid "Set default disclosure text"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:469
-#: includes/Clickwhale.php:425
+#: includes/Admin/Clickwhale_Settings.php:488
+#: includes/Clickwhale.php:449
 msgid "Primary Button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:480
+#: includes/Admin/Clickwhale_Settings.php:499
 msgid "Text"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:490
+#: includes/Admin/Clickwhale_Settings.php:509
 msgid "Set default text for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:495
+#: includes/Admin/Clickwhale_Settings.php:514
 #: templates/admin/linkpages/edit.php:462
 msgid "Text Color"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:506
+#: includes/Admin/Clickwhale_Settings.php:525
 msgid "Set default text color (normal state) for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:511
+#: includes/Admin/Clickwhale_Settings.php:530
 #: templates/admin/linkpages/edit.php:476
 msgid "Text Color (hover/active)"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:522
+#: includes/Admin/Clickwhale_Settings.php:541
 msgid "Set default text color (hover/active) for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:527
+#: includes/Admin/Clickwhale_Settings.php:546
 #: templates/admin/linkpages/edit.php:434
 msgid "Background Color"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:538
+#: includes/Admin/Clickwhale_Settings.php:557
 msgid "Set default background color (normal state) for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:543
+#: includes/Admin/Clickwhale_Settings.php:562
 #: templates/admin/linkpages/edit.php:448
 msgid "Background Color (hover/active)"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:554
+#: includes/Admin/Clickwhale_Settings.php:573
 msgid "Set default background color (hover/active) for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:559
+#: includes/Admin/Clickwhale_Settings.php:578
 msgid "Border Width"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:571
+#: includes/Admin/Clickwhale_Settings.php:590
 msgid "Set default border width for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:576
+#: includes/Admin/Clickwhale_Settings.php:595
 msgid "Border Style"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:586
+#: includes/Admin/Clickwhale_Settings.php:605
 msgid "Set default border style for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:591
+#: includes/Admin/Clickwhale_Settings.php:610
 msgid "Border Radius"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:603
+#: includes/Admin/Clickwhale_Settings.php:622
 msgid "Set default border radius for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:608
+#: includes/Admin/Clickwhale_Settings.php:627
 msgid "Border Color"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:619
+#: includes/Admin/Clickwhale_Settings.php:638
 msgid "Set default border color (normal state) for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:624
+#: includes/Admin/Clickwhale_Settings.php:643
 msgid "Border Color (hover/active)"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:635
+#: includes/Admin/Clickwhale_Settings.php:654
 msgid "Set default border color (hover/active) for primary button"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:657
+#: includes/Admin/Clickwhale_Settings.php:676
 msgid "Show Smart Display credits."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:658
+#: includes/Admin/Clickwhale_Settings.php:677
 #: templates/admin/linkpages/edit.php:116
 #: templates/admin/linkpages/edit.php:335
 #: templates/admin/links/edit.php:81
@@ -931,91 +1174,91 @@ msgid "Available in ClickWhale PRO"
 msgstr ""
 
 #. translators: %s: ClickWhale PRO link URL
-#: includes/Admin/Clickwhale_Settings.php:660
+#: includes/Admin/Clickwhale_Settings.php:679
 #, php-format
 msgid "With <a href=\"%s\" target=\"_blank\" rel=\"noopener\">ClickWhale PRO</a> you can remove this credit."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:677
-#: includes/Clickwhale.php:467
+#: includes/Admin/Clickwhale_Settings.php:696
+#: includes/Clickwhale.php:492
 msgid "About"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:689
+#: includes/Admin/Clickwhale_Settings.php:708
 msgid "API Key"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:703
+#: includes/Admin/Clickwhale_Settings.php:722
 msgid "Usage Quota"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:716
-#: includes/Clickwhale.php:493
-#: templates/admin/smart-displays/edit.php:310
+#: includes/Admin/Clickwhale_Settings.php:735
+#: includes/Clickwhale.php:518
+#: templates/admin/smart-displays/edit.php:320
 msgid "Store"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:729
+#: includes/Admin/Clickwhale_Settings.php:748
 msgid "Used as the default when creating a new Smart Display. Can be overridden per display."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:734
-#: includes/Clickwhale.php:478
+#: includes/Admin/Clickwhale_Settings.php:753
+#: includes/Clickwhale.php:503
 msgid "Tracking ID"
 msgstr ""
 
 #. translators: 1: Amazon Associates tracking ID example
-#: includes/Admin/Clickwhale_Settings.php:746
+#: includes/Admin/Clickwhale_Settings.php:765
 msgid "Your Amazon Associates tracking ID (e.g. mysite-21). Without it, your sales won't be attributed to your account."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:754
+#: includes/Admin/Clickwhale_Settings.php:773
 msgid "Output Settings"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:765
+#: includes/Admin/Clickwhale_Settings.php:784
 msgid "Button Text"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:777
+#: includes/Admin/Clickwhale_Settings.php:796
 msgid "Default text shown on the buy button. Can be overridden per display."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:785
+#: includes/Admin/Clickwhale_Settings.php:804
 msgid "Description Bullets"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:796
+#: includes/Admin/Clickwhale_Settings.php:815
 msgid "Maximum number of description bullet points to show. Set to 0 for all."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:802
+#: includes/Admin/Clickwhale_Settings.php:821
 msgid "Long Descriptions"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:812
+#: includes/Admin/Clickwhale_Settings.php:831
 msgid "Truncate"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:813
+#: includes/Admin/Clickwhale_Settings.php:832
 msgid "Show \"Show more\" toggle"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:816
+#: includes/Admin/Clickwhale_Settings.php:835
 msgid "Used when a product has more bullet points than your limit."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:865
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:53
+#: includes/Admin/Clickwhale_Settings.php:884
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:29
 #: templates/admin/linkpages/edit.php:125
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:869
+#: includes/Admin/Clickwhale_Settings.php:888
 msgid "Tracking"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:877
+#: includes/Admin/Clickwhale_Settings.php:896
 #: templates/admin/settings/pro.php:30
 #: templates/admin/settings/pro.php:35
 #: templates/admin/settings/pro.php:45
@@ -1023,47 +1266,47 @@ msgstr ""
 msgid "Link Manager"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:885
+#: includes/Admin/Clickwhale_Settings.php:904
 msgid "Integrations"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:916
+#: includes/Admin/Clickwhale_Settings.php:935
 msgid "Define keywords that get automatically turned into links throughout your posts, pages and custom post types. No more manually linking the same product or brand name every time you mention it."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:918
+#: includes/Admin/Clickwhale_Settings.php:937
 msgid "Automatically link chosen keywords across your whole site"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:919
+#: includes/Admin/Clickwhale_Settings.php:938
 msgid "Set a per-keyword link limit so pages don't get over-linked"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:920
+#: includes/Admin/Clickwhale_Settings.php:939
 msgid "Case-sensitive matching and whole-word options"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:921
+#: includes/Admin/Clickwhale_Settings.php:940
 msgid "Exclude specific posts, pages or post types"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:935
+#: includes/Admin/Clickwhale_Settings.php:954
 msgid "Tracking Codes Settings"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:936
+#: includes/Admin/Clickwhale_Settings.php:955
 msgid "Fine-tune how your tracking codes behave. Hide the ClickWhale credit added to active tracking codes and unlock WooCommerce / Easy Digital Downloads conversion tracking in the code editor."
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:938
+#: includes/Admin/Clickwhale_Settings.php:957
 msgid "Hide plugin credits on active tracking codes"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:939
+#: includes/Admin/Clickwhale_Settings.php:958
 msgid "WooCommerce & Easy Digital Downloads conversion tracking"
 msgstr ""
 
-#: includes/Admin/Clickwhale_Settings.php:940
+#: includes/Admin/Clickwhale_Settings.php:959
 msgid "Unlimited active tracking codes"
 msgstr ""
 
@@ -1149,14 +1392,14 @@ msgid "View"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:65
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:216
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:67
-#: includes/minn-admin.php:390
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:217
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:68
+#: includes/minn-admin.php:394
 msgid "Duplicate"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:97
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:258
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:259
 msgid "Copy Link"
 msgstr ""
 
@@ -1165,7 +1408,7 @@ msgstr ""
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1895
 #: pro/includes/Admin/Statistics/Links.php:26
 #: templates/admin/links/edit.php:48
-#: templates/admin/smart-displays/edit.php:193
+#: templates/admin/smart-displays/edit.php:203
 msgid "Link"
 msgstr ""
 
@@ -1175,9 +1418,9 @@ msgid "Views"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:173
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:357
-#: includes/minn-admin.php:214
-#: includes/minn-admin.php:491
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:358
+#: includes/minn-admin.php:218
+#: includes/minn-admin.php:495
 #: pro/includes/Admin/Statistics/Statistics_Abstract.php:323
 msgid "Clicks"
 msgstr ""
@@ -1187,7 +1430,7 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:420
+#: includes/Admin/Linkpages/Clickwhale_Linkpages_List_Table.php:423
 msgid "No Link Pages Found"
 msgstr ""
 
@@ -1241,6 +1484,8 @@ msgstr ""
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:148
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:121
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2010
+#: assets/admin/js/blocks/cw-link-format.js:26
+#: assets/admin/js/blocks/cw-link-format.js:306
 msgid "ClickWhale Link"
 msgstr ""
 
@@ -1301,7 +1546,7 @@ msgstr ""
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:848
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1883
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2066
-#: templates/admin/smart-displays/edit.php:156
+#: templates/admin/smart-displays/edit.php:166
 msgid "Image"
 msgstr ""
 
@@ -1310,7 +1555,7 @@ msgid "No Menu"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:434
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:258
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:239
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:403
 msgid "with optional slash (/) as separator"
 msgstr ""
@@ -1326,13 +1571,13 @@ msgstr ""
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:639
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:688
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:778
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:391
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:345
 msgid "Insert Image"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:644
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:681
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:396
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:350
 msgid "Select Image"
 msgstr ""
 
@@ -1342,16 +1587,16 @@ msgid "Upload Site Icon"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:752
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:428
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:902
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:952
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:382
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:856
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:906
 #: includes/ContentTemplates/Clickwhale_Linkpage_Content_Templates.php:852
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:672
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:1022
 #: pro/includes/Admin/Linkpages/Clickwhale_Pro_Linkpage_Edit.php:2089
 #: templates/admin/linkpages/edit.php:221
 #: templates/admin/linkpages/edit.php:656
-#: templates/admin/smart-displays/edit.php:177
+#: templates/admin/smart-displays/edit.php:187
 msgid "Upload image"
 msgstr ""
 
@@ -1360,7 +1605,7 @@ msgid "Use this image"
 msgstr ""
 
 #: includes/Admin/Linkpages/Clickwhale_Linkpage_Edit.php:966
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:407
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:388
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:383
 msgid "Please enter slug"
 msgstr ""
@@ -1390,11 +1635,13 @@ msgstr ""
 
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:110
 #: templates/admin/links/edit.php:208
+#: assets/admin/js/blocks/cw-link-format.js:131
 msgid "Nofollow"
 msgstr ""
 
 #: includes/Admin/Links/Clickwhale_Links_Bulk_Edit.php:131
 #: templates/admin/links/edit.php:226
+#: assets/admin/js/blocks/cw-link-format.js:136
 msgid "Sponsored"
 msgstr ""
 
@@ -1414,162 +1661,163 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:138
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:139
 msgid "All Categories"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:153
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:154
 msgid "All Links"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:154
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:155
 msgid "Non-API Links"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:155
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:156
 msgid "Created by API Links"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:169
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:170
 #: pro/includes/Admin/Statistics/Statistics_Abstract.php:213
 msgid "Filter"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:206
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:207
 msgid "Scan"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:226
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:389
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:227
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:390
 msgid "Reset Clicks"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:354
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:355
 #: templates/admin/categories/edit.php:81
 #: templates/admin/linkpages/edit.php:173
 #: templates/admin/links/edit.php:121
+#: assets/admin/js/blocks/cw-link-format.js:124
 msgid "Slug"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Links_List_Table.php:718
+#: includes/Admin/Links/Clickwhale_Links_List_Table.php:696
 msgid "No Links Found"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:63
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:39
 msgid "Link Scanner"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:94
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:133
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:136
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:70
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:109
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:112
 #: pro/includes/Admin/Links/Clickwhale_Pro_Link_Edit.php:43
 msgid "UTM Parameters"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:123
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:99
 msgid "Define keywords for this link. Any matching text on your site is automatically turned into a link to it, so you don't have to link it manually every time you mention it."
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:125
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:101
 msgid "Up to 10 keywords per link"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:126
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:102
 msgid "Toggle each keyword on/off individually"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:127
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:103
 msgid "Combine with the global Auto Linker settings"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:137
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:113
 msgid "Attach UTM campaign parameters to this link so its clicks show up clearly in Google Analytics and other campaign reports."
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:139
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:115
 msgid "Set source, medium, campaign, term and content per link"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:140
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:116
 msgid "Parameters are appended automatically on redirect"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:162
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:138
 msgid "Here you can check the posts and pages to see if this link has been placed on any of them."
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:167
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:143
 msgid "Scan Now"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:169
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:145
 msgid "Please save changes to enable link scanner"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:173
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:149
 msgid "Last scan:"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:175
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:151
 msgid "result is cached for 1 day"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:178
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:154
 msgid "Scanned links"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:181
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:157
 msgid "Post ID"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:182
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:158
 msgid "Post Type"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:183
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:159
 msgid "Post Title"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:184
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:160
 #: pro/includes/Admin/Clickwhale_Pro_Admin.php:261
 msgid "Keywords Linked"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:185
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:161
 msgid "Actions"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:191
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:167
 msgid "This link could not be found on any posts or pages."
 msgstr ""
 
 #. translators: %s: matched resource ID (post/term ID)
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:436
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:417
 #, php-format
 msgid "ID: %s"
 msgstr ""
 
 #. translators: %s: matched resource type (e.g. post type or taxonomy)
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:439
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:420
 #, php-format
 msgid "type: %s"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:441
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:422
 msgid "by WordPress (core, theme, plugin or rewrite rules)."
 msgstr ""
 
 #. translators: 1: HTML link to the URL using this slug, 2: HTML string with ID and type
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:444
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:425
 #, php-format
 msgid "This slug is already used in %1$s"
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:448
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:429
 msgid "Please enter another slug."
 msgstr ""
 
-#: includes/Admin/Links/Clickwhale_Link_Edit.php:475
+#: includes/Admin/Links/Clickwhale_Link_Edit.php:456
 msgid "Please enter URL"
 msgstr ""
 
@@ -1714,18 +1962,18 @@ msgstr ""
 msgid "Are you sure? This action will reset all statistic. This process cannot be undone!"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:45
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:46
 msgid "Inactive"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:98
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:99
 msgid "Copy Shortcode"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:119
-#: includes/minn-admin.php:340
-#: includes/minn-admin.php:375
-#: templates/admin/smart-displays/edit.php:88
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:120
+#: includes/minn-admin.php:344
+#: includes/minn-admin.php:379
+#: templates/admin/smart-displays/edit.php:98
 msgid "Name"
 msgstr ""
 
@@ -1733,46 +1981,46 @@ msgstr ""
 #. translators: %s: original smart display title
 #. translators: %s: original smart box name
 #. translators: %s: original smart box title
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:202
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:205
-#: includes/minn-admin.php:729
-#: includes/minn-admin.php:732
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:206
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:209
+#: includes/minn-admin.php:706
+#: includes/minn-admin.php:709
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:311
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Displays_List_Table.php:301
 msgid "No Smart Displays Found"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:362
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:316
 msgid "Reset color"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:703
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:657
 #: includes/Front/SmartDisplays/Clickwhale_Smart_Display_Template.php:174
 msgid "Show more"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:704
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:658
 #: includes/Front/SmartDisplays/Clickwhale_Smart_Display_Template.php:175
-#: includes/Helpers/Links_Helper.php:233
+#: includes/Helpers/Links_Helper.php:447
 msgid "Show less"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1117
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1071
 msgid "Please enter an ASIN"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1123
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1077
 msgid "Fetching"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1135
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1089
 msgid "Done"
 msgstr ""
 
-#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1146
+#: includes/Admin/SmartDisplays/Clickwhale_Smart_Display_Edit.php:1100
 msgid "Request failed"
 msgstr ""
 
@@ -1798,8 +2046,8 @@ msgid "Position"
 msgstr ""
 
 #: includes/Admin/TrackingCodes/Clickwhale_Tracking_Codes_List_Table.php:183
-#: includes/minn-admin.php:220
-#: includes/minn-admin.php:363
+#: includes/minn-admin.php:224
+#: includes/minn-admin.php:367
 msgid "Created"
 msgstr ""
 
@@ -1833,111 +2081,115 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:365
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:366
 msgid "Select Code position"
 msgstr ""
 
-#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:371
+#: includes/Admin/TrackingCodes/Clickwhale_Tracking_Code_Edit.php:372
 msgid "Select"
 msgstr ""
 
-#: includes/Clickwhale.php:357
+#: includes/Clickwhale.php:380
 msgid "General Options"
 msgstr ""
 
-#: includes/Clickwhale.php:358
+#: includes/Clickwhale.php:381
 msgid "Set up ClickWhale plugin global options."
 msgstr ""
 
-#: includes/Clickwhale.php:365
+#: includes/Clickwhale.php:388
 msgid "Tracking Options"
 msgstr ""
 
-#: includes/Clickwhale.php:366
+#: includes/Clickwhale.php:389
 msgid "Set up ClickWhale plugin global link tracking options."
 msgstr ""
 
-#: includes/Clickwhale.php:373
+#: includes/Clickwhale.php:396
 msgid "Link Pages Options"
 msgstr ""
 
-#: includes/Clickwhale.php:374
+#: includes/Clickwhale.php:397
 msgid "Global settings for the Link Pages."
 msgstr ""
 
-#: includes/Clickwhale.php:382
+#: includes/Clickwhale.php:405
 msgid "Link Manager Options"
 msgstr ""
 
-#: includes/Clickwhale.php:383
+#: includes/Clickwhale.php:406
 msgid "Global settings for ClickWhale Links."
 msgstr ""
 
-#: includes/Clickwhale.php:398
+#: includes/Clickwhale.php:422
 msgid "Smart Displays Options"
 msgstr ""
 
-#: includes/Clickwhale.php:399
+#: includes/Clickwhale.php:423
 msgid "Global settings for the Smart Displays."
 msgstr ""
 
-#: includes/Clickwhale.php:452
+#: includes/Clickwhale.php:476
 msgid "Integrations Options"
 msgstr ""
 
-#: includes/Clickwhale.php:453
+#: includes/Clickwhale.php:477
 msgid "Connect ClickWhale with the third-party services."
 msgstr ""
 
-#: includes/Clickwhale.php:456
+#: includes/Clickwhale.php:480
 msgid "AMZ Connect"
 msgstr ""
 
-#: includes/Clickwhale.php:457
+#: includes/Clickwhale.php:481
 msgid "Amazon product data for Smart Displays"
 msgstr ""
 
-#: includes/Clickwhale.php:462
+#: includes/Clickwhale.php:482
+msgid "Automatically fetch Amazon product data (title, image, price, buy link) within your displays."
+msgstr ""
+
+#: includes/Clickwhale.php:487
 msgid "Fetches live Amazon product data (title, image, price, buy link) into your Smart Displays and keeps it up to date automatically."
 msgstr ""
 
-#: includes/Clickwhale.php:468
+#: includes/Clickwhale.php:493
 msgid "API key"
 msgstr ""
 
-#: includes/Clickwhale.php:472
+#: includes/Clickwhale.php:497
 msgid "Default store"
 msgstr ""
 
-#: includes/Clickwhale.php:483
+#: includes/Clickwhale.php:508
 msgid "Default button text"
 msgstr ""
 
-#: includes/Clickwhale.php:489
+#: includes/Clickwhale.php:514
 msgid "ASIN"
 msgstr ""
 
-#: includes/Clickwhale.php:500
+#: includes/Clickwhale.php:525
 msgid "Buy on Amazon"
 msgstr ""
 
-#: includes/Clickwhale.php:537
+#: includes/Clickwhale.php:562
 msgid "New Link"
 msgstr ""
 
-#: includes/Clickwhale.php:549
+#: includes/Clickwhale.php:574
 msgid "New Category"
 msgstr ""
 
-#: includes/Clickwhale.php:561
+#: includes/Clickwhale.php:586
 msgid "New Link Page"
 msgstr ""
 
-#: includes/Clickwhale.php:573
+#: includes/Clickwhale.php:598
 msgid "New Tracking Code"
 msgstr ""
 
-#: includes/Clickwhale.php:585
+#: includes/Clickwhale.php:610
 msgid "New Smart Display"
 msgstr ""
 
@@ -2023,8 +2275,8 @@ msgstr ""
 #: templates/admin/linkpages/edit.php:225
 #: templates/admin/linkpages/edit.php:651
 #: templates/admin/linkpages/edit.php:660
-#: templates/admin/smart-displays/edit.php:168
-#: templates/admin/smart-displays/edit.php:181
+#: templates/admin/smart-displays/edit.php:178
+#: templates/admin/smart-displays/edit.php:191
 msgid "Remove image"
 msgstr ""
 
@@ -2114,29 +2366,31 @@ msgstr ""
 msgid "Paste API key here"
 msgstr ""
 
-#: includes/Helpers/Integrations_Helper.php:163
-msgid "Your AMZ Connect API key. Get one at amzconnect.io."
+#. translators: %s: link to amzconnect.io
+#: includes/Helpers/Integrations_Helper.php:166
+#, php-format
+msgid "Your AMZ Connect API key. Get one at %s."
 msgstr ""
 
 #. translators: 1: number of used requests, 2: total limit, 3: month name, 4: number remaining
-#: includes/Helpers/Integrations_Helper.php:180
+#: includes/Helpers/Integrations_Helper.php:185
 #, php-format
 msgid "%1$s of %2$s monthly fetches used <span class=\"muted\">(%3$s remaining)</span>"
 msgstr ""
 
-#: includes/Helpers/Integrations_Helper.php:189
+#: includes/Helpers/Integrations_Helper.php:194
 msgid "Refresh"
 msgstr ""
 
-#: includes/Helpers/Integrations_Helper.php:197
+#: includes/Helpers/Integrations_Helper.php:202
 msgid "Updated:"
 msgstr ""
 
-#: includes/Helpers/Integrations_Helper.php:232
+#: includes/Helpers/Integrations_Helper.php:237
 msgid "Failed to fetch AMZ Connect quota"
 msgstr ""
 
-#: includes/Helpers/Integrations_Helper.php:331
+#: includes/Helpers/Integrations_Helper.php:336
 msgid "AMZ Connect API request failed"
 msgstr ""
 
@@ -2158,43 +2412,43 @@ msgid_plural "Currently, a maximum of %1$d links can be added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Helpers/Links_Helper.php:96
+#: includes/Helpers/Links_Helper.php:116
 msgid "301: Moved permanently"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:97
+#: includes/Helpers/Links_Helper.php:117
 msgid "302: Found / Moved temporarily"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:98
+#: includes/Helpers/Links_Helper.php:118
 msgid "303: See other"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:99
+#: includes/Helpers/Links_Helper.php:119
 msgid "307: Temporarily redirect"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:100
+#: includes/Helpers/Links_Helper.php:120
 msgid "308: Permanent redirect"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:109
+#: includes/Helpers/Links_Helper.php:129
 msgid "New tab/window"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:110
+#: includes/Helpers/Links_Helper.php:130
 msgid "Same tab/window"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:212
+#: includes/Helpers/Links_Helper.php:426
 msgid "Edit post"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:213
+#: includes/Helpers/Links_Helper.php:427
 msgid "View post"
 msgstr ""
 
-#: includes/Helpers/Links_Helper.php:233
+#: includes/Helpers/Links_Helper.php:447
 msgid "Show all"
 msgstr ""
 
@@ -2219,22 +2473,22 @@ msgid "Small"
 msgstr ""
 
 #. translators: %1$d: maximum number of links
-#: includes/Helpers/Tracking_Codes_Helper.php:68
+#: includes/Helpers/Tracking_Codes_Helper.php:84
 #, php-format
 msgid "Currently, a maximum of %1$d tracking code can be added."
 msgid_plural "Currently, a maximum of %1$d tracking codes can be added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Helpers/Tracking_Codes_Helper.php:94
+#: includes/Helpers/Tracking_Codes_Helper.php:110
 msgid "Before </head>"
 msgstr ""
 
-#: includes/Helpers/Tracking_Codes_Helper.php:95
+#: includes/Helpers/Tracking_Codes_Helper.php:111
 msgid "After <body>"
 msgstr ""
 
-#: includes/Helpers/Tracking_Codes_Helper.php:96
+#: includes/Helpers/Tracking_Codes_Helper.php:112
 msgid "Before </body>"
 msgstr ""
 
@@ -2243,105 +2497,193 @@ msgstr ""
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: includes/minn-admin.php:107
+#: includes/minn-admin.php:100
 msgid "Title and a valid target URL are both required."
 msgstr ""
 
-#: includes/minn-admin.php:202
+#. translators: %s: field name
+#: includes/minn-admin.php:110
+#: includes/Services/Links_Service.php:371
+#, php-format
+msgid "The %s is too long."
+msgstr ""
+
+#: includes/minn-admin.php:206
 msgid "Short link"
 msgstr ""
 
-#: includes/minn-admin.php:208
+#: includes/minn-admin.php:212
 msgid "Target"
 msgstr ""
 
-#: includes/minn-admin.php:225
+#: includes/minn-admin.php:229
 msgid "Add link"
 msgstr ""
 
-#: includes/minn-admin.php:241
-#: includes/minn-admin.php:276
+#: includes/minn-admin.php:245
+#: includes/minn-admin.php:280
 msgid "Redirect type"
 msgstr ""
 
-#: includes/minn-admin.php:247
-#: includes/minn-admin.php:282
+#: includes/minn-admin.php:251
+#: includes/minn-admin.php:286
 msgid "Open in"
 msgstr ""
 
-#: includes/minn-admin.php:296
+#: includes/minn-admin.php:300
 msgid "Open short link"
 msgstr ""
 
-#: includes/minn-admin.php:300
+#: includes/minn-admin.php:304
 msgid "Visit target"
 msgstr ""
 
-#: includes/minn-admin.php:304
-#: includes/minn-admin.php:386
+#: includes/minn-admin.php:308
+#: includes/minn-admin.php:390
 msgid "Edit in ClickWhale"
 msgstr ""
 
-#: includes/minn-admin.php:308
+#: includes/minn-admin.php:312
 msgid "Delete link"
 msgstr ""
 
-#: includes/minn-admin.php:311
+#: includes/minn-admin.php:315
 msgid "Delete this link permanently?"
 msgstr ""
 
-#: includes/minn-admin.php:320
+#: includes/minn-admin.php:324
 msgid "Delete the selected links permanently?"
 msgstr ""
 
-#: includes/minn-admin.php:328
+#: includes/minn-admin.php:332
 msgid "Smart Boxes"
 msgstr ""
 
-#: includes/minn-admin.php:346
+#: includes/minn-admin.php:350
 msgid "Status"
 msgstr ""
 
-#: includes/minn-admin.php:352
+#: includes/minn-admin.php:356
 msgid "Promotes"
 msgstr ""
 
-#: includes/minn-admin.php:398
+#: includes/minn-admin.php:402
 msgid "Delete this smart box permanently?"
 msgstr ""
 
-#: includes/minn-admin.php:407
+#: includes/minn-admin.php:411
 msgid "Delete the selected smart boxes permanently?"
 msgstr ""
 
-#: includes/minn-admin.php:464
+#: includes/minn-admin.php:468
 msgid "Clicks, 7 days"
 msgstr ""
 
-#: includes/minn-admin.php:468
+#: includes/minn-admin.php:472
 msgid "Clicks, all time"
 msgstr ""
 
-#: includes/minn-admin.php:490
+#: includes/minn-admin.php:494
 msgid "Last 14 days"
 msgstr ""
 
-#: includes/minn-admin.php:497
+#: includes/minn-admin.php:501
 msgid "Open ClickWhale"
 msgstr ""
 
-#: includes/minn-admin.php:593
-msgid "Link not found."
-msgstr ""
-
-#: includes/minn-admin.php:668
-#: includes/minn-admin.php:681
-#: includes/minn-admin.php:724
+#: includes/minn-admin.php:643
+#: includes/minn-admin.php:655
+#: includes/minn-admin.php:697
 msgid "Smart box not found."
 msgstr ""
 
-#: includes/minn-admin.php:738
+#: includes/minn-admin.php:715
 msgid "Could not duplicate this smart box."
+msgstr ""
+
+#: includes/Services/Categories_Service.php:58
+msgid "The requested ClickWhale category was not found."
+msgstr ""
+
+#: includes/Services/Categories_Service.php:72
+#: includes/Services/Links_Service.php:356
+#: includes/Services/Smart_Displays_Service.php:149
+msgid "Please enter a title."
+msgstr ""
+
+#: includes/Services/Categories_Service.php:80
+msgid "Please enter a valid slug."
+msgstr ""
+
+#. translators: 1: slug, 2: title of the category using it
+#: includes/Services/Categories_Service.php:90
+#, php-format
+msgid "The slug \"%1$s\" is already used by the category \"%2$s\". Please use another slug."
+msgstr ""
+
+#: includes/Services/Categories_Service.php:120
+msgid "There was an error saving the ClickWhale category."
+msgstr ""
+
+#: includes/Services/Links_Service.php:118
+#: includes/Services/Links_Service.php:173
+msgid "There was an error saving the ClickWhale link."
+msgstr ""
+
+#: includes/Services/Links_Service.php:378
+msgid "Please enter a valid target URL."
+msgstr ""
+
+#. translators: %s: allowed redirection codes
+#: includes/Services/Links_Service.php:389
+#, php-format
+msgid "Invalid redirection type. Allowed: %s."
+msgstr ""
+
+#. translators: %s: allowed link targets
+#: includes/Services/Links_Service.php:399
+#, php-format
+msgid "Invalid link target. Allowed: %s."
+msgstr ""
+
+#: includes/Services/Links_Service.php:458
+msgid "Please enter a valid slug. Allowed are letters, numbers, underscores and dashes, with slashes as separators."
+msgstr ""
+
+#. translators: 1: slug, 2: type of the item using it, 3: its title
+#: includes/Services/Links_Service.php:473
+#, php-format
+msgid "The slug \"%1$s\" is already used by %2$s \"%3$s\". Please use another slug."
+msgstr ""
+
+#: includes/Services/Links_Service.php:503
+msgid "Could not find a free slug for this title. Please pass a slug."
+msgstr ""
+
+#: includes/Services/Smart_Displays_Service.php:158
+msgid "The price of this Smart Display comes from Amazon and is updated daily, so it cannot be changed."
+msgstr ""
+
+#: includes/Services/Smart_Displays_Service.php:180
+msgid "The image must be the ID of an image in the media library."
+msgstr ""
+
+#: includes/Services/Smart_Displays_Service.php:248
+msgid "There was an error saving the Smart Display."
+msgstr ""
+
+#: includes/Services/Smart_Displays_Service.php:342
+msgid "The requested Smart Display was not found."
+msgstr ""
+
+#: includes/Services/Stats_Service.php:73
+msgid "date_from must not be after date_to."
+msgstr ""
+
+#. translators: %s: field name
+#: includes/Services/Stats_Service.php:199
+#, php-format
+msgid "%s must be a date in the format YYYY-MM-DD."
 msgstr ""
 
 #: pro/includes/Admin/Clickwhale_Pro_Admin.php:157
@@ -3354,7 +3696,7 @@ msgid "View live preview"
 msgstr ""
 
 #: templates/admin/linkpages/edit.php:701
-#: templates/admin/smart-displays/edit.php:426
+#: templates/admin/smart-displays/edit.php:465
 #: templates/admin/tracking-codes/edit.php:515
 msgid "Save"
 msgstr ""
@@ -3491,104 +3833,119 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:53
+#: templates/admin/smart-displays/edit.php:63
 #: assets/admin/js/blocks/cw-smart-display-block.js:107
 #: assets/admin/js/blocks/cw-smart-display-block.js:132
 #: assets/admin/js/blocks/cw-smart-display-block.js:151
 msgid "Smart Display"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:65
+#: templates/admin/smart-displays/edit.php:75
 msgid "This display is inactive because required fields are empty. Fill in at least the Title to publish it."
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:84
+#: templates/admin/smart-displays/edit.php:94
 msgid "Smart Display Settings"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:99
+#: templates/admin/smart-displays/edit.php:109
 msgid "Internal name for admin use"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:101
+#: templates/admin/smart-displays/edit.php:111
 msgid "Used in the admin list and block editor. Not shown on the frontend."
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:120
+#: templates/admin/smart-displays/edit.php:130
 msgid "Smart Display Title"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:134
-#: templates/admin/smart-displays/edit.php:228
+#: templates/admin/smart-displays/edit.php:144
+#: templates/admin/smart-displays/edit.php:238
 msgid "Override with custom value"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:200
+#: templates/admin/smart-displays/edit.php:210
 msgid "Select Link"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:216
+#: templates/admin/smart-displays/edit.php:226
 msgid "Paste your content here"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:236
+#: templates/admin/smart-displays/edit.php:246
 msgid "Primary Button Text"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:243
+#: templates/admin/smart-displays/edit.php:253
 msgid "Set primary button text (leave blank to use default value)"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:249
+#: templates/admin/smart-displays/edit.php:259
 msgid "Price"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:255
+#: templates/admin/smart-displays/edit.php:265
 msgid "e.g. $1999.99 or 1999.99 USD"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:256
+#: templates/admin/smart-displays/edit.php:266
 msgid "Set price (leave blank to omit)"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:295
+#: templates/admin/smart-displays/edit.php:305
 msgid "Product ASIN"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:302
+#: templates/admin/smart-displays/edit.php:312
 msgid "e.g. B08MQZXN1X"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:323
+#: templates/admin/smart-displays/edit.php:333
 msgid "Default from settings. Can be overridden per display."
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:332
+#: templates/admin/smart-displays/edit.php:342
 msgid "Fetch Product"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:343
+#: templates/admin/smart-displays/edit.php:353
 msgid "Use Amazon product data"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:349
+#: templates/admin/smart-displays/edit.php:359
 msgid "Product URL"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:364
+#: templates/admin/smart-displays/edit.php:374
 msgid "Product data fetched. Last sync:"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:374
-#, php-format
-msgid "AMZ Connect is not configured. Please check <a href=\"%s\">Integrations Settings</a>"
+#: templates/admin/smart-displays/edit.php:387
+msgid "Available Integrations"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:382
+#: templates/admin/smart-displays/edit.php:391
+msgid "Connect a service to fill this Smart Display with data automatically."
+msgstr ""
+
+#: templates/admin/smart-displays/edit.php:404
+msgid "Not connected"
+msgstr ""
+
+#: templates/admin/smart-displays/edit.php:411
+msgid "Check settings"
+msgstr ""
+
+#: templates/admin/smart-displays/edit.php:411
+msgid "Set up"
+msgstr ""
+
+#: templates/admin/smart-displays/edit.php:421
 msgid "Smart Display Preview"
 msgstr ""
 
-#: templates/admin/smart-displays/edit.php:386
+#: templates/admin/smart-displays/edit.php:425
 msgid "No display data yet. Fill in the fields above."
 msgstr ""
 
@@ -3738,6 +4095,42 @@ msgstr ""
 
 #: templates/admin/tracking-codes/edit.php:496
 msgid "Enable Tracking Code"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:79
+msgid "No links found."
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:141
+msgid "Open in new tab"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:153
+msgid "Creating…"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:153
+msgid "Create & Insert"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:294
+msgid "Could not create the link."
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:306
+msgid "Remove ClickWhale Link"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:342
+msgid "Search ClickWhale links"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:344
+msgid "Search ClickWhale links…"
+msgstr ""
+
+#: assets/admin/js/blocks/cw-link-format.js:353
+msgid "Create new ClickWhale link"
 msgstr ""
 
 #: assets/admin/js/blocks/cw-smart-display-block.js:19

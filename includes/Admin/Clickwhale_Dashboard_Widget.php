@@ -92,7 +92,7 @@ class Clickwhale_Dashboard_Widget {
 	 * Create a link via ClickWhale's own create_item(), then reset
 	 * created_by_api back to 0 — see the class docblock for why.
 	 *
-	 * @param WP_REST_Request $request Request carrying title/target_url/slug.
+	 * @param WP_REST_Request $request Request carrying title/target_url/slug, and optionally nofollow/sponsored/link_target.
 	 * @return \WP_REST_Response
 	 */
 	public function quick_add( WP_REST_Request $request ) {
@@ -103,17 +103,28 @@ class Clickwhale_Dashboard_Widget {
 			$title = mb_substr( $title, 0, 254 ) . '…';
 		}
 
+		$params = [
+			'title'      => $title,
+			'target_url' => $request['target_url'],
+			'slug'       => $request['slug'],
+			// Same defaults the link editor pre-checks for new links.
+			'nofollow'   => (bool) \Clickwhale\Helpers\Helper::get_clickwhale_option( 'link_manager', 'nofollow' ),
+			'sponsored'  => (bool) \Clickwhale\Helpers\Helper::get_clickwhale_option( 'link_manager', 'sponsored' ),
+		];
+
+		// The block editor toolbar (Clickwhale_Link_Format) lets users change these per link.
+		foreach ( [ 'nofollow', 'sponsored' ] as $flag ) {
+			if ( $request->has_param( $flag ) ) {
+				$params[ $flag ] = rest_sanitize_boolean( $request[ $flag ] );
+			}
+		}
+
+		if ( in_array( $request['link_target'], [ 'blank', 'self' ], true ) ) {
+			$params['link_target'] = $request['link_target'];
+		}
+
 		$internal = new WP_REST_Request( 'POST', '/clickwhale/v1/links' );
-		$internal->set_body_params(
-			array(
-				'title'      => $title,
-				'target_url' => $request['target_url'],
-				'slug'       => $request['slug'],
-				// Same defaults the link editor pre-checks for new links.
-				'nofollow'   => (bool) \Clickwhale\Helpers\Helper::get_clickwhale_option( 'link_manager', 'nofollow' ),
-				'sponsored'  => (bool) \Clickwhale\Helpers\Helper::get_clickwhale_option( 'link_manager', 'sponsored' ),
-			)
-		);
+		$internal->set_body_params( $params );
 
 		$response = rest_do_request( $internal );
 

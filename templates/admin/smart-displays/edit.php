@@ -36,6 +36,16 @@ $amz_connect_status   = Integrations_Helper::get_integration_status( 'amz_connec
 $amz_connect_stores   = Integrations_Helper::get_amz_connect_stores();
 $amz_connect_api_key  = Integrations_Helper::get_integration_api_key( 'amz_connect' );
 
+$integrations_settings_url = admin_url( 'admin.php?page=' . CLICKWHALE_SLUG . '-settings&tab=integrations_options' );
+$sd_integrations           = array_filter(
+        $plugin_defaults['integrations']['options'] ?? array(),
+        function ( $integration, $key ) {
+            return in_array( 'smart_displays', $integration['entities'] ?? array(), true )
+                   && ! Integrations_Helper::is_integration_enabled( $key );
+        },
+        ARRAY_FILTER_USE_BOTH
+);
+
 // Per-smart-display AMZ Connect data (from smart_display_data table)
 $sd_amz_data   = $item_id ? Smart_Displays_Helper::get_integration_data( $item_id, 'amz_connect' ) : array();
 $sd_amz_params = ! empty( $sd_amz_data['params'] ) ? json_decode( $sd_amz_data['params'], true ) : array();
@@ -368,12 +378,41 @@ do_action( 'clickwhale_admin_banner' );
                                 </div>
                             <?php } ?>
                         </div>
-                    <?php } else { ?>
-                        <div id="sd-amz-connect" class="notice notice-info inline">
-                            <p><?php echo sprintf(
-                                        __( 'AMZ Connect is not configured. Please check <a href="%s">Integrations Settings</a>', 'clickwhale' ),
-                                        '?page=clickwhale-settings&tab=integrations_options' )
-                                ?></p>
+                    <?php } ?>
+
+                    <?php if ( $sd_integrations ) { ?>
+                        <div id="sd-integrations-teaser" class="clickwhale-box sm">
+                            <div class="clickwhale-box--header">
+                                <div class="clickwhale-box--header-meta">
+                                    <h2><?php esc_html_e( 'Available Integrations', 'clickwhale' ); ?></h2>
+                                </div>
+                            </div>
+                            <p class="description">
+                                <?php esc_html_e( 'Connect a service to fill this Smart Display with data automatically.', 'clickwhale' ); ?>
+                            </p>
+                            <ul class="sd-integrations-list">
+                                <?php foreach ( $sd_integrations as $integration_key => $integration ) {
+                                    $has_api_key = (bool) Integrations_Helper::get_integration_api_key( $integration_key );
+                                    ?>
+                                    <li>
+                                        <img src="<?php echo esc_url( $integration['image'] ); ?>" alt="">
+                                        <div>
+                                            <div class="sd-integration-title">
+                                                <strong><?php echo esc_html( $integration['name'] ); ?></strong>
+                                                <?php if ( $has_api_key ) { ?>
+                                                    <span class="clickwhale-api-status disconnected inline">
+                                                        <?php esc_html_e( 'Not connected', 'clickwhale' ); ?>
+                                                    </span>
+                                                <?php } ?>
+                                            </div>
+                                            <p><?php echo esc_html( $integration['teaser'] ?? $integration['description'] ); ?></p>
+                                        </div>
+                                        <a href="<?php echo esc_url( $integrations_settings_url ); ?>" class="button">
+                                            <?php $has_api_key ? esc_html_e( 'Check settings', 'clickwhale' ) : esc_html_e( 'Set up', 'clickwhale' ); ?>
+                                        </a>
+                                    </li>
+                                <?php } ?>
+                            </ul>
                         </div>
                     <?php } ?>
 

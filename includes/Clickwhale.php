@@ -29,12 +29,14 @@ use Clickwhale\Admin\{Clickwhale_Admin,
 
 use Clickwhale\Admin\Reset\Clickwhale_Reset;
 use Clickwhale\Admin\Blocks\Clickwhale_Smart_Display_Block;
+use Clickwhale\Admin\Blocks\Clickwhale_Link_Format;
 use Clickwhale\Admin\Categories\Clickwhale_Category_Edit;
 use Clickwhale\Admin\Linkpages\Clickwhale_Linkpage_Edit;
 use Clickwhale\Admin\Links\Clickwhale_Link_Edit;
 use Clickwhale\Admin\TrackingCodes\Clickwhale_Tracking_Code_Edit;
 use Clickwhale\Admin\SmartDisplays\Clickwhale_Smart_Display_Edit;
 use Clickwhale\Admin\SmartDisplays\Clickwhale_Smart_Display_Scheduler;
+use Clickwhale\Abilities\Abilities;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -139,6 +141,13 @@ final class Clickwhale {
 	public Clickwhale_Smart_Display_Block $smart_display_block;
 
 	/**
+	 * Block editor toolbar button for ClickWhale links.
+	 *
+	 * @var Clickwhale_Link_Format
+	 */
+	public Clickwhale_Link_Format $link_format;
+
+	/**
 	 * @var Clickwhale_Smart_Display_Scheduler
 	 */
 	public Clickwhale_Smart_Display_Scheduler $smart_display_scheduler;
@@ -152,6 +161,13 @@ final class Clickwhale {
 	 * @var Clickwhale_Rest_Controller
 	 */
 	public Clickwhale_Rest_Controller $rest_api;
+
+	/**
+	 * Abilities API integration (WP 6.9+).
+	 *
+	 * @var Abilities
+	 */
+	public Abilities $abilities;
 
 	/**
 	 * Gets an instance of our plugin.
@@ -180,9 +196,11 @@ final class Clickwhale {
 			self::$instance->tracking_code       = new Clickwhale_Tracking_Code_Edit();
 			self::$instance->smart_display           = new Clickwhale_Smart_Display_Edit();
 			self::$instance->smart_display_block     = new Clickwhale_Smart_Display_Block();
+			self::$instance->link_format             = new Clickwhale_Link_Format();
 			self::$instance->smart_display_scheduler = new Clickwhale_Smart_Display_Scheduler();
 			self::$instance->public              = Clickwhale_Public::get_instance();
 			self::$instance->rest_api            = new Clickwhale_Rest_Controller();
+			self::$instance->abilities               = new Abilities();
 
 			self::$instance->define_admin_hooks();
 			self::$instance->define_public_hooks();
@@ -269,8 +287,11 @@ final class Clickwhale {
 		$this->loader->add_action( 'rest_api_init', $this->dashboard_widget, 'register_route' );
 		$this->loader->add_action( 'init', $this->smart_display_block, 'register' );
 		$this->loader->add_action( 'enqueue_block_editor_assets', $this->smart_display_block, 'enqueue_block_editor_assets' );
+		$this->loader->add_action( 'enqueue_block_editor_assets', $this->link_format, 'enqueue_block_editor_assets' );
+		$this->loader->add_action( 'rest_api_init', $this->link_format, 'register_route' );
 		$this->loader->add_filter( 'block_categories_all', $this->smart_display_block, 'register_block_category' );
 		$this->smart_display_scheduler->register_hooks();
+		$this->abilities->register_hooks();
 
 		/**
 		 * FILTERS
@@ -315,6 +336,8 @@ final class Clickwhale {
 		 */
 		$this->loader->add_filter( 'the_content', $this->public, 'add_target_to_clickwhale_link' );
 		$this->loader->add_filter( 'the_content', $this->public, 'maybe_add_disclosure_to_content', 12 );
+		// After the Pro keyword auto-linker (priority 11), so its links get the class too.
+		$this->loader->add_filter( 'the_content', $this->public, 'add_class_to_clickwhale_links', 15 );
 		$this->loader->add_action( 'wp_head', $this->public, 'output_disclosure_tooltip_css' );
 	}
 
@@ -390,7 +413,8 @@ final class Clickwhale {
 					'random_slug'          => 0,
 					'show_asterisk'        => 0,
 					'disclosure_text'      => 'This post contains affiliate links. I may earn a commission if you click through and make a purchase, at no additional cost to you.',
-					'disclosure_position' => 'none'
+					'disclosure_position' => 'none',
+					'link_class'          => '',
 				)
 			),
 			/* @since 2.7.0 */
@@ -455,6 +479,7 @@ final class Clickwhale {
 					'amz_connect' => array(
 						'name'            => __( 'AMZ Connect', 'clickwhale' ),
 						'description'     => __( 'Amazon product data for Smart Displays', 'clickwhale' ),
+						'teaser'          => __( 'Automatically fetch Amazon product data (title, image, price, buy link) within your displays.', 'clickwhale' ),
 						'url'             => esc_url( 'https://amzconnect.io/?utm_source=clickwhale&utm_medium=link&utm_campaign=clickwhale_integrations&utm_content=plugin_settings_page' ),
 						'image'           => CLICKWHALE_ADMIN_ASSETS_DIR . '/images/integrations/amz-connect-icon.png',
 						'entities'        => array( 'smart_displays' ),

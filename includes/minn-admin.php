@@ -31,19 +31,12 @@
  * but it only covers read-all + create, with no pagination, search, edit or
  * delete, so this is a table shim using ClickWhale's own
  * Helper::get_db_table_name() for table names and Links_Helper's
- * enums/sanitizers for parity with its admin screens. Edit and delete mirror
- * the plugin's own handlers (Clickwhale_Link_Edit::save_update(), the list
- * table's delete bulk action): same columns written, same `meta` cleanup on
- * delete. Create and edit deliberately do NOT fire ClickWhale's own
- * `clickwhale_link_inserted` / `clickwhale_link_updated` hooks — verified
- * live that ClickWhale Pro's own listener on those hooks
- * (Clickwhale_Pro_Link_Edit::insert_link_meta/update_link_meta, shipped
- * right in this repo's pro/ folder) expects the exact $_POST shape from its
- * own admin form (UTM fields present as empty strings, not absent) and
- * fatals on anything else. `clickwhale_link_deleted` IS fired (with a plain
- * array of ids) because both the free listener and Pro's
- * `delete_link_keywords( array $ids )` already expect exactly that shape —
- * checked before keeping it.
+ * enums/sanitizers for parity with its admin screens. Create, edit and
+ * delete go through ClickWhale's own
+ * Links_Service, the same code the link edit screen, the REST API and the
+ * abilities use, so validation and the `clickwhale_link_*` hooks behave the
+ * same everywhere (the service passes ClickWhale Pro's listeners the full
+ * form shape they expect, see Links_Service::get_hook_payload()).
  *
  * == Smart Boxes (ClickWhale calls these "Smart Displays") ==
  *
@@ -81,12 +74,12 @@ function clickwhale_minn_admin_can_view() {
 function clickwhale_minn_admin_link_item( $row ) {
 	return array(
 		'id'          => (int) $row->id,
-		'title'       => (string) $row->title,
+		'title'       => wp_unslash( (string) $row->title ),
 		'url'         => home_url( $row->slug ),
 		'target_url'  => (string) $row->url,
 		'redirection' => (int) $row->redirection,
 		'link_target' => (string) $row->link_target,
-		'description' => (string) $row->description,
+		'description' => wp_unslash( (string) $row->description ),
 		'clicks'      => isset( $row->clicks_count ) ? (int) $row->clicks_count : 0,
 		'created_at'  => (string) $row->created_at,
 		'updated_at'  => (string) $row->updated_at,
@@ -106,11 +99,22 @@ function clickwhale_minn_admin_link_payload( WP_REST_Request $request ) {
 	if ( '' === trim( $title ) || '' === $target ) {
 		return new WP_Error( 'invalid', __( 'Title and a valid target URL are both required.', 'clickwhale' ), array( 'status' => 400 ) );
 	}
+	$too_long = \Clickwhale\Helpers\Links_Helper::find_too_long_text(
+		[
+			'title'       => $title,
+			'description' => sanitize_textarea_field( (string) $request['description'] ),
+		]
+	);
+	if ( '' !== $too_long ) {
+		/* translators: %s: field name */
+		return new WP_Error( 'invalid', sprintf( __( 'The %s is too long.', 'clickwhale' ), $too_long ), [ 'status' => 400 ] );
+	}
 	$redirections = array_keys( \Clickwhale\Helpers\Links_Helper::get_redirections() );
 	$targets      = array_keys( \Clickwhale\Helpers\Links_Helper::get_link_targets() );
 	$redirection  = (int) $request['redirection'];
 	$link_target  = (string) $request['link_target'];
 	return array(
+		// Unslashed: Links_Service slashes title and description on save.
 		'title'       => $title,
 		'url'         => $target,
 		'redirection' => in_array( $redirection, $redirections, true ) ? $redirection : $redirections[0],
@@ -542,32 +546,16 @@ add_action(
 					'methods'             => 'POST',
 					'permission_callback' => $perm,
 					'callback'            => function ( WP_REST_Request $request ) {
-						global $wpdb;
 						$data = clickwhale_minn_admin_link_payload( $request );
 						if ( is_wp_error( $data ) ) {
 							return $data;
 						}
 						$data['slug'] = clickwhale_minn_admin_unique_slug();
-						$now          = gmdate( 'Y-m-d H:i:s' );
-						$data        += array(
-							// Same defaults the link editor pre-checks for new links.
-							'nofollow'   => (bool) \Clickwhale\Helpers\Helper::get_clickwhale_option( 'link_manager', 'nofollow' ),
-							'sponsored'  => (bool) \Clickwhale\Helpers\Helper::get_clickwhale_option( 'link_manager', 'sponsored' ),
-							'categories' => '',
-							'author'     => get_current_user_id(),
-							'created_at' => $now,
-							'updated_at' => $now,
-						);
-						$links_t = \Clickwhale\Helpers\Helper::get_db_table_name( 'links' );
-						// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is ClickWhale's own prefix-built name.
-						$wpdb->insert( $links_t, $data );
-						$id = $wpdb->insert_id;
-						if ( ! $id ) {
-							return new WP_Error( 'cw_link_cannot_create', __( 'There was an error saving the ClickWhale link.', 'clickwhale' ), array( 'status' => 500 ) );
+						$link         = \Clickwhale\Services\Links_Service::create( $data );
+						if ( is_wp_error( $link ) ) {
+							return $link;
 						}
-						// Not firing `clickwhale_link_inserted` — see the header note.
-						$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$links_t} WHERE id = %d", $id ) );
-						// phpcs:enable
+						$row = (object) $link;
 						$response = rest_ensure_response( clickwhale_minn_admin_link_item( $row ) );
 						$response->set_status( 201 );
 						return $response;
@@ -584,23 +572,15 @@ add_action(
 					'methods'             => 'PUT',
 					'permission_callback' => $perm,
 					'callback'            => function ( WP_REST_Request $request ) {
-						global $wpdb;
-						$links_t = \Clickwhale\Helpers\Helper::get_db_table_name( 'links' );
-						$id      = (int) $request['id'];
-						// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is ClickWhale's own prefix-built name.
-						$row     = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$links_t} WHERE id = %d", $id ) );
-						if ( ! $row ) {
-							return new WP_Error( 'not_found', __( 'Link not found.', 'clickwhale' ), array( 'status' => 404 ) );
-						}
 						$data = clickwhale_minn_admin_link_payload( $request );
 						if ( is_wp_error( $data ) ) {
 							return $data;
 						}
-						$data['updated_at'] = gmdate( 'Y-m-d H:i:s' );
-						$wpdb->update( $links_t, $data, array( 'id' => $id ) );
-						// Not firing `clickwhale_link_updated` — see the header note.
-						$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$links_t} WHERE id = %d", $id ) );
-						// phpcs:enable
+						$link = \Clickwhale\Services\Links_Service::update( (int) $request['id'], $data );
+						if ( is_wp_error( $link ) ) {
+							return $link;
+						}
+						$row = (object) $link;
 						return rest_ensure_response( clickwhale_minn_admin_link_item( $row ) );
 					},
 				),
@@ -608,13 +588,8 @@ add_action(
 					'methods'             => 'DELETE',
 					'permission_callback' => $perm,
 					'callback'            => function ( WP_REST_Request $request ) {
-						global $wpdb;
 						$id = (int) $request['id'];
-						// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-						$wpdb->delete( \Clickwhale\Helpers\Helper::get_db_table_name( 'links' ), array( 'id' => $id ) );
-						$wpdb->delete( \Clickwhale\Helpers\Helper::get_db_table_name( 'meta' ), array( 'link_id' => $id ) );
-						// phpcs:enable
-						do_action( 'clickwhale_link_deleted', array( $id ) );
+						\Clickwhale\Services\Links_Service::delete( [ $id ] );
 						return rest_ensure_response( array( 'deleted' => $id ) );
 					},
 				),
@@ -674,34 +649,32 @@ add_action(
 					'methods'             => 'PUT',
 					'permission_callback' => $perm,
 					'callback'            => function ( WP_REST_Request $request ) {
-						global $wpdb;
 						$id  = (int) $request['id'];
 						$row = \Clickwhale\Helpers\Smart_Displays_Helper::get_by_id( $id );
 						if ( empty( $row ) ) {
 							return new WP_Error( 'not_found', __( 'Smart box not found.', 'clickwhale' ), array( 'status' => 404 ) );
 						}
-						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-						$wpdb->update(
-							\Clickwhale\Helpers\Helper::get_db_table_name( 'smart_displays' ),
-							array(
-								'name'  => sanitize_text_field( (string) $request['name'] ),
-								'title' => sanitize_text_field( (string) $request['title'] ),
+						$row = \Clickwhale\Services\Smart_Displays_Service::write(
+							\Clickwhale\Services\Smart_Displays_Service::sanitize_content(
+								[
+									'name'  => (string) $request['name'],
+									'title' => (string) $request['title'],
+								]
 							),
-							array( 'id' => $id )
+							$id
 						);
-						return rest_ensure_response( clickwhale_minn_admin_smart_display_item( \Clickwhale\Helpers\Smart_Displays_Helper::get_by_id( $id ) ) );
+						if ( is_wp_error( $row ) ) {
+							return $row;
+						}
+						return rest_ensure_response( clickwhale_minn_admin_smart_display_item( $row ) );
 					},
 				),
 				array(
 					'methods'             => 'DELETE',
 					'permission_callback' => $perm,
 					'callback'            => function ( WP_REST_Request $request ) {
-						global $wpdb;
 						$id = (int) $request['id'];
-						// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-						$wpdb->delete( \Clickwhale\Helpers\Helper::get_db_table_name( 'smart_displays' ), array( 'id' => $id ) );
-						$wpdb->delete( \Clickwhale\Helpers\Helper::get_db_table_name( 'smart_display_data' ), array( 'smart_display_id' => $id ) );
-						// phpcs:enable
+						\Clickwhale\Services\Smart_Displays_Service::delete( [ $id ] );
 						return rest_ensure_response( array( 'deleted' => $id ) );
 					},
 				),
@@ -722,6 +695,10 @@ add_action(
 					$original   = \Clickwhale\Helpers\Smart_Displays_Helper::get_by_id( $id );
 					if ( empty( $original ) ) {
 						return new WP_Error( 'not_found', __( 'Smart box not found.', 'clickwhale' ), array( 'status' => 404 ) );
+					}
+					// Same free-plan limit as the Duplicate action on the Smart Displays list.
+					if ( \Clickwhale\Helpers\Smart_Displays_Helper::is_limit() ) {
+						return new WP_Error( 'limit_reached', wp_strip_all_tags( \Clickwhale\Helpers\Smart_Displays_Helper::get_limitation_notice() ), [ 'status' => 403 ] );
 					}
 					unset( $original['id'], $original['created_at'] );
 					if ( ! empty( $original['name'] ) ) {

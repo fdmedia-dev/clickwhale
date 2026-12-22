@@ -4,6 +4,7 @@ namespace Clickwhale\Admin\Links;
 
 use Clickwhale\Admin\Clickwhale_Instance_Edit;
 use Clickwhale\Helpers\{Helper, Links_Helper};
+use Clickwhale\Services\Links_Service;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -11,40 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Clickwhale_Link_Edit extends Clickwhale_Instance_Edit {
 
-    /**
-     * @var string
-     */
-    private string $links_table;
-
     public function __construct() {
         parent::__construct( 'links', 'link', 'Link' );
-
-        $this->links_table = Helper::get_db_table_name( $this->instance_plural );
     }
 
     /**
      * @return array
      */
     public function get_defaults(): array {
-        $defaults             = clickwhale()->settings->default_options();
-        $link_manager_options = get_option( 'clickwhale_link_manager_options' );
-
-        return array(
-                'id'             => 0,
-                'title'          => '',
-                'url'            => '',
-                'slug'           => '',
-                'redirection'    => $link_manager_options['redirect_type'] ?? $defaults['link_manager']['options']['redirect_type'],
-                'link_target'    => $link_manager_options['link_target'] ?? $defaults['link_manager']['options']['link_target'],
-                'nofollow'       => '',
-                'sponsored'      => '',
-                'description'    => '',
-                'categories'     => '',
-                'created_by_api' => 0,
-                'author'         => 0,
-                'created_at'     => '',
-                'updated_at'     => ''
-        );
+		return Links_Service::get_defaults();
     }
 
     public function render_tabs() {
@@ -201,41 +177,46 @@ class Clickwhale_Link_Edit extends Clickwhale_Instance_Edit {
         $this->link_scanner_html( $item );
     }
 
-    public function save_update(): void {
-        global $wpdb;
-        $item               = array_intersect_key( $_POST, $this->get_defaults() );
-        $item['categories'] = isset( $item['categories'] ) ? sanitize_text_field( implode( ',', $item['categories'] ) ) : '';
-        $item['nofollow']   = isset( $item['nofollow'] );
-        $item['sponsored']  = isset( $item['sponsored'] );
-        $item['author']     = get_current_user_id();
-        $id                 = intval( $item['id'] );
+	/**
+	 * Save the submitted form through the shared service.
+	 *
+	 * @return void
+	 */
+	public function save_update(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- handle_save_update() checked the nonce.
+		$posted             = wp_unslash( $_POST );
+		$data               = array_intersect_key( $posted, array_flip( Links_Service::FIELDS ) );
+		$data['categories'] = isset( $posted['categories'] ) ? (array) $posted['categories'] : [];
+		$data['nofollow']   = isset( $posted['nofollow'] );
+		$data['sponsored']  = isset( $posted['sponsored'] );
+		$args               = [ 'hook_payload' => $_POST ];
+		$id                 = intval( $posted['id'] ?? 0 );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
-        // Check if item exists and then update or insert.
-        // In some cases default check (not false or 0) goes wrong
-        if ( Links_Helper::get_by_id( $id ) ) {
-            $wpdb->update(
-                    $this->links_table,
-                    $item,
-                    array( 'id' => $id )
-            );
-            do_action( 'clickwhale_link_updated', $id, $_POST );
-            $this->set_transient( $id, 'updated' );
+		// Check if item exists and then update or insert.
+		if ( $id && Links_Helper::get_by_id( $id ) ) {
+			$link = Links_Service::update( $id, $data, $args );
+			$type = 'updated';
+		} else {
+			$link = Links_Service::create( $data, $args );
+			$type = 'added';
+		}
 
-        } else {
-            unset( $item['id'] );
-            $wpdb->insert(
-                    $this->links_table,
-                    $item
-            );
-            $id = $wpdb->insert_id;
-            do_action( 'clickwhale_link_inserted', $id, $_POST );
-            $this->set_transient( $id, 'added' );
-        }
+		if ( is_wp_error( $link ) ) {
+			wp_die(
+				esc_html( $link->get_error_message() ),
+				esc_html__( 'Error', 'clickwhale' ),
+				[ 'back_link' => true ]
+			);
+		}
 
-        $url = 'admin.php?page=' . CLICKWHALE_SLUG . '-edit-link&id=' . $id;
-        wp_redirect( esc_url_raw( admin_url( $url ) ) );
-        exit;
-    }
+		$id = (int) $link['id'];
+		$this->set_transient( $id, $type );
+
+		$url = 'admin.php?page=' . CLICKWHALE_SLUG . '-edit-link&id=' . $id;
+		wp_safe_redirect( esc_url_raw( admin_url( $url ) ) );
+		exit;
+	}
 
     public function admin_scripts(): void {
         $slug_prefix = Helper::get_clickwhale_option( 'link_manager', 'slug' );

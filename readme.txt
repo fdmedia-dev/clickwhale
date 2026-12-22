@@ -4,8 +4,8 @@ Donate link: https://github.com/sponsors/flowdee
 Tags: link manager, link shortener, link in bio, affiliate links, link tracker
 Requires at least: 6.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 2.8.4
+Tested up to: 7.2
+Stable tag: 2.8.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,18 @@ This plugin utilizes third-party services to ensure proper licensing, provide op
 8. Tracking Code Edit Screen
 
 == Changelog ==
+
+= Version 2.8.5 (22nd December 2026) =
+* New: ClickWhale abilities for AI assistants and MCP clients (WordPress Abilities API, WordPress 6.9+): manage links, categories and Smart Displays
+* New: ClickWhale Link button in the block editor toolbar to search and insert links or create new ones
+* New: Default CSS class for ClickWhale links in post content
+* Tweak: Smart Display edit screen shows the available integrations and how to connect them
+* Tweak: Link titles and descriptions longer than the database allows are rejected instead of cut off
+* Fix: Free plan limits could be passed via Duplicate, direct form submissions and the tracking code toggle
+* Fix: Saving an active tracking code deactivated it when the active limit was reached
+* Fix: Link titles and descriptions with quotes showed backslashes in the REST API
+* Fix: PHP notice when listing links through the REST API
+* Info: WordPress 7.2 compatibility
 
 = Version 2.8.4 (26th October 2026) =
 * Tweak: Editing tracking codes and link page custom CSS/JS requires the unfiltered_html capability

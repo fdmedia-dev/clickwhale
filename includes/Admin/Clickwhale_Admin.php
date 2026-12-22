@@ -876,6 +876,7 @@ public function admin_sidebar_begin() {
                 ?>
                 jQuery('.clickwhale-checkbox--toggle [type="checkbox"]').on('change', function () {
                     let
+						checkbox = this,
                         active = this.checked,
                         id = this.dataset.id;
 
@@ -885,7 +886,12 @@ public function admin_sidebar_begin() {
                         'status': active ? 1 : 0,
                         'id': id
                     }, function (response) {
-                        if (response.data.action_disable_all) {
+						// Refused at the active limit: undo the toggle.
+						if (!response.success) {
+							checkbox.checked = false;
+						}
+
+						if (response.data && response.data.action_disable_all) {
                             jQuery('.clickwhale-checkbox--toggle [type="checkbox"]:not(:checked)').prop('disabled', true);
                             jQuery('#clickwhale_tracking_codes_list_limit_notice').show()
                         } else {

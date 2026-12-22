@@ -4,6 +4,7 @@ namespace Clickwhale\Admin\SmartDisplays;
 
 use Exception;
 use WP_List_Table;
+use Clickwhale\Services\Smart_Displays_Service;
 use Clickwhale\Helpers\{Helper, Smart_Displays_Helper};
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -195,6 +196,9 @@ class Clickwhale_Smart_Displays_List_Table extends WP_List_Table {
 					continue;
 				}
 
+				// Duplicates count towards the limit, too.
+				Smart_Displays_Helper::get_limitation_error( 0 );
+
 				unset( $original['id'], $original['created_at'] );
 
 				if ( ! empty( $original['name'] ) ) {
@@ -234,21 +238,7 @@ class Clickwhale_Smart_Displays_List_Table extends WP_List_Table {
 			return;
 		}
 
-		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"DELETE FROM $table WHERE id IN ($placeholders)",
-				...$ids
-			)
-		);
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"DELETE FROM $data_table WHERE smart_display_id IN ($placeholders)",
-				...$ids
-			)
-		);
+		Smart_Displays_Service::delete( $ids );
 	}
 
 	/**

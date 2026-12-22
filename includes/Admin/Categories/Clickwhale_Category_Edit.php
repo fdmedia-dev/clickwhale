@@ -4,7 +4,7 @@ namespace Clickwhale\Admin\Categories;
 
 use Clickwhale\Admin\Clickwhale_Instance_Edit;
 use Clickwhale\Helpers\Categories_Helper;
-use Clickwhale\Helpers\Helper;
+use Clickwhale\Services\Categories_Service;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -17,45 +17,36 @@ class Clickwhale_Category_Edit extends Clickwhale_Instance_Edit {
     }
 
     public function get_defaults(): array {
-        return array(
-                'id'          => 0,
-                'title'       => '',
-                'slug'        => '',
-                'description' => ''
-        );
+		return Categories_Service::get_defaults();
     }
 
-    public function save_update() {
-        global $wpdb;
-        $table = Helper::get_db_table_name( $this->instance_plural );
-        $item  = array_intersect_key( $_POST, $this->get_defaults() );
-        $id    = intval( $item['id'] );
+	/**
+	 * Save the submitted form through the shared service.
+	 *
+	 * @return void
+	 */
+	public function save_update() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- handle_save_update() checked the nonce.
+		$posted   = wp_unslash( $_POST );
+		$id       = intval( $posted['id'] ?? 0 );
+		$exists   = $id && Categories_Helper::get_by_id( $id );
+		$category = Categories_Service::save( $posted, $exists ? $id : 0 );
 
-        // Check if item exists and then update or insert
-        // in some cases default check (not false and < 0) goes wrong
-        if ( Categories_Helper::get_by_id( $id ) ) {
-            $wpdb->update(
-                    $table,
-                    $item,
-                    array( 'id' => $id )
-            );
-            $this->set_transient( $id, 'updated' );
+		if ( is_wp_error( $category ) ) {
+			wp_die(
+				esc_html( $category->get_error_message() ),
+				esc_html__( 'Error', 'clickwhale' ),
+				[ 'back_link' => true ]
+			);
+		}
 
-        } else {
-            unset( $item['id'] );
-            $wpdb->insert(
-                    $table,
-                    $item
-            );
-            $id = $wpdb->insert_id;
-            $this->set_transient( $id, 'added' );
-        }
+		$id = (int) $category['id'];
+		$this->set_transient( $id, $exists ? 'updated' : 'added' );
 
-        $url = 'admin.php?page=' . CLICKWHALE_SLUG . '-edit-category&id=' . $id;
-        wp_redirect( esc_url_raw( admin_url( $url ) ) );
-        exit;
-    }
-
+		$url = 'admin.php?page=' . CLICKWHALE_SLUG . '-edit-category&id=' . $id;
+		wp_safe_redirect( esc_url_raw( admin_url( $url ) ) );
+		exit;
+	}
 
     public function admin_scripts(): void {
         $id = (int) filter_input( INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT );

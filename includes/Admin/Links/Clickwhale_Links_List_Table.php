@@ -5,6 +5,7 @@ namespace Clickwhale\Admin\Links;
 use Exception;
 use WP_List_Table;
 use Clickwhale\Helpers\{Helper, Categories_Helper, Links_Helper};
+use Clickwhale\Services\Links_Service;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -529,6 +530,9 @@ class Clickwhale_Links_List_Table extends WP_List_Table {
                         continue;
                     }
 
+					// Duplicates count towards the limit, too.
+					Links_Helper::get_limitation_error( 0 );
+
                     do {
                         $new_slug = Links_Helper::generate_random_slug();
                     } while ( ! empty( Links_Helper::get_by_slug( $new_slug ) ) );
@@ -586,33 +590,7 @@ class Clickwhale_Links_List_Table extends WP_List_Table {
                     break;
                 }
 
-                $links_table  = Helper::get_db_table_name( 'links' );
-                $meta_table   = Helper::get_db_table_name( 'meta' );
-                $placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
-
-                // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
-                $result = $wpdb->query(
-                        $wpdb->prepare(
-                                "DELETE FROM {$links_table} WHERE id IN ($placeholders)",
-                                ...$ids
-                        )
-                );
-                // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-
-                if ( false !== $result ) {
-                    // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
-                    $wpdb->query(
-                            $wpdb->prepare(
-                                    "DELETE FROM {$meta_table} WHERE link_id IN ($placeholders)",
-                                    ...$ids
-                            )
-                    );
-                    // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-
-                    do_action( 'clickwhale_link_deleted', $ids );
-                }
+				Links_Service::delete( $ids );
                 break;
 
             case 'reset':

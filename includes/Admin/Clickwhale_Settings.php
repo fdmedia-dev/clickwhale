@@ -288,6 +288,25 @@ final class Clickwhale_Settings {
                         'description' => esc_html__( 'Recommended for affiliate links.', 'clickwhale' )
                 )
         );
+		// Adding the class needs WP_HTML_Tag_Processor (WordPress 6.2+).
+		if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			add_settings_field(
+				'link_class',
+				__( 'CSS Class', 'clickwhale' ),
+				[ $this, 'render_controls' ],
+				'clickwhale_link_manager_options',
+				'link_manager_settings_section',
+				[
+					'control'     => 'input',
+					'type'        => 'text',
+					'id'          => 'link_class',
+					'name'        => 'clickwhale_link_manager_options[link_class]',
+					'value'       => $link_manager_options['link_class'] ?? '',
+					'placeholder' => 'cw-link',
+					'description' => esc_html__( 'Added to all ClickWhale links inside your post and page content. Separate multiple classes with spaces. Leave empty to add none.', 'clickwhale' ),
+				]
+			);
+		}
         add_settings_field(
                 'slug',
                 __( 'Link Prefix', 'clickwhale' ),
@@ -825,7 +844,7 @@ final class Clickwhale_Settings {
      * @since 1.0.0
      */
     public static function settings_section_callback( $args ) {
-        echo '<p>' . esc_html( $args['text'] ) . '</p>';
+		echo '<p>' . esc_html( $args['text'] ?? '' ) . '</p>';
     }
 
     public static function settings_subsection_callback( $args ) {
@@ -1137,6 +1156,9 @@ final class Clickwhale_Settings {
 
         // Sponsored Links
         $options['sponsored'] = ! empty( $options['sponsored'] ) ? 1 : 0;
+
+		// CSS Class.
+		$options['link_class'] = Links_Helper::sanitize_css_classes( (string) ( $options['link_class'] ?? '' ) );
 
         // Link Prefix
         if ( ! empty( $options['slug'] ) ) {

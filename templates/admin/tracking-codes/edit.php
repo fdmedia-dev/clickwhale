@@ -494,7 +494,7 @@ do_action( 'clickwhale_admin_banner' );
                                 'class'            => 'clickwhale_tc_active_toggle',
                                 'value'            => intval( $clickwhale_item['is_active'] ),
                                 'label'            => esc_html__( 'Enable Tracking Code', 'clickwhale' ),
-                                'disabled'         => Tracking_Codes_Helper::is_active_limit(),
+								'disabled'         => ! Tracking_Codes_Helper::can_be_active( intval( $clickwhale_item['id'] ) ),
                                 'disabled_message' => esc_html( Tracking_Codes_Helper::get_limitation_notice() ),
                             ),
                             true
